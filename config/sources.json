@@ -1,5 +1,6 @@
 {
   "request_timeout_seconds": 20,
+  "backup_dir": "",
   "sources": [
     {"id":"openai_news","category":"chatgpt","kind":"rss","url":"https://openai.com/news/rss.xml","label":"OpenAI News"},
     {"id":"hn_chatgpt","category":"chatgpt","kind":"hn_algolia","query":"ChatGPT OR OpenAI","label":"Hacker News: ChatGPT/OpenAI"},

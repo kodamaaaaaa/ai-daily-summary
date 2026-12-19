@@ -10,6 +10,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -409,6 +410,27 @@ def write_web_data(date: str, accepted: list[dict[str, Any]]) -> None:
     atomic_json(data_dir / "index.json", {"dates": dates})
 
 
+def backup_artifacts(destination: str | None) -> dict[str, Any]:
+    """Best-effort local mirror for Google Drive for Desktop or another mounted folder."""
+    if not destination:
+        return {"status": "skipped", "reason": "backup_dir_not_configured"}
+    target = Path(destination).expanduser()
+    if not target.is_dir():
+        return {"status": "skipped", "reason": "backup_dir_not_available", "path": str(target)}
+    try:
+        mirror = target / "ai-daily-summary"
+        mirror.mkdir(parents=True, exist_ok=True)
+        copied: list[str] = []
+        for name in ("summaries", "data", "state", "logs"):
+            source = ROOT / name
+            if source.is_dir():
+                shutil.copytree(source, mirror / name, dirs_exist_ok=True, copy_function=shutil.copy2)
+                copied.append(name)
+        return {"status": "ok", "path": str(mirror), "directories": copied}
+    except Exception as exc:
+        return {"status": "error", "path": str(target), "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
+
+
 def run_cmd(args: list[str]) -> tuple[int, str]:
     completed = subprocess.run(args, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
     return completed.returncode, completed.stdout.strip()
@@ -459,8 +481,10 @@ def main() -> int:
     parser.add_argument("--deadline-hour", type=float, default=5.0, help="JST publish deadline hour (00:00–23:59); use 5 for 05:00")
     parser.add_argument("--reserve-minutes", type=int, default=15, help="Stop new model work this many minutes before the deadline")
     parser.add_argument("--max-runtime-minutes", type=int, default=290, help="Hard runtime cap; 290 leaves 10 minutes in a 00:00–05:00 run")
+    parser.add_argument("--backup-dir", default=None, help="Optional mounted directory to mirror summaries/data/state/logs; unavailable paths never fail the run")
     args = parser.parse_args()
     config = load_json(CONFIG, {})
+    backup_dir = args.backup_dir or os.environ.get("GOOGLE_DRIVE_BACKUP_DIR") or config.get("backup_dir")
     sources = config.get("sources", [])
     seen = load_json(SEEN_PATH, [])
     if not isinstance(seen, list): seen = []
@@ -563,12 +587,15 @@ def main() -> int:
         update_readme(date, digest)
         write_web_data(date, accepted)
     atomic_json(log_path, log)
+    backup_status = backup_artifacts(backup_dir)
+    log["backup"] = backup_status
+    atomic_json(log_path, log)
     if args.push:
         git_commit_push(date, gitlog)
         log["git"] = gitlog
         atomic_json(log_path, log)
     counts = log["counts"]
-    print(json.dumps({"date": date, "summary_written": bool(accepted), "summary_path": str(digest_path), "log_path": str(log_path), "counts": counts, "feed_errors": len(feed_errors), "git": gitlog}, ensure_ascii=False, indent=2))
+    print(json.dumps({"date": date, "summary_written": bool(accepted), "summary_path": str(digest_path), "log_path": str(log_path), "counts": counts, "feed_errors": len(feed_errors), "backup": backup_status, "git": gitlog}, ensure_ascii=False, indent=2))
     return 0
 
 
