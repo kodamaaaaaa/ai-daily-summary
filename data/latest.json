@@ -4,7 +4,6 @@
   "items": [
     {
       "title_ja": "Antigravity CLIツールの再レビューのバグが使用量を引き上げる",
-      "category": "antigravity",
       "teaser_ja": "Antigravity CLIツールの再レビューに関するバグが使用量に影響を与える可能性があります。",
       "detail_ja": "Antigravity CLIツールの再レビューに関するバグが、使用量を引き上げる可能性があるとのことです。この問題は、ユーザーがツールを使用する際に発生する可能性があります。問題の詳細については、GitHubのリポジトリで確認してください。このバグの修正は、今後のアップデートで実施される予定です。",
       "key_points": [
@@ -13,6 +12,13 @@
         "問題の詳細は、GitHubのリポジトリで確認できます。",
         "バグの修正は、今後のアップデートで実施される予定です。"
       ],
+      "pricing_note": null,
+      "title_en": null,
+      "teaser_en": null,
+      "detail_en": null,
+      "key_points_en": null,
+      "pricing_note_en": null,
+      "category": "antigravity",
       "image_url": "https://opengraph.githubassets.com/b3dade3e3a2abeb592dbf04275df76228ada72ffe11bae0886db4a91a51e6a8a/google-antigravity/antigravity-cli/issues/1886",
       "images": [
         "https://opengraph.githubassets.com/b3dade3e3a2abeb592dbf04275df76228ada72ffe11bae0886db4a91a51e6a8a/google-antigravity/antigravity-cli/issues/1886",
@@ -21,18 +27,18 @@
         "https://github.githubassets.com/assets/copilot-200a1ebea10c78ed.webp",
         "https://github.githubassets.com/assets/copilot-dark-16171b0d3080e70f.webp"
       ],
-      "pricing_note": null,
       "is_pricing_change": false,
       "is_campaign": false,
       "deadline": null,
       "eligibility": null,
       "source_url": "https://github.com/google-antigravity/antigravity-cli/issues/1886",
       "published_at": "2026-12-19T15:01:06Z",
-      "source_name": "Hacker News: Google Antigravity"
+      "source_name": "Hacker News: Google Antigravity",
+      "source_title": null,
+      "source_excerpt": null
     },
     {
       "title_ja": "ジェミニエージェント",
-      "category": "gemini",
       "teaser_ja": "ジェミニエージェントが登場しました。",
       "detail_ja": "Googleは、ジェミニエージェントを発表しました。このエージェントは、ユーザーのニーズに応じてさまざまなタスクをサポートします。ジェミニエージェントは、アプリやサービスとの連携を通じて、ユーザーの生活をより便利にすることが目的です。今後、より多くの機能が追加される予定です。",
       "key_points": [
@@ -41,6 +47,13 @@
         "アプリやサービスとの連携を通じてユーザーの生活を便利にするのが目的です。",
         "今後、より多くの機能が追加される予定です。"
       ],
+      "pricing_note": null,
+      "title_en": null,
+      "teaser_en": null,
+      "detail_en": null,
+      "key_points_en": null,
+      "pricing_note_en": null,
+      "category": "gemini",
       "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-accelerating-sci.width-1300.png",
       "images": [
         "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-accelerating-sci.width-1300.png",
@@ -49,18 +62,18 @@
         "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_gel-4_copy.2e16d0ba.fill-300x300.format-webp.webp",
         "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_Connected_Apps.2e16d0ba.fill-300x300.format-webp.webp"
       ],
-      "pricing_note": null,
       "is_pricing_change": false,
       "is_campaign": false,
       "deadline": null,
       "eligibility": null,
       "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent",
       "published_at": "2026-12-19T14:33:04Z",
-      "source_name": "Hacker News: Gemini"
+      "source_name": "Hacker News: Gemini",
+      "source_title": null,
+      "source_excerpt": null
     },
     {
       "title_ja": "アントロピーがクラウドの安全対策を拡充してAI研究をブロック",
-      "category": "claude",
       "teaser_ja": "AI研究のためのクラウドの安全対策が拡充されました。",
       "detail_ja": "Anthropicは、AI研究におけるクラウドの安全対策を拡充しました。この変更により、特定の研究活動が制限されることが含まれます。これらの変更は、AI技術の安全な利用を促進することを目的としています。また、これらの変更は、AI研究者や開発者にとって重要な影響を及ぼす可能性があります。",
       "key_points": [
@@ -68,16 +81,25 @@
         "AI研究における特定の活動が制限される可能性があります。",
         "これらの変更は、AI技術の安全な利用を促進することを目的としています。"
       ],
+      "pricing_note": null,
+      "title_en": null,
+      "teaser_en": null,
+      "detail_en": null,
+      "key_points_en": null,
+      "pricing_note_en": null,
+      "category": "claude",
       "image_url": null,
       "images": [],
-      "pricing_note": null,
       "is_pricing_change": false,
       "is_campaign": false,
       "deadline": null,
       "eligibility": null,
       "source_url": "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19",
       "published_at": "2026-12-19T08:50:35Z",
-      "source_name": "Hacker News: Claude"
+      "source_name": "Hacker News: Claude",
+      "source_title": null,
+      "source_excerpt": null
     }
-  ]
+  ],
+  "upcoming_deadlines": []
 }

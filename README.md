@@ -62,6 +62,6 @@ Windows PC 上の Ollama (`qwen3:8b`) だけで動く、無料・ローカル完
 
 - 手動実行: `python src/run_daily.py --max-items 12`。push も行う場合は `powershell -ExecutionPolicy Bypass -File scripts/run_and_push.ps1`。
 - 既知の恒久情報は `state/known_facts.json` の `facts` に `title`、`summary`、`urls`、`category` を追加してください。価格、期限、対象条件の明確な更新だけは新規候補になり得ます。
-- 内部の診断ログはローカル `logs/YYYY-MM-DD-review.json` に保存され、公開リーダーには表示されません。
 - 実行時刻は `scripts/register_task.ps1 -Time '00:00'` の `-Time` を変更して再登録します。既定では05:00 JSTを公開締切とし、04:45以降は新規モデル処理を始めません（`--deadline-hour`、`--reserve-minutes`、`--max-runtime-minutes`で変更可）。PCのローカル時刻がJSTであることを確認してください。
-- Google Drive for Desktop などのマウント先へコピーするには、`$env:GOOGLE_DRIVE_BACKUP_DIR='G:\My Drive\ai-daily-summary-backup'` を設定するか、`scripts/run_and_push.ps1 -BackupDir 'G:\My Drive\ai-daily-summary-backup'` を使います。未接続のパスは安全にスキップされます。
+- Google Drive for Desktop の `G:\My Drive\ai-daily-summary` が利用できる場合、`scripts/run_and_push.ps1` はそこへミラーします。未接続のときは安全にスキップされます。
+- `index.html` は固定の手書きリーダーテンプレートです。夜間実行とOllamaはこのHTMLを生成・編集せず、`data/`、`summaries/`、`state/seen.json` だけを更新します。

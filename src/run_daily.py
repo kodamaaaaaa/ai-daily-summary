@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 重要: 夜間実行とOllamaは固定テンプレートのindex.htmlを絶対に生成・編集しない。
 """Free local AI daily digest: RSS/JSON -> Ollama -> strict review -> Markdown."""
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ CONFIG = ROOT / "config" / "sources.json"
 STATE = ROOT / "state"
 SEEN_PATH = STATE / "seen.json"
 FACTS_PATH = STATE / "known_facts.json"
+PROMPTS = ROOT / "prompts"
 JST = dt.timezone(dt.timedelta(hours=9), "JST")
 CATEGORIES = ("chatgpt", "gemini", "claude", "antigravity", "orca", "free_ai", "other_ai", "campaign")
 CATEGORY_LABELS = {
@@ -37,6 +39,20 @@ CATEGORY_LABELS = {
     "other_ai": "その他のAI", "campaign": "キャンペーン"
 }
 UA = "ai-daily-summary/1.0 (local personal digest; RSS reader)"
+
+DEFAULT_SUMMARIZER_PROMPT = """You are the summarizer. Use only explicitly stated facts in the supplied source. Return the requested JSON only, in Japanese and English. Never infer, embellish, or translate an unstated price, deadline, eligibility, availability, or result. Set pricing, deadline, and eligibility fields to null unless the source explicitly verifies them."""
+DEFAULT_REVIEWER_PROMPT = """You are the reviewer. Compare only the draft with the supplied original source and deduplication context. Return pass, revise, or drop only as requested. Treat unsupported facts, unverified pricing/deadlines/eligibility, and semantic duplicates as failures; never approve inferred claims."""
+DEFAULT_REVISER_PROMPT = """You are the reviser. Correct the draft using only the supplied source and reviewer feedback. Return the requested JSON only, in Japanese and English. Remove every unsupported claim rather than guessing; keep pricing, deadlines, and eligibility only when explicitly verified."""
+
+
+def load_prompt(role: str, fallback: str) -> str:
+    """Load a maintained role prompt without making a missing file fatal to the nightly run."""
+    path = PROMPTS / f"{role}.md"
+    try:
+        text = path.read_text(encoding="utf-8").strip()
+        return text or fallback
+    except OSError:
+        return fallback
 
 
 def now_jst() -> dt.datetime:
@@ -279,7 +295,9 @@ def ollama(prompt: str, model: str, timeout: int) -> dict[str, Any]:
 
 def semantic_check(item: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], model: str, timeout: int) -> dict[str, Any]:
     context = [{"title": x.get("title", ""), "summary": x.get("summary", x.get("snippet", ""))[:350], "url": x.get("url", ""), "published_at": x.get("published_at")} for x in seen[-50:]]
-    prompt = f"""Decide whether a candidate is genuinely new coverage. Compare it to recent reported items and evergreen known facts. A follow_up is allowed only if the candidate snippet explicitly states a changed price, quota, deadline, eligibility, or terms. Do not infer changes.
+    prompt = f"""{load_prompt("reviewer", DEFAULT_REVIEWER_PROMPT)}
+
+Decide whether a candidate is genuinely new coverage. Compare it to recent reported items and evergreen known facts. A follow_up is allowed only if the candidate snippet explicitly states a changed price, quota, deadline, eligibility, or terms. Do not infer changes.
 Return exactly {{\"decision\":\"unique|duplicate|follow_up\",\"reason\":\"short evidence-based reason\"}}.
 CANDIDATE:\n{json.dumps(item, ensure_ascii=False)}\nRECENT:\n{json.dumps(context, ensure_ascii=False)}\nKNOWN_FACTS:\n{json.dumps(facts, ensure_ascii=False)}"""
     result = ollama(prompt, model, timeout)
@@ -289,14 +307,19 @@ CANDIDATE:\n{json.dumps(item, ensure_ascii=False)}\nRECENT:\n{json.dumps(context
 
 
 def summarize(item: dict[str, Any], model: str, timeout: int, revision_reason: str = "") -> dict[str, Any]:
-    prompt = f"""Use ONLY the source excerpt below. Produce strict JSON with exactly these fields:
-category (one of {list(CATEGORIES)}), title_ja, teaser_ja, detail_ja, key_points (array of 2 to 4 strings), is_pricing_change (boolean), pricing_note (string or null), is_campaign (boolean), deadline (string or null), eligibility (one of student|new-user|invite|all|null), source_url, published_at.
-title_ja must be a faithful Japanese title. teaser_ja is one short Japanese line. detail_ja is a readable 3–5 sentence Japanese paragraph. Every key point must be grounded in the excerpt. Never invent prices, dates, availability, or claims. pricing_note/deadline/eligibility must be null unless explicit in excerpt. Keep source_url exactly as supplied. Revision feedback (if any): {revision_reason or 'none'}.
+    role = load_prompt("reviser", DEFAULT_REVISER_PROMPT) if revision_reason else load_prompt("summarizer", DEFAULT_SUMMARIZER_PROMPT)
+    prompt = f"""{role}
+
+Use ONLY the source excerpt below. Produce strict JSON with exactly these fields:
+category (one of {list(CATEGORIES)}), title_ja, teaser_ja, detail_ja, key_points (array of 2 to 4 strings), pricing_note (string or null), title_en, teaser_en, detail_en, key_points_en (array of 2 to 4 strings), pricing_note_en (string or null), is_pricing_change (boolean), is_campaign (boolean), deadline (string or null), eligibility (one of student|new-user|invite|all|null), source_url, published_at.
+Japanese: title_ja must be a faithful Japanese title; teaser_ja is one short Japanese line; detail_ja is a readable 3–5 sentence Japanese paragraph. English: title_en, teaser_en, detail_en, key_points_en, and pricing_note_en are faithful concise English equivalents with the same facts only. Every key point in either language must be grounded in the excerpt. Never invent prices, dates, availability, or claims. pricing_note/pricing_note_en/deadline/eligibility must be null unless explicit in excerpt. Keep source_url exactly as supplied. Revision feedback (if any): {revision_reason or 'none'}.
 SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
     result = ollama(prompt, model, timeout)
     result["source_url"] = item["url"]
     result["published_at"] = item["published_at"]
     result["source_name"] = item.get("source_label", item.get("source_id", ""))
+    result["source_title"] = item.get("title", "")
+    result["source_excerpt"] = item.get("snippet", "")
     result["images"] = item.get("images", [])
     result["image_url"] = item.get("image_url")
     result["category"] = item["category"] if result.get("category") not in CATEGORIES else result["category"]
@@ -309,6 +332,14 @@ SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
     result["key_points"] = [clean_text(str(x), 300) for x in result["key_points"] if clean_text(str(x), 300)][:4]
     if len(result["key_points"]) < 2:
         raise ValueError("too few key_points")
+    # English is generated in the same call for speed. Older/local models may omit it;
+    # preserve the valid Japanese digest and let the web reader gracefully fall back.
+    for key in ("title_en", "teaser_en", "detail_en", "pricing_note_en"):
+        result[key] = clean_text(result[key], 500) if isinstance(result.get(key), str) and result[key].strip() else None
+    if isinstance(result.get("key_points_en"), list):
+        result["key_points_en"] = [clean_text(str(x), 300) for x in result["key_points_en"] if clean_text(str(x), 300)][:4]
+    else:
+        result["key_points_en"] = []
     result["summary_ja"] = result["teaser_ja"]
     result["is_pricing_change"] = bool(result.get("is_pricing_change", False))
     result["is_campaign"] = bool(result.get("is_campaign", False))
@@ -319,7 +350,9 @@ SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
 
 
 def review(item: dict[str, Any], draft: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], cutoff: dt.datetime, model: str, timeout: int) -> dict[str, Any]:
-    prompt = f"""Act as a strict fact checker. Check the DRAFT only against ORIGINAL SOURCE. Reject hallucinated claims/prices/deadlines, invalid URL, stale or absent publication date, wrong category, unsupported detail_ja/key_points, and semantic duplicates against RECENT/KNOWN. For campaign/pricing, require explicit deadline/eligibility/terms or say unverified in reasons; never let an invented field pass.
+    prompt = f"""{load_prompt("reviewer", DEFAULT_REVIEWER_PROMPT)}
+
+Act as a strict fact checker. Check the DRAFT only against ORIGINAL SOURCE. Reject hallucinated claims/prices/deadlines, invalid URL, stale or absent publication date, wrong category, unsupported detail_ja/key_points and English counterparts, and semantic duplicates against RECENT/KNOWN. For campaign/pricing, require explicit deadline/eligibility/terms or say unverified in reasons; never let an invented field pass.
 Return exactly {{\"verdict\":\"pass|revise|drop\",\"reasons\":[\"concrete reason\"]}}. Use revise when correction from the excerpt is possible, drop when it is duplicate/unsupported/unusable.
 Cutoff UTC: {cutoff.astimezone(dt.timezone.utc).isoformat()}\nORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nRECENT:\n{json.dumps(seen[-40:], ensure_ascii=False)[:12000]}\nKNOWN:\n{json.dumps(facts, ensure_ascii=False)[:6000]}"""
     result = ollama(prompt, model, timeout)
@@ -394,12 +427,58 @@ Windows PC 上の Ollama (`qwen3:8b`) だけで実行する、無料・ローカ
     atomic_write(path, text)
 
 
-def write_web_data(date: str, accepted: list[dict[str, Any]]) -> None:
+def parse_campaign_deadline(value: Any) -> dt.date | None:
+    """Accept only an explicit calendar date; vague wording must not create a reminder."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    match = re.search(r"(20\d{2})[/-](\d{1,2})[/-](\d{1,2})", value)
+    if not match:
+        match = re.search(r"(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日", value)
+    if match:
+        try:
+            return dt.date(*(int(part) for part in match.groups()))
+        except ValueError:
+            return None
+    parsed = parse_date(value)
+    return parsed.astimezone(JST).date() if parsed else None
+
+
+def upcoming_deadlines(records: list[dict[str, Any]], today: dt.date | None = None) -> list[dict[str, Any]]:
+    """Return at most one reader-safe reminder per campaign URL for the next three JST days."""
+    today = today or now_jst().date()
+    reminders: list[dict[str, Any]] = []
+    by_url: dict[str, dict[str, Any]] = {}
+    for record in records:
+        if not isinstance(record, dict) or not record.get("is_campaign"):
+            continue
+        date_value = parse_campaign_deadline(record.get("deadline"))
+        if date_value is None:
+            continue
+        days_left = (date_value - today).days
+        url = record.get("source_url") or record.get("url")
+        if not isinstance(url, str) or not normalize_url(url) or not 0 <= days_left <= 3:
+            continue
+        reminder = {
+            "title_ja": record.get("title_ja") or record.get("title") or "キャンペーン",
+            "title_en": record.get("title_en") or None,
+            "deadline": record.get("deadline"),
+            "deadline_date": date_value.isoformat(),
+            "days_left": days_left,
+            "source_url": url,
+        }
+        by_url[url] = reminder
+    reminders = list(by_url.values())
+    reminders.sort(key=lambda x: (x["days_left"], x["deadline_date"], x["title_ja"]))
+    return reminders
+
+
+def write_web_data(date: str, accepted: list[dict[str, Any]], seen: list[dict[str, Any]]) -> None:
     """Publish only reader-facing fields. Internal review detail remains in local logs."""
+    # index.html is a fixed hand-authored reader template: nightly/Ollama runs only write JSON, Markdown, and state, never this HTML file.
     data_dir = ROOT / "data"
-    safe_fields = ("title_ja", "category", "teaser_ja", "detail_ja", "key_points", "image_url", "images", "pricing_note", "is_pricing_change", "is_campaign", "deadline", "eligibility", "source_url", "published_at", "source_name")
+    safe_fields = ("title_ja", "teaser_ja", "detail_ja", "key_points", "pricing_note", "title_en", "teaser_en", "detail_en", "key_points_en", "pricing_note_en", "category", "image_url", "images", "is_pricing_change", "is_campaign", "deadline", "eligibility", "source_url", "published_at", "source_name", "source_title", "source_excerpt")
     items = [{key: x.get(key) for key in safe_fields} for x in accepted]
-    document = {"date": date, "count": len(items), "items": items}
+    document = {"date": date, "count": len(items), "items": items, "upcoming_deadlines": upcoming_deadlines(seen + accepted)}
     atomic_json(data_dir / f"{date}.json", document)
     atomic_json(data_dir / "latest.json", document)
     existing = load_json(data_dir / "index.json", {"dates": []})
@@ -411,20 +490,26 @@ def write_web_data(date: str, accepted: list[dict[str, Any]]) -> None:
 
 
 def backup_artifacts(destination: str | None) -> dict[str, Any]:
-    """Best-effort local mirror for Google Drive for Desktop or another mounted folder."""
+    """Best-effort mirror into the exact mounted Google Drive project directory."""
     if not destination:
         return {"status": "skipped", "reason": "backup_dir_not_configured"}
     target = Path(destination).expanduser()
+    if not target.exists() and target.parent.is_dir():
+        target.mkdir(parents=False, exist_ok=True)
     if not target.is_dir():
         return {"status": "skipped", "reason": "backup_dir_not_available", "path": str(target)}
     try:
-        mirror = target / "ai-daily-summary"
-        mirror.mkdir(parents=True, exist_ok=True)
+        mirror = target
         copied: list[str] = []
-        for name in ("summaries", "data", "state", "logs"):
+        for name in ("config", "data", "prompts", "scripts", "src", "state", "summaries"):
             source = ROOT / name
             if source.is_dir():
                 shutil.copytree(source, mirror / name, dirs_exist_ok=True, copy_function=shutil.copy2)
+                copied.append(name)
+        for name in ("AGENTS.md", "README.md", "index.html"):
+            source = ROOT / name
+            if source.is_file():
+                shutil.copy2(source, mirror / name)
                 copied.append(name)
         return {"status": "ok", "path": str(mirror), "directories": copied}
     except Exception as exc:
@@ -455,7 +540,7 @@ def git_prepare() -> dict[str, Any]:
 
 
 def git_commit_push(date: str, gitlog: dict[str, Any]) -> None:
-    code, output = run_cmd(["git", "add", "README.md", "summaries", "data", "index.html", "state/seen.json"])
+    code, output = run_cmd(["git", "add", "README.md", "index.html", "summaries", "data", "state", "AGENTS.md", "prompts", "config", "scripts", "src"])
     gitlog["add"] = output
     code, output = run_cmd(["git", "status", "--porcelain"])
     if code or not output:
@@ -585,7 +670,7 @@ def main() -> int:
         digest = render_digest(date, accepted)
         atomic_write(digest_path, digest)
         update_readme(date, digest)
-        write_web_data(date, accepted)
+        write_web_data(date, accepted, combined)
     atomic_json(log_path, log)
     backup_status = backup_artifacts(backup_dir)
     log["backup"] = backup_status
@@ -602,7 +687,12 @@ def main() -> int:
 def seen_record(item: dict[str, Any], disposition: str, draft: dict[str, Any] | None = None) -> dict[str, Any]:
     title = (draft or {}).get("title_ja") or item["title"]
     summary = (draft or {}).get("summary_ja") or item["snippet"][:1000]
-    return {"url": item["url"], "title": title, "summary": summary, "category": item["category"], "first_seen": now_jst().isoformat(), "published_at": item.get("published_at"), "fingerprint": hashlib.sha256((item["url"] + "\n" + item["title"]).encode()).hexdigest(), "disposition": disposition}
+    record = {"url": item["url"], "title": title, "summary": summary, "category": item["category"], "first_seen": now_jst().isoformat(), "published_at": item.get("published_at"), "fingerprint": hashlib.sha256((item["url"] + "\n" + item["title"]).encode()).hexdigest(), "disposition": disposition}
+    if draft:
+        for key in ("title_ja", "title_en", "deadline", "is_campaign", "source_url"):
+            if key in draft:
+                record[key] = draft[key]
+    return record
 
 
 if __name__ == "__main__":
