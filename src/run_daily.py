@@ -504,7 +504,8 @@ def backup_artifacts(destination: str | None) -> dict[str, Any]:
         for name in ("config", "data", "prompts", "scripts", "src", "state", "summaries"):
             source = ROOT / name
             if source.is_dir():
-                shutil.copytree(source, mirror / name, dirs_exist_ok=True, copy_function=shutil.copy2)
+                shutil.copytree(source, mirror / name, dirs_exist_ok=True, copy_function=shutil.copy2,
+                                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
                 copied.append(name)
         for name in ("AGENTS.md", "README.md", "index.html"):
             source = ROOT / name
