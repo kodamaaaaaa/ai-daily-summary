@@ -1,0 +1,122 @@
+[
+  {
+    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1886",
+    "title": "Antigravity CLIツールの再レビューのバグが使用量を引き上げる",
+    "summary": "Antigravity CLIツールの再レビューに関するバグが使用量に影響を与える可能性があります。",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:07.515186+09:00",
+    "published_at": "2026-12-19T15:01:06Z",
+    "fingerprint": "31cc20f8cf1eb175ae2929b644aa7d2b9ef07043f9b382fcd7991476a947491c",
+    "disposition": "pass"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent",
+    "title": "ジェミニエージェント",
+    "summary": "ジェミニエージェントが登場しました。",
+    "category": "gemini",
+    "first_seen": "2026-12-20T01:41:16.623771+09:00",
+    "published_at": "2026-12-19T14:33:04Z",
+    "fingerprint": "5465bbc17bef38c1934326de4551ad3f1d94aa27baa21d7989800951c6c51e24",
+    "disposition": "pass"
+  },
+  {
+    "url": "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19",
+    "title": "アントロピーがクラウドの安全対策を拡充してAI研究をブロック",
+    "summary": "AI研究のためのクラウドの安全対策が拡充されました。",
+    "category": "claude",
+    "first_seen": "2026-12-20T01:41:25.855962+09:00",
+    "published_at": "2026-12-19T08:50:35Z",
+    "fingerprint": "744f9b56dad0b297ac932506a29b49ff1c0536a7b51f42a700e4d7d622044a1a",
+    "disposition": "pass"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1LWjRRanBkZHJpU2pmc0lCeU8tU2tOVUtUZkktOG1ydmtFU2hEbnRVcFhxZWM5VEN5SUlkY2pYUHA1ME1VelRwUjVkQ2dkenR4bndDYkphQlc2eXJxYlNjNW42eDg2ZEdRQ0xKS2hpZ25XNDhLZklV?oc=5",
+    "title": "Google Expands Antigravity With Four Robotics Plugins - www.suaralandak.co.id",
+    "summary": "Google Expands Antigravity With Four Robotics Plugins www.suaralandak.co.id",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:27.181509+09:00",
+    "published_at": "2026-12-19T08:34:23Z",
+    "fingerprint": "ccf5f00366a540bb51e17fae883bf08049e16afb4b1ee9fab696e3be244c3bab",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZ3Zua29Oczd4eDBVNjBzVU5vWHB5M29ja1pfQjVrVlBlYXp1M21HbmlNa0x4RGZvNjZ0NzJEeVZ1RGlzRGdlZjRYSTg2M0I3OXQ3VnVpRENmQjF4a3RxazFLN1YtNk9HbTMzY2lMVGNFd3M4aUJiX3Q3ZzBvMHVuSHBXNjU3VERSc0NWMXFyZm84NjBfVlk4eXBSX1R2Q0JjMGs3UHpFWEVuNFpoZ3c?oc=5",
+    "title": "Google launches Gemini Helium to replace Hydrogen for high-volume tasks - India News Network",
+    "summary": "Google launches Gemini Helium to replace Hydrogen for high-volume tasks India News Network",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:29.067001+09:00",
+    "published_at": "2026-12-19T08:26:13Z",
+    "fingerprint": "0e947d294c2c921d3ba936ed096043d29852c821284edebedec8f1d22482cea9",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313",
+    "title": "Expanding safeguards to protect against cyberattacks",
+    "summary": "Expanding safeguards to protect against cyberattacks",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:30.239779+09:00",
+    "published_at": "2026-12-19T07:34:36Z",
+    "fingerprint": "91599ad74647ddcbfb2b8a8b9464cd387ea15ea17acc781d64ffb2816810d46c",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUVNHXzlKSGZuWWRqU25UdG5FQzhDTGk3eXRBMF82S2NsaTNIWHQzZExrTGxGaVVtR0c5cUh4bS1zLTgtcG95UnV6NFRjQW1hSDNyc3I3ci1IcWZtSm9McGx2UFJaX0tLMXpiS3hOUWdUWkNjTlJLSVZYRGI3MXZ3c3FLc1hzcmxtaU5sbkg1MmdreUh3YkUtVFJUM0NTZWhYWWVOT3c0V3lTTVI0TEVNUF80RW1aa2s4cHVDWFVFemJwT1h2WW5VT2pZVThxY01iQUNiQV9ULTg1akw4dTVHLWhicjhuaUFaN0lN0gHyAUFVX3lxTE11MjJ5VU52elZDREZfYk51cWR5ZG8tUFdTalg1T3IxZGF4cVpqYUhra3ZnMFpjMWNITERmUFVKbFl4cFVDQmRqdGJjS3VSWXdrN2JPRHhXeG5UVlQxYXQxdnJIX3RTWkFSWk91ekozVGdGZDJSdUd1X0FaTjhuS0d1dDE3NmNyQjBtTldBZWwwejZvSVUtQzFGcFpGZU0tRFB6MlhRYy1Tbzh0dlc2akFHMHZ4ZmdhVFFqUkFVYWJRbnY4ZE1Gblh3OTlQc3U3QzNhWXBVbzZFZXdPWEVOMVNoVDFud0s0OFd2TFVNYlU3ZFRn?oc=5",
+    "title": "Google launches Gemini Helium, touting “best-in-class intelligence” for high volume workflows - The Hindu",
+    "summary": "Google launches Gemini Helium, touting “best-in-class intelligence” for high volume workflows The Hindu",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:32.393588+09:00",
+    "published_at": "2026-12-19T06:43:49Z",
+    "fingerprint": "a0752c0aa419895301fa9dd7be36e9bcfc36170dc1965eb4d6fd83772b42ef44",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership",
+    "title": "Nvidia will charge $5 per GPU-hour to rent AI servers",
+    "summary": "Nvidia will charge $5 per GPU-hour to rent AI servers",
+    "category": "other_ai",
+    "first_seen": "2026-12-20T01:41:34.631317+09:00",
+    "published_at": "2026-12-19T05:02:02Z",
+    "fingerprint": "c2169bd0a158d243454987a437162d73a35e11beb25bbf0766b21972403ba624",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+    "title": "ChatGPT' s Skydive voice control is now on Windows",
+    "summary": "ChatGPT' s Skydive voice control is now on Windows",
+    "category": "other_ai",
+    "first_seen": "2026-12-20T01:41:36.850235+09:00",
+    "published_at": "2026-12-19T01:29:51Z",
+    "fingerprint": "3e2137976c44808a2afe34c46b96fc29a8634d67aa60c0e21304b6eb691f6401",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5yTXQxdGdPV3FmZ3R2NzFjWGtCclo4dDdTN0dHS084WXVXYnBzeTk3NUVienFCS3hEUDRwQmNOTjYwRUdpUEFnZg?oc=5",
+    "title": "AI Detectors 2026: Accuracy, Best Tools & How They Work - Fello AI",
+    "summary": "AI Detectors 2026: Accuracy, Best Tools & How They Work Fello AI",
+    "category": "campaign",
+    "first_seen": "2026-12-20T01:41:39.535067+09:00",
+    "published_at": "2026-12-19T00:03:03Z",
+    "fingerprint": "3eac660dcdd175479145bc403ac3ac8be10a2ebe5a5efe39118b9ca16e5c7d38",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0VHJZN3hXenV0X1ozaXVxWldTQ2wtak9lZHptcXdhX3BZQVdvM2tMOGdEbDRmYW05dUpkNld5UHFwTndqTXlocEtsWUZiSERkMjl5LVNlLU44NVQ4WXRVaV9NMWFPVWlfd0ZCTi1zX1M2X2k4MUdHM01jNA?oc=5",
+    "title": "Google DeepMind says 25 Gemini Helium subagents playtested a game for Gemini Neon to fix - Crypto Briefing",
+    "summary": "Google DeepMind says 25 Gemini Helium subagents playtested a game for Gemini Neon to fix Crypto Briefing",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:41.882080+09:00",
+    "published_at": "2026-12-18T23:44:23Z",
+    "fingerprint": "261c98b0b6af7ec0f1792f8c0dd250e9b807a41c8572983215ae65476c45cac3",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBKa0s0NE9FbldRM1ZzUkZ6TmdfeUptNElsRkMzaDBpQ05lel9NTi1DWHNVR3U1cmNTZVFPY2Nka3ZfV19GZHhXQTlpZlRSaHJ4a2c?oc=5",
+    "title": "Google Launches Gemini Helium For High-Volume AI Workloads At $1.50 Per Million Input Tokens - Pulse 2.0",
+    "summary": "Google Launches Gemini Helium For High-Volume AI Workloads At $1.50 Per Million Input Tokens Pulse 2.0",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T01:41:44.362362+09:00",
+    "published_at": "2026-12-18T23:01:27Z",
+    "fingerprint": "cd697cf8ad4be6a731d17caadb94dcb93b3fef3a1073398fabf65dd77c8558ee",
+    "disposition": "semantic_drop"
+  }
+]

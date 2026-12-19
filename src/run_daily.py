@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""Free local AI daily digest: RSS/JSON -> Ollama -> strict review -> Markdown."""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import difflib
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "sources.json"
+STATE = ROOT / "state"
+SEEN_PATH = STATE / "seen.json"
+FACTS_PATH = STATE / "known_facts.json"
+JST = dt.timezone(dt.timedelta(hours=9), "JST")
+CATEGORIES = ("chatgpt", "gemini", "claude", "antigravity", "orca", "free_ai", "other_ai", "campaign")
+CATEGORY_LABELS = {
+    "chatgpt": "ChatGPT / OpenAI", "gemini": "Gemini / Google", "claude": "Claude / Anthropic",
+    "antigravity": "Google Antigravity", "orca": "Orca / エージェントIDE", "free_ai": "無料・オープンAI",
+    "other_ai": "その他のAI", "campaign": "キャンペーン"
+}
+UA = "ai-daily-summary/1.0 (local personal digest; RSS reader)"
+
+
+def now_jst() -> dt.datetime:
+    return dt.datetime.now(JST)
+
+
+def atomic_json(path: Path, value: Any) -> None:
+    atomic_write(path, json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+
+def atomic_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False, newline="\n") as f:
+        f.write(text)
+        name = f.name
+    os.replace(name, path)
+
+
+def load_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def clean_text(value: str, limit: int = 5000) -> str:
+    value = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    return re.sub(r"\s+", " ", value).strip()[:limit]
+
+
+def normalize_url(url: str) -> str:
+    try:
+        p = urllib.parse.urlsplit(url.strip())
+        if p.scheme not in ("http", "https") or not p.netloc:
+            return ""
+        kept = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+                if not (k.lower().startswith("utm_") or k.lower() in {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source"})]
+        return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/") or "/", urllib.parse.urlencode(kept), ""))
+    except ValueError:
+        return ""
+
+
+def parse_date(value: str | None) -> dt.datetime | None:
+    if not value:
+        return None
+    value = value.strip()
+    try:
+        result = parsedate_to_datetime(value)
+        return result.replace(tzinfo=dt.timezone.utc) if result.tzinfo is None else result
+    except (TypeError, ValueError, IndexError):
+        pass
+    try:
+        normalized = value.replace("Z", "+00:00")
+        result = dt.datetime.fromisoformat(normalized)
+        return result.replace(tzinfo=dt.timezone.utc) if result.tzinfo is None else result
+    except ValueError:
+        return None
+
+
+def iso_date(value: str | None) -> str | None:
+    parsed = parse_date(value)
+    return parsed.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z") if parsed else None
+
+
+def get_url(url: str, timeout: int) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/json, text/xml, */*"})
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        if response.status >= 400:
+            raise RuntimeError(f"HTTP {response.status}")
+        return response.read()
+
+
+class ImageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.images: list[str] = []
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = {k.lower(): (v or "") for k, v in attrs}
+        if tag.lower() == "meta" and a.get("property", "").lower() in {"og:image", "twitter:image"}:
+            self.images.append(a.get("content", ""))
+        elif tag.lower() == "meta" and a.get("name", "").lower() in {"twitter:image", "twitter:image:src"}:
+            self.images.append(a.get("content", ""))
+        elif tag.lower() == "img":
+            self.images.append(a.get("src") or a.get("data-src") or "")
+
+
+def usable_image(url: str, page_url: str) -> str:
+    value = urllib.parse.urljoin(page_url, (url or "").strip())
+    normal = normalize_url(value)
+    low = normal.lower()
+    if not normal or any(x in low for x in ("pixel", "tracking", "favicon", "icon.", "logo.")):
+        return ""
+    return normal
+
+
+def extract_article_images(item: dict[str, Any], timeout: int) -> list[str]:
+    """Best-effort OG/Twitter/inline image extraction; source failures stay non-fatal."""
+    data = get_url(item["url"], timeout)
+    # Do not parse arbitrary binary responses as HTML.
+    text = data[:1_500_000].decode("utf-8", errors="replace")
+    parser = ImageParser()
+    parser.feed(text)
+    images: list[str] = []
+    for raw in parser.images:
+        image = usable_image(raw, item["url"])
+        if image and image not in images:
+            images.append(image)
+        if len(images) == 5:
+            break
+    return images
+
+
+def child_text(node: ET.Element, names: set[str]) -> str:
+    for element in node.iter():
+        if element is node:
+            continue
+        if element.tag.rsplit("}", 1)[-1].lower() in names:
+            return "".join(element.itertext()).strip()
+    return ""
+
+
+def parse_feed(data: bytes, source: dict[str, Any]) -> list[dict[str, Any]]:
+    root = ET.fromstring(data)
+    result: list[dict[str, Any]] = []
+    for node in root.iter():
+        local = node.tag.rsplit("}", 1)[-1].lower()
+        if local not in {"item", "entry"}:
+            continue
+        title = clean_text(child_text(node, {"title"}), 500)
+        summary = clean_text(child_text(node, {"description", "summary", "content", "encoded"}))
+        published = child_text(node, {"pubdate", "published", "updated", "date"})
+        link = ""
+        for child in node.iter():
+            if child.tag.rsplit("}", 1)[-1].lower() == "link":
+                link = child.attrib.get("href") or (child.text or "")
+                if link:
+                    break
+        if title and normalize_url(link):
+            result.append(make_item(source, title, summary or title, link, published))
+    return result
+
+
+def make_item(source: dict[str, Any], title: str, snippet: str, url: str, published: str | None) -> dict[str, Any]:
+    normalized = normalize_url(url)
+    return {
+        "category": source["category"], "title": clean_text(title, 500), "snippet": clean_text(snippet, 5000),
+        "url": normalized, "published_at": iso_date(published), "source_id": source["id"], "source_label": source.get("label", source["id"])
+    }
+
+
+def fetch_source(source: dict[str, Any], timeout: int) -> list[dict[str, Any]]:
+    kind = source["kind"]
+    if kind == "rss":
+        return parse_feed(get_url(source["url"], timeout), source)
+    if kind == "hn_algolia":
+        query = urllib.parse.urlencode({"query": source["query"], "tags": "story", "hitsPerPage": 50})
+        data = json.loads(get_url("https://hn.algolia.com/api/v1/search_by_date?" + query, timeout))
+        return [make_item(source, hit.get("title") or hit.get("story_title") or "", hit.get("story_text") or hit.get("title") or "",
+                          hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}", hit.get("created_at"))
+                for hit in data.get("hits", []) if hit.get("title") or hit.get("story_title")]
+    if kind == "github_releases":
+        url = f"https://api.github.com/repos/{source['repo']}/releases?per_page=20"
+        data = json.loads(get_url(url, timeout))
+        return [make_item(source, r.get("name") or r.get("tag_name") or "", r.get("body") or "", r.get("html_url") or "", r.get("published_at")) for r in data]
+    raise ValueError(f"unsupported source kind: {kind}")
+
+
+def tokens(text: str) -> set[str]:
+    return {x for x in re.findall(r"[\w\-]{2,}", text.lower(), flags=re.UNICODE) if x not in {"the", "and", "for", "with", "from", "this", "that"}}
+
+
+def title_similar(a: str, b: str) -> bool:
+    ratio = difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+    at, bt = tokens(a), tokens(b)
+    overlap = len(at & bt) / max(1, min(len(at), len(bt)))
+    return ratio >= 0.86 or overlap >= 0.78
+
+
+def deterministic_dedupe(candidates: list[dict[str, Any]], seen: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    unique: list[dict[str, Any]] = []
+    skipped: list[dict[str, Any]] = []
+    references = list(seen)
+    for item in candidates:
+        reason = ""
+        for prior in references:
+            if item["url"] and item["url"] == prior.get("url"):
+                reason = "normalized_url_match"
+                break
+            if title_similar(item["title"], prior.get("title", "")):
+                reason = "title_similarity"
+                break
+        if reason:
+            skipped.append({"title": item["title"], "url": item["url"], "reason": reason})
+        else:
+            unique.append(item)
+            references.append(item)
+    return unique, skipped
+
+
+def extract_json(text: str) -> dict[str, Any]:
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.I | re.S).strip()
+    try:
+        value = json.loads(text)
+        if isinstance(value, dict):
+            return value
+    except json.JSONDecodeError:
+        pass
+    start = text.find("{")
+    if start >= 0:
+        depth, quoted, escaped = 0, False, False
+        for i, char in enumerate(text[start:], start):
+            if quoted:
+                if char == '"' and not escaped:
+                    quoted = False
+                escaped = char == "\\" and not escaped
+                continue
+            if char == '"':
+                quoted = True
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    value = json.loads(text[start:i + 1])
+                    if isinstance(value, dict):
+                        return value
+    raise ValueError("model returned no JSON object")
+
+
+def ollama(prompt: str, model: str, timeout: int) -> dict[str, Any]:
+    payload = json.dumps({"model": model, "stream": False, "think": False, "format": "json", "messages": [
+        {"role": "system", "content": "You are a careful Japanese news editor. Return JSON only; do not use markdown or hidden reasoning."},
+        {"role": "user", "content": prompt}
+    ]}).encode()
+    request = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=payload, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        data = json.loads(response.read())
+    return extract_json(data["message"]["content"])
+
+
+def semantic_check(item: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], model: str, timeout: int) -> dict[str, Any]:
+    context = [{"title": x.get("title", ""), "summary": x.get("summary", x.get("snippet", ""))[:350], "url": x.get("url", ""), "published_at": x.get("published_at")} for x in seen[-50:]]
+    prompt = f"""Decide whether a candidate is genuinely new coverage. Compare it to recent reported items and evergreen known facts. A follow_up is allowed only if the candidate snippet explicitly states a changed price, quota, deadline, eligibility, or terms. Do not infer changes.
+Return exactly {{\"decision\":\"unique|duplicate|follow_up\",\"reason\":\"short evidence-based reason\"}}.
+CANDIDATE:\n{json.dumps(item, ensure_ascii=False)}\nRECENT:\n{json.dumps(context, ensure_ascii=False)}\nKNOWN_FACTS:\n{json.dumps(facts, ensure_ascii=False)}"""
+    result = ollama(prompt, model, timeout)
+    if result.get("decision") not in {"unique", "duplicate", "follow_up"}:
+        raise ValueError("invalid semantic decision")
+    return result
+
+
+def summarize(item: dict[str, Any], model: str, timeout: int, revision_reason: str = "") -> dict[str, Any]:
+    prompt = f"""Use ONLY the source excerpt below. Produce strict JSON with exactly these fields:
+category (one of {list(CATEGORIES)}), title_ja, teaser_ja, detail_ja, key_points (array of 2 to 4 strings), is_pricing_change (boolean), pricing_note (string or null), is_campaign (boolean), deadline (string or null), eligibility (one of student|new-user|invite|all|null), source_url, published_at.
+title_ja must be a faithful Japanese title. teaser_ja is one short Japanese line. detail_ja is a readable 3–5 sentence Japanese paragraph. Every key point must be grounded in the excerpt. Never invent prices, dates, availability, or claims. pricing_note/deadline/eligibility must be null unless explicit in excerpt. Keep source_url exactly as supplied. Revision feedback (if any): {revision_reason or 'none'}.
+SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
+    result = ollama(prompt, model, timeout)
+    result["source_url"] = item["url"]
+    result["published_at"] = item["published_at"]
+    result["source_name"] = item.get("source_label", item.get("source_id", ""))
+    result["images"] = item.get("images", [])
+    result["image_url"] = item.get("image_url")
+    result["category"] = item["category"] if result.get("category") not in CATEGORIES else result["category"]
+    for key in ("title_ja", "teaser_ja", "detail_ja"):
+        if not isinstance(result.get(key), str) or not result[key].strip():
+            raise ValueError(f"missing {key}")
+        result[key] = clean_text(result[key], 500)
+    if not isinstance(result.get("key_points"), list):
+        raise ValueError("missing key_points")
+    result["key_points"] = [clean_text(str(x), 300) for x in result["key_points"] if clean_text(str(x), 300)][:4]
+    if len(result["key_points"]) < 2:
+        raise ValueError("too few key_points")
+    result["summary_ja"] = result["teaser_ja"]
+    result["is_pricing_change"] = bool(result.get("is_pricing_change", False))
+    result["is_campaign"] = bool(result.get("is_campaign", False))
+    for key in ("pricing_note", "deadline", "eligibility"):
+        if result.get(key) is not None and not isinstance(result[key], str):
+            result[key] = None
+    return result
+
+
+def review(item: dict[str, Any], draft: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], cutoff: dt.datetime, model: str, timeout: int) -> dict[str, Any]:
+    prompt = f"""Act as a strict fact checker. Check the DRAFT only against ORIGINAL SOURCE. Reject hallucinated claims/prices/deadlines, invalid URL, stale or absent publication date, wrong category, unsupported detail_ja/key_points, and semantic duplicates against RECENT/KNOWN. For campaign/pricing, require explicit deadline/eligibility/terms or say unverified in reasons; never let an invented field pass.
+Return exactly {{\"verdict\":\"pass|revise|drop\",\"reasons\":[\"concrete reason\"]}}. Use revise when correction from the excerpt is possible, drop when it is duplicate/unsupported/unusable.
+Cutoff UTC: {cutoff.astimezone(dt.timezone.utc).isoformat()}\nORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nRECENT:\n{json.dumps(seen[-40:], ensure_ascii=False)[:12000]}\nKNOWN:\n{json.dumps(facts, ensure_ascii=False)[:6000]}"""
+    result = ollama(prompt, model, timeout)
+    if result.get("verdict") not in {"pass", "revise", "drop"}:
+        raise ValueError("invalid review verdict")
+    reasons = result.get("reasons", [])
+    result["reasons"] = [clean_text(str(x), 400) for x in reasons] if isinstance(reasons, list) else ["reviewer returned no reasons"]
+    return result
+
+
+def md_escape(text: str) -> str:
+    return text.replace("\n", " ").strip()
+
+
+def render_digest(date: str, accepted: list[dict[str, Any]]) -> str:
+    lines = [f"# AIデイリーまとめ — {date}", "", "公開ソースをもとに整理したAIの新着です。キャンペーンの条件は必ずリンク先で再確認してください。", ""]
+    def section(icon: str, title: str, items: list[dict[str, Any]]) -> None:
+        lines.extend([f"## {icon} {title}", ""])
+        if not items:
+            lines.extend(["該当する新着はありません。", ""])
+        for x in items:
+            extras = []
+            if x.get("pricing_note"): extras.append(f"料金: {x['pricing_note']}")
+            if x.get("deadline"): extras.append(f"期限: {x['deadline']}")
+            if x.get("eligibility"): extras.append(f"対象: {x['eligibility']}")
+            suffix = "（" + " / ".join(extras) + "）" if extras else ""
+            lines.extend([f"- **{md_escape(x['title_ja'])}** — {md_escape(x['summary_ja'])}{suffix} [出典]({x['source_url']})", ""])
+    section("🎁", "学割・無料キャンペーン・招待特典", [x for x in accepted if x["category"] == "campaign" or x.get("is_campaign")])
+    section("💰", "料金・無料枠・プラン変更", [x for x in accepted if x.get("is_pricing_change")])
+    for category in CATEGORIES:
+        section("📰", CATEGORY_LABELS[category], [x for x in accepted if x["category"] == category and not (category == "campaign" or x.get("is_campaign") or x.get("is_pricing_change"))])
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def update_readme(date: str, digest: str) -> None:
+    path = ROOT / "README.md"
+    marker_a, marker_b = "<!-- LATEST_DIGEST_START -->", "<!-- LATEST_DIGEST_END -->"
+    archive_a, archive_b = "<!-- ARCHIVE_START -->", "<!-- ARCHIVE_END -->"
+    if path.exists():
+        text = path.read_text(encoding="utf-8")
+    else:
+        text = """# AI Daily Summary
+
+Windows PC 上の Ollama (`qwen3:8b`) だけで実行する、無料・ローカル完結のAIニュース日報です。外部の有料APIキーは使いません。
+
+## 最新ダイジェスト
+
+<!-- LATEST_DIGEST_START -->
+<!-- LATEST_DIGEST_END -->
+
+## アーカイブ
+
+| 日付 | 要約 |
+|---|---|
+<!-- ARCHIVE_START -->
+<!-- ARCHIVE_END -->
+
+## 使い方
+
+- 手動実行: `python src/run_daily.py --max-items 12`。push も行う場合は `powershell -ExecutionPolicy Bypass -File scripts/run_and_push.ps1`。
+- 既知の恒久情報は `state/known_facts.json` の `facts` に `title`、`summary`、`urls`、`category` を追加してください。価格、期限、対象条件の明確な更新だけは新規候補になり得ます。
+- 実行時刻は `scripts/register_task.ps1 -Time '00:00'` の `-Time` を変更して再登録します。既定では05:00 JSTを公開締切とし、04:45以降は新規モデル処理を始めません（`--deadline-hour`、`--reserve-minutes`、`--max-runtime-minutes`で変更可）。PCのローカル時刻がJSTであることを確認してください。
+"""
+    latest = f"{marker_a}\n{digest.rstrip()}\n{marker_b}"
+    text = re.sub(re.escape(marker_a) + r".*?" + re.escape(marker_b), latest, text, flags=re.S)
+    row = f"| {date} | [要約](summaries/{date}.md) |"
+    archive_body = re.search(re.escape(archive_a) + r"(.*?)" + re.escape(archive_b), text, re.S)
+    old_rows = archive_body.group(1).strip().splitlines() if archive_body else []
+    rows = [r for r in old_rows if f"summaries/{date}.md" not in r]
+    archive = archive_a + "\n" + "\n".join([row] + rows) + "\n" + archive_b
+    text = re.sub(re.escape(archive_a) + r".*?" + re.escape(archive_b), archive, text, flags=re.S)
+    atomic_write(path, text)
+
+
+def write_web_data(date: str, accepted: list[dict[str, Any]]) -> None:
+    """Publish only reader-facing fields. Internal review detail remains in local logs."""
+    data_dir = ROOT / "data"
+    safe_fields = ("title_ja", "category", "teaser_ja", "detail_ja", "key_points", "image_url", "images", "pricing_note", "is_pricing_change", "is_campaign", "deadline", "eligibility", "source_url", "published_at", "source_name")
+    items = [{key: x.get(key) for key in safe_fields} for x in accepted]
+    document = {"date": date, "count": len(items), "items": items}
+    atomic_json(data_dir / f"{date}.json", document)
+    atomic_json(data_dir / "latest.json", document)
+    existing = load_json(data_dir / "index.json", {"dates": []})
+    dates = existing.get("dates", []) if isinstance(existing, dict) else []
+    dates = [x for x in dates if x.get("date") != date]
+    dates.insert(0, {"date": date, "count": len(items)})
+    dates.sort(key=lambda x: x.get("date", ""), reverse=True)
+    atomic_json(data_dir / "index.json", {"dates": dates})
+
+
+def run_cmd(args: list[str]) -> tuple[int, str]:
+    completed = subprocess.run(args, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+    return completed.returncode, completed.stdout.strip()
+
+
+def git_prepare() -> dict[str, Any]:
+    result: dict[str, Any] = {"requested": True, "actions": [], "push": "not_attempted"}
+    if not (ROOT / ".git").exists():
+        code, output = run_cmd(["git", "init", "-b", "main"])
+        result["actions"].append({"init": output, "ok": code == 0})
+    code, remote = run_cmd(["git", "remote", "get-url", "origin"])
+    if code != 0:
+        code, output = run_cmd(["git", "remote", "add", "origin", "https://github.com/kodamaaaaaa/ai-daily-summary.git"])
+        result["actions"].append({"remote_add": output, "ok": code == 0})
+    code, status = run_cmd(["git", "status", "--porcelain"])
+    if code == 0 and not status:
+        code, output = run_cmd(["git", "pull", "--rebase", "origin", "main"])
+        result["actions"].append({"pull_rebase": output, "ok": code == 0})
+    else:
+        result["actions"].append({"pull_rebase": "skipped: local worktree is not clean", "ok": False})
+    return result
+
+
+def git_commit_push(date: str, gitlog: dict[str, Any]) -> None:
+    code, output = run_cmd(["git", "add", "README.md", "summaries", "data", "index.html", "state/seen.json"])
+    gitlog["add"] = output
+    code, output = run_cmd(["git", "status", "--porcelain"])
+    if code or not output:
+        gitlog["push"] = "nothing_to_commit"
+        return
+    code, output = run_cmd(["git", "commit", "-m", f"chore: daily AI summary {date}"])
+    gitlog["commit"] = output
+    if code:
+        gitlog["push"] = "commit_failed"
+        return
+    code, output = run_cmd(["git", "push", "origin", "main"])
+    gitlog["push"] = "succeeded" if code == 0 else "authentication_or_network_failed"
+    gitlog["push_output"] = output[-2000:]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--max-items", type=int, default=30)
+    parser.add_argument("--window-hours", type=int, default=None)
+    parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--push", action="store_true")
+    parser.add_argument("--ollama-timeout", type=int, default=180)
+    parser.add_argument("--deadline-hour", type=float, default=5.0, help="JST publish deadline hour (00:00–23:59); use 5 for 05:00")
+    parser.add_argument("--reserve-minutes", type=int, default=15, help="Stop new model work this many minutes before the deadline")
+    parser.add_argument("--max-runtime-minutes", type=int, default=290, help="Hard runtime cap; 290 leaves 10 minutes in a 00:00–05:00 run")
+    args = parser.parse_args()
+    config = load_json(CONFIG, {})
+    sources = config.get("sources", [])
+    seen = load_json(SEEN_PATH, [])
+    if not isinstance(seen, list): seen = []
+    facts_doc = load_json(FACTS_PATH, {"facts": []})
+    facts = facts_doc.get("facts", []) if isinstance(facts_doc, dict) else []
+    date = now_jst().date().isoformat()
+    run_started = now_jst()
+    deadline = dt.datetime.combine(run_started.date(), dt.time.min, tzinfo=JST) + dt.timedelta(hours=args.deadline_hour)
+    if deadline <= run_started:
+        deadline += dt.timedelta(days=1)
+    stop_new_work_at = min(deadline - dt.timedelta(minutes=max(0, args.reserve_minutes)), run_started + dt.timedelta(minutes=max(1, args.max_runtime_minutes)))
+    first_run = not seen
+    hours = args.window_hours if args.window_hours is not None else (168 if first_run else 48)
+    cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
+    gitlog = git_prepare() if args.push else {"requested": False}
+    feed_errors: list[dict[str, str]] = []
+    raw: list[dict[str, Any]] = []
+    for source in sources:
+        try:
+            items = fetch_source(source, int(config.get("request_timeout_seconds", 20)))
+            raw.extend(items)
+        except Exception as exc:  # independent feeds must never terminate the digest
+            feed_errors.append({"source_id": source.get("id", "unknown"), "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
+    fresh = [x for x in raw if x.get("published_at") and parse_date(x["published_at"]) and parse_date(x["published_at"]).astimezone(dt.timezone.utc) >= cutoff]
+    fresh.sort(key=lambda x: x["published_at"] or "", reverse=True)
+    candidates, l1_skipped = deterministic_dedupe(fresh, seen)
+    candidates = candidates[:max(0, args.max_items)]
+    image_errors: list[dict[str, str]] = []
+    for item in candidates:
+        try:
+            images = extract_article_images(item, int(config.get("request_timeout_seconds", 20)))
+            item["images"] = images
+            item["image_url"] = images[0] if images else None
+        except Exception as exc:
+            item["images"], item["image_url"] = [], None
+            image_errors.append({"url": item["url"], "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
+    decisions: list[dict[str, Any]] = []
+    accepted: list[dict[str, Any]] = []
+    newly_seen: list[dict[str, Any]] = []
+    time_budget_exhausted = False
+    for item in candidates:
+        if now_jst() >= stop_new_work_at:
+            time_budget_exhausted = True
+            break
+        record: dict[str, Any] = {"item": item, "semantic": None, "rounds": []}
+        try:
+            sem = semantic_check(item, seen + newly_seen, facts, args.model, args.ollama_timeout)
+            record["semantic"] = sem
+            if sem["decision"] == "duplicate":
+                record["final"] = "drop"
+                record["reasons"] = ["semantic_duplicate: " + sem.get("reason", "")]
+                newly_seen.append(seen_record(item, "semantic_drop"))
+                decisions.append(record)
+                continue
+            draft = summarize(item, args.model, args.ollama_timeout)
+            for round_num in range(3):
+                if now_jst() >= stop_new_work_at:
+                    record["final"] = "error"
+                    record["reasons"] = ["time_budget_reached_before_review"]
+                    time_budget_exhausted = True
+                    break
+                verdict = review(item, draft, seen + newly_seen, facts, cutoff, args.model, args.ollama_timeout)
+                record["rounds"].append({"round": round_num + 1, "draft": draft, "review": verdict})
+                if verdict["verdict"] == "pass":
+                    draft["semantic_decision"] = sem["decision"]
+                    accepted.append(draft)
+                    record["final"] = "pass"
+                    record["reasons"] = verdict["reasons"]
+                    newly_seen.append(seen_record(item, "pass", draft))
+                    break
+                if verdict["verdict"] == "drop" or round_num == 2:
+                    record["final"] = "drop"
+                    record["reasons"] = verdict["reasons"] + (["revision_limit_reached"] if round_num == 2 and verdict["verdict"] == "revise" else [])
+                    newly_seen.append(seen_record(item, "review_drop"))
+                    break
+                draft = summarize(item, args.model, args.ollama_timeout, "; ".join(verdict["reasons"]))
+            if time_budget_exhausted:
+                decisions.append(record)
+                break
+        except Exception as exc:
+            record["final"] = "error"
+            record["reasons"] = [f"{type(exc).__name__}: {str(exc)[:500]}"]
+        decisions.append(record)
+    # Preserve latest record per normalized URL, bounded so state remains manageable.
+    by_url = {x.get("url"): x for x in seen if x.get("url")}
+    for entry in newly_seen: by_url[entry["url"]] = entry
+    combined = sorted(by_url.values(), key=lambda x: x.get("first_seen", ""))[-5000:]
+    atomic_json(SEEN_PATH, combined)
+    log = {
+        "date": date, "generated_at": now_jst().isoformat(), "window_hours": hours, "model": args.model,
+        "time_budget": {"started_at": run_started.isoformat(), "deadline": deadline.isoformat(), "stop_new_work_at": stop_new_work_at.isoformat(), "exhausted": time_budget_exhausted},
+        "counts": {"sources": len(sources), "raw": len(raw), "fresh": len(fresh), "candidates": len(candidates), "pass": sum(x.get("final") == "pass" for x in decisions), "revise": sum(max(0, len(x.get("rounds", [])) - 1) for x in decisions), "drop": sum(x.get("final") == "drop" for x in decisions), "errors": sum(x.get("final") == "error" for x in decisions), "dedup_layer1": len(l1_skipped)},
+        "feed_errors": feed_errors, "image_errors": image_errors, "dedup_layer1_skipped": l1_skipped, "decisions": decisions, "git": gitlog
+    }
+    digest_path = ROOT / "summaries" / f"{date}.md"
+    log_path = ROOT / "logs" / f"{date}-review.json"
+    if accepted:
+        digest = render_digest(date, accepted)
+        atomic_write(digest_path, digest)
+        update_readme(date, digest)
+        write_web_data(date, accepted)
+    atomic_json(log_path, log)
+    if args.push:
+        git_commit_push(date, gitlog)
+        log["git"] = gitlog
+        atomic_json(log_path, log)
+    counts = log["counts"]
+    print(json.dumps({"date": date, "summary_written": bool(accepted), "summary_path": str(digest_path), "log_path": str(log_path), "counts": counts, "feed_errors": len(feed_errors), "git": gitlog}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def seen_record(item: dict[str, Any], disposition: str, draft: dict[str, Any] | None = None) -> dict[str, Any]:
+    title = (draft or {}).get("title_ja") or item["title"]
+    summary = (draft or {}).get("summary_ja") or item["snippet"][:1000]
+    return {"url": item["url"], "title": title, "summary": summary, "category": item["category"], "first_seen": now_jst().isoformat(), "published_at": item.get("published_at"), "fingerprint": hashlib.sha256((item["url"] + "\n" + item["title"]).encode()).hexdigest(), "disposition": disposition}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

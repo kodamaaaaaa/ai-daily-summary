@@ -1,0 +1,28 @@
+{
+  "request_timeout_seconds": 20,
+  "sources": [
+    {"id":"openai_news","category":"chatgpt","kind":"rss","url":"https://openai.com/news/rss.xml","label":"OpenAI News"},
+    {"id":"hn_chatgpt","category":"chatgpt","kind":"hn_algolia","query":"ChatGPT OR OpenAI","label":"Hacker News: ChatGPT/OpenAI"},
+    {"id":"google_ai_blog","category":"gemini","kind":"rss","url":"https://blog.google/technology/ai/rss/","label":"Google AI Blog"},
+    {"id":"hn_gemini","category":"gemini","kind":"hn_algolia","query":"Gemini Google AI","label":"Hacker News: Gemini"},
+    {"id":"anthropic_news","category":"claude","kind":"rss","url":"https://www.anthropic.com/news/rss.xml","label":"Anthropic News"},
+    {"id":"hn_claude","category":"claude","kind":"hn_algolia","query":"Claude Anthropic","label":"Hacker News: Claude"},
+    {"id":"hn_antigravity","category":"antigravity","kind":"hn_algolia","query":"Google Antigravity","label":"Hacker News: Google Antigravity"},
+    {"id":"gnews_antigravity","category":"antigravity","kind":"rss","url":"https://news.google.com/rss/search?q=%22Google+Antigravity%22&hl=en-US&gl=US&ceid=US:en","label":"Google News: Antigravity"},
+    {"id":"github_codex_releases","category":"orca","kind":"github_releases","repo":"openai/codex","label":"GitHub releases: Codex CLI"},
+    {"id":"hn_orca_ide","category":"orca","kind":"hn_algolia","query":"Orca IDE OR Orca agent","label":"Hacker News: Orca IDE"},
+    {"id":"hn_agent_cli","category":"orca","kind":"hn_algolia","query":"Codex CLI OR OpenCode OR Gemini CLI OR agent CLI","label":"Hacker News: agent CLIs"},
+    {"id":"hn_agent_skills","category":"orca","kind":"hn_algolia","query":"agent skill OR SKILL.md OR awesome skills","label":"Hacker News: agent skills"},
+    {"id":"hn_mcp","category":"orca","kind":"hn_algolia","query":"MCP server OR Model Context Protocol","label":"Hacker News: MCP servers"},
+    {"id":"gnews_orca_workflows","category":"orca","kind":"rss","url":"https://news.google.com/rss/search?q=%28Codex+CLI+OR+OpenCode+OR+Gemini+CLI+OR+MCP+server+OR+agent+skills%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: agent tools and workflows"},
+    {"id":"ollama_blog","category":"free_ai","kind":"rss","url":"https://ollama.com/blog/rss.xml","label":"Ollama Blog"},
+    {"id":"huggingface_blog","category":"free_ai","kind":"rss","url":"https://huggingface.co/blog/feed.xml","label":"Hugging Face Blog"},
+    {"id":"hn_open_models","category":"free_ai","kind":"hn_algolia","query":"Qwen OR DeepSeek OR Llama OR open source AI","label":"Hacker News: open models"},
+    {"id":"arxiv_ai","category":"other_ai","kind":"rss","url":"https://export.arxiv.org/rss/cs.AI","label":"arXiv cs.AI"},
+    {"id":"arxiv_cl","category":"other_ai","kind":"rss","url":"https://export.arxiv.org/rss/cs.CL","label":"arXiv cs.CL"},
+    {"id":"hn_ai_general","category":"other_ai","kind":"hn_algolia","query":"artificial intelligence","label":"Hacker News: AI"},
+    {"id":"gnews_campaign_en","category":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28AI+student+free+OR+AI+free+credits+OR+AI+referral+tokens+OR+AI+free+trial%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: AI free promos EN"},
+    {"id":"gnews_campaign_ja","category":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28AI+%E5%AD%A6%E7%94%9F+%E7%84%A1%E6%96%99+OR+AI+%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%9A%E3%83%BC%E3%83%B3+%E7%84%A1%E6%96%99+OR+AI+%E7%84%A1%E6%96%99%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88%29&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: AI promos JA"},
+    {"id":"hn_campaign","category":"campaign","kind":"hn_algolia","query":"AI free credits OR student free OR referral bonus","label":"Hacker News: AI promotions"}
+  ]
+}
