@@ -32,10 +32,10 @@ SEEN_PATH = STATE / "seen.json"
 FACTS_PATH = STATE / "known_facts.json"
 PROMPTS = ROOT / "prompts"
 JST = dt.timezone(dt.timedelta(hours=9), "JST")
-CATEGORIES = ("chatgpt", "gemini", "claude", "antigravity", "orca", "free_ai", "other_ai", "campaign")
+CATEGORIES = ("chatgpt", "gemini", "claude", "antigravity", "dia", "orca", "free_ai", "other_ai", "campaign")
 CATEGORY_LABELS = {
     "chatgpt": "ChatGPT / OpenAI", "gemini": "Gemini / Google", "claude": "Claude / Anthropic",
-    "antigravity": "Google Antigravity", "orca": "Orca / エージェントIDE", "free_ai": "無料・オープンAI",
+    "antigravity": "Google Antigravity", "dia": "Dia / The Browser Company", "orca": "Orca / エージェントIDE", "free_ai": "無料・オープンAI",
     "other_ai": "その他のAI", "campaign": "キャンペーン"
 }
 UA = "ai-daily-summary/1.0 (local personal digest; RSS reader)"
@@ -57,6 +57,11 @@ def load_prompt(role: str, fallback: str) -> str:
 
 def now_jst() -> dt.datetime:
     return dt.datetime.now(JST)
+
+
+def status(message: str) -> None:
+    """Line-buffered progress for the detached local run log; never reader-facing."""
+    print(f"[{now_jst().isoformat()}] {message}", flush=True)
 
 
 def atomic_json(path: Path, value: Any) -> None:
@@ -283,6 +288,7 @@ def extract_json(text: str) -> dict[str, Any]:
 
 
 def ollama(prompt: str, model: str, timeout: int) -> dict[str, Any]:
+    status(f"ollama local call model={model}")
     payload = json.dumps({"model": model, "stream": False, "think": False, "format": "json", "messages": [
         {"role": "system", "content": "You are a careful Japanese news editor. Return JSON only; do not use markdown or hidden reasoning."},
         {"role": "user", "content": prompt}
@@ -360,6 +366,22 @@ Cutoff UTC: {cutoff.astimezone(dt.timezone.utc).isoformat()}\nORIGINAL SOURCE:\n
         raise ValueError("invalid review verdict")
     reasons = result.get("reasons", [])
     result["reasons"] = [clean_text(str(x), 400) for x in reasons] if isinstance(reasons, list) else ["reviewer returned no reasons"]
+    return result
+
+
+def final_audit(item: dict[str, Any], draft: dict[str, Any], published: list[dict[str, Any]], seen: list[dict[str, Any]], facts: list[dict[str, Any]], model: str, timeout: int) -> dict[str, Any]:
+    """The publish gate: every reader-visible record must pass this local-model audit."""
+    other = [x for x in published + seen if x.get("source_url", x.get("url")) != item["url"]]
+    prompt = f"""{load_prompt("reviewer", DEFAULT_REVIEWER_PROMPT)}
+
+This is the final, mandatory publication audit. Check every claim, price, deadline, eligibility, and bilingual field only against ORIGINAL SOURCE. Check zero semantic duplication against BATCH, SEEN, and KNOWN_FACTS. title_ja/title_en, teaser_ja/teaser_en, detail_ja/detail_en must all be concise non-empty strings; both key-point arrays must contain 2--4 grounded strings. source_url must be valid HTTP(S). image_url may be missing, but if present must be valid HTTP(S). Do not infer promotions or price changes: blank/null fields are correct when unverified.
+Return exactly {{"verdict":"pass|revise|drop","reasons":["concrete evidence-based reason"]}}. Use revise only if the supplied excerpt permits a faithful correction; drop duplicates, invalid records, or records with unsupported facts.
+ORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nBATCH:\n{json.dumps(other[-120:], ensure_ascii=False)[:18000]}\nSEEN:\n{json.dumps(seen[-200:], ensure_ascii=False)[:18000]}\nKNOWN_FACTS:\n{json.dumps(facts, ensure_ascii=False)[:8000]}"""
+    result = ollama(prompt, model, timeout)
+    if result.get("verdict") not in {"pass", "revise", "drop"}:
+        raise ValueError("invalid final audit verdict")
+    reasons = result.get("reasons", [])
+    result["reasons"] = [clean_text(str(x), 400) for x in reasons] if isinstance(reasons, list) else ["final auditor returned no reasons"]
     return result
 
 
@@ -559,14 +581,16 @@ def git_commit_push(date: str, gitlog: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--max-items", type=int, default=30)
+    parser.add_argument("--max-items", type=int, default=120, help="Maximum candidates collected during the research phase (0 means unlimited)")
     parser.add_argument("--window-hours", type=int, default=None)
-    parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", "qwen3:8b"))
     parser.add_argument("--push", action="store_true")
     parser.add_argument("--ollama-timeout", type=int, default=180)
     parser.add_argument("--deadline-hour", type=float, default=5.0, help="JST publish deadline hour (00:00–23:59); use 5 for 05:00")
     parser.add_argument("--reserve-minutes", type=int, default=15, help="Stop new model work this many minutes before the deadline")
     parser.add_argument("--max-runtime-minutes", type=int, default=290, help="Hard runtime cap; 290 leaves 10 minutes in a 00:00–05:00 run")
+    parser.add_argument("--draft-minutes", "--research-minutes", dest="draft_minutes", type=int, default=None, help="Phase 1 collection/drafting budget from start; Phase 2 is reserved for final audit")
+    parser.add_argument("--total-minutes", type=int, default=None, help="Total two-phase budget from start; use 300 with --draft-minutes 270")
     parser.add_argument("--backup-dir", default=None, help="Optional mounted directory to mirror summaries/data/state/logs; unavailable paths never fail the run")
     args = parser.parse_args()
     config = load_json(CONFIG, {})
@@ -578,10 +602,22 @@ def main() -> int:
     facts = facts_doc.get("facts", []) if isinstance(facts_doc, dict) else []
     date = now_jst().date().isoformat()
     run_started = now_jst()
-    deadline = dt.datetime.combine(run_started.date(), dt.time.min, tzinfo=JST) + dt.timedelta(hours=args.deadline_hour)
-    if deadline <= run_started:
-        deadline += dt.timedelta(days=1)
-    stop_new_work_at = min(deadline - dt.timedelta(minutes=max(0, args.reserve_minutes)), run_started + dt.timedelta(minutes=max(1, args.max_runtime_minutes)))
+    scheduled_deadline = dt.datetime.combine(run_started.date(), dt.time.min, tzinfo=JST) + dt.timedelta(hours=args.deadline_hour)
+    if scheduled_deadline <= run_started:
+        scheduled_deadline += dt.timedelta(days=1)
+    # Explicit flags make the nightly 00:00--05:00 job a 270m research phase plus
+    # a 30m publish audit. Legacy deadline/reserve flags remain usable for callers.
+    if args.draft_minutes is not None or args.total_minutes is not None:
+        draft_minutes = max(1, args.draft_minutes if args.draft_minutes is not None else 270)
+        total_minutes = max(draft_minutes, args.total_minutes if args.total_minutes is not None else 300)
+        stop_new_work_at = run_started + dt.timedelta(minutes=draft_minutes)
+        deadline = run_started + dt.timedelta(minutes=total_minutes)
+    else:
+        deadline = min(scheduled_deadline, run_started + dt.timedelta(minutes=max(1, args.max_runtime_minutes)))
+        stop_new_work_at = deadline - dt.timedelta(minutes=max(0, args.reserve_minutes))
+        draft_minutes = int((stop_new_work_at - run_started).total_seconds() // 60)
+        total_minutes = int((deadline - run_started).total_seconds() // 60)
+    status(f"run started model={args.model} phase1_minutes={draft_minutes} total_minutes={total_minutes}")
     first_run = not seen
     hours = args.window_hours if args.window_hours is not None else (168 if first_run else 48)
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
@@ -590,14 +626,18 @@ def main() -> int:
     raw: list[dict[str, Any]] = []
     for source in sources:
         try:
+            status(f"collecting feed source={source.get('id')} category={source.get('category')}")
             items = fetch_source(source, int(config.get("request_timeout_seconds", 20)))
             raw.extend(items)
+            status(f"collected source={source.get('id')} items={len(items)}")
         except Exception as exc:  # independent feeds must never terminate the digest
+            status(f"feed failed source={source.get('id')} error={type(exc).__name__}")
             feed_errors.append({"source_id": source.get("id", "unknown"), "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
     fresh = [x for x in raw if x.get("published_at") and parse_date(x["published_at"]) and parse_date(x["published_at"]).astimezone(dt.timezone.utc) >= cutoff]
     fresh.sort(key=lambda x: x["published_at"] or "", reverse=True)
     candidates, l1_skipped = deterministic_dedupe(fresh, seen)
-    candidates = candidates[:max(0, args.max_items)]
+    if args.max_items > 0:
+        candidates = candidates[:args.max_items]
     image_errors: list[dict[str, str]] = []
     for item in candidates:
         try:
@@ -654,6 +694,36 @@ def main() -> int:
             record["final"] = "error"
             record["reasons"] = [f"{type(exc).__name__}: {str(exc)[:500]}"]
         decisions.append(record)
+    # Phase 2 is a distinct, strict final gate. A draft that did not pass this
+    # pass is never written to reader-facing JSON/Markdown, even if time runs out.
+    final_audits: list[dict[str, Any]] = []
+    publishable: list[dict[str, Any]] = []
+    for draft in accepted:
+        item = {"url": draft.get("source_url", ""), "title": draft.get("source_title", ""), "snippet": draft.get("source_excerpt", ""), "category": draft.get("category", "other_ai"), "published_at": draft.get("published_at"), "source_id": draft.get("source_name", ""), "source_label": draft.get("source_name", "")}
+        audit: dict[str, Any] = {"source_url": item["url"], "title": item["title"], "rounds": []}
+        if now_jst() >= deadline:
+            audit.update({"final": "drop", "reasons": ["final_audit_budget_reached"]})
+            final_audits.append(audit)
+            continue
+        try:
+            status(f"final audit source={item['url']}")
+            verdict = final_audit(item, draft, publishable, seen, facts, args.model, args.ollama_timeout)
+            audit["rounds"].append({"draft": draft, "review": verdict})
+            if verdict["verdict"] == "revise" and now_jst() < deadline:
+                revised = summarize(item, args.model, args.ollama_timeout, "; ".join(verdict["reasons"]))
+                verdict = final_audit(item, revised, publishable, seen, facts, args.model, args.ollama_timeout)
+                audit["rounds"].append({"draft": revised, "review": verdict})
+                if verdict["verdict"] == "pass":
+                    draft = revised
+            if verdict["verdict"] == "pass":
+                publishable.append(draft)
+                audit.update({"final": "pass", "reasons": verdict["reasons"]})
+            else:
+                audit.update({"final": "drop", "reasons": verdict["reasons"]})
+        except Exception as exc:
+            audit.update({"final": "drop", "reasons": [f"{type(exc).__name__}: {str(exc)[:500]}"]})
+        final_audits.append(audit)
+    accepted = publishable
     # Preserve latest record per normalized URL, bounded so state remains manageable.
     by_url = {x.get("url"): x for x in seen if x.get("url")}
     for entry in newly_seen: by_url[entry["url"]] = entry
@@ -661,9 +731,9 @@ def main() -> int:
     atomic_json(SEEN_PATH, combined)
     log = {
         "date": date, "generated_at": now_jst().isoformat(), "window_hours": hours, "model": args.model,
-        "time_budget": {"started_at": run_started.isoformat(), "deadline": deadline.isoformat(), "stop_new_work_at": stop_new_work_at.isoformat(), "exhausted": time_budget_exhausted},
-        "counts": {"sources": len(sources), "raw": len(raw), "fresh": len(fresh), "candidates": len(candidates), "pass": sum(x.get("final") == "pass" for x in decisions), "revise": sum(max(0, len(x.get("rounds", [])) - 1) for x in decisions), "drop": sum(x.get("final") == "drop" for x in decisions), "errors": sum(x.get("final") == "error" for x in decisions), "dedup_layer1": len(l1_skipped)},
-        "feed_errors": feed_errors, "image_errors": image_errors, "dedup_layer1_skipped": l1_skipped, "decisions": decisions, "git": gitlog
+        "time_budget": {"started_at": run_started.isoformat(), "deadline": deadline.isoformat(), "stop_new_work_at": stop_new_work_at.isoformat(), "draft_minutes": draft_minutes, "total_minutes": total_minutes, "exhausted": time_budget_exhausted},
+        "counts": {"sources": len(sources), "raw": len(raw), "fresh": len(fresh), "candidates": len(candidates), "phase1_pass": sum(x.get("final") == "pass" for x in decisions), "final_pass": len(accepted), "revise": sum(max(0, len(x.get("rounds", [])) - 1) for x in decisions), "drop": sum(x.get("final") == "drop" for x in decisions), "errors": sum(x.get("final") == "error" for x in decisions), "dedup_layer1": len(l1_skipped)},
+        "feed_errors": feed_errors, "image_errors": image_errors, "dedup_layer1_skipped": l1_skipped, "decisions": decisions, "final_audits": final_audits, "git": gitlog
     }
     digest_path = ROOT / "summaries" / f"{date}.md"
     log_path = ROOT / "logs" / f"{date}-review.json"

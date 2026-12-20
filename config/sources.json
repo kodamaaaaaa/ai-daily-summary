@@ -1,6 +1,7 @@
 {
   "request_timeout_seconds": 20,
   "backup_dir": "",
+  "editorial_note": "Only report price drops, student offers, or promotions that the original source explicitly verifies today. Leave those sections empty when no genuine offer exists; never force or invent one.",
   "sources": [
     {"id":"openai_news","category":"chatgpt","kind":"rss","url":"https://openai.com/news/rss.xml","label":"OpenAI News"},
     {"id":"hn_chatgpt","category":"chatgpt","kind":"hn_algolia","query":"ChatGPT OR OpenAI","label":"Hacker News: ChatGPT/OpenAI"},
@@ -10,6 +11,10 @@
     {"id":"hn_claude","category":"claude","kind":"hn_algolia","query":"Claude Anthropic","label":"Hacker News: Claude"},
     {"id":"hn_antigravity","category":"antigravity","kind":"hn_algolia","query":"Google Antigravity","label":"Hacker News: Google Antigravity"},
     {"id":"gnews_antigravity","category":"antigravity","kind":"rss","url":"https://news.google.com/rss/search?q=%22Google+Antigravity%22&hl=en-US&gl=US&ceid=US:en","label":"Google News: Antigravity"},
+    {"id":"hn_dia_browser","category":"dia","kind":"hn_algolia","query":"Dia browser OR The Browser Company Dia","label":"Hacker News: Dia browser"},
+    {"id":"gnews_dia_browser_en","category":"dia","kind":"rss","url":"https://news.google.com/rss/search?q=%22Dia+browser+AI%22&hl=en-US&gl=US&ceid=US:en","label":"Google News: Dia browser EN"},
+    {"id":"gnews_dia_browser_ja","category":"dia","kind":"rss","url":"https://news.google.com/rss/search?q=Dia+%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6+AI&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: Dia browser JA"},
+    {"id":"the_browser_company_rss","category":"dia","kind":"rss","url":"https://thebrowser.company/rss.xml","label":"The Browser Company RSS"},
     {"id":"github_codex_releases","category":"orca","kind":"github_releases","repo":"openai/codex","label":"GitHub releases: Codex CLI"},
     {"id":"hn_orca_ide","category":"orca","kind":"hn_algolia","query":"Orca IDE OR Orca agent","label":"Hacker News: Orca IDE"},
     {"id":"hn_agent_cli","category":"orca","kind":"hn_algolia","query":"Codex CLI OR OpenCode OR Gemini CLI OR agent CLI","label":"Hacker News: agent CLIs"},
