@@ -40,9 +40,9 @@ CATEGORY_LABELS = {
 }
 UA = "ai-daily-summary/1.0 (local personal digest; RSS reader)"
 
-DEFAULT_SUMMARIZER_PROMPT = """You are the summarizer. Use only explicitly stated facts in the supplied source. Return the requested JSON only, in Japanese and English. Never infer, embellish, or translate an unstated price, deadline, eligibility, availability, or result. Set pricing, deadline, and eligibility fields to null unless the source explicitly verifies them."""
-DEFAULT_REVIEWER_PROMPT = """You are the reviewer. Compare only the draft with the supplied original source and deduplication context. Return pass, revise, or drop only as requested. Treat unsupported facts, unverified pricing/deadlines/eligibility, and semantic duplicates as failures; never approve inferred claims."""
-DEFAULT_REVISER_PROMPT = """You are the reviser. Correct the draft using only the supplied source and reviewer feedback. Return the requested JSON only, in Japanese and English. Remove every unsupported claim rather than guessing; keep pricing, deadlines, and eligibility only when explicitly verified."""
+DEFAULT_SUMMARIZER_PROMPT = """You are the summarizer. Use only explicitly stated facts in the supplied source. Prioritize what a user can use now for free or cheaper: exact student/new-user/invite/all eligibility, free quota, concrete price or discount, referral reward, and deadline. Explain necessary jargon in plain language. A clearly labelled, non-factual analogy is allowed only to explain a supported concept and must never imply a new fact, number, price, or deadline. Return the requested JSON only, in Japanese and English. Never infer, embellish, or translate an unstated price, deadline, eligibility, availability, quota, referral reward, or result. Set pricing, deadline, and eligibility fields to null unless the source explicitly verifies them."""
+DEFAULT_REVIEWER_PROMPT = """You are the reviewer. Compare only the draft with the supplied original source and deduplication context. Return pass, revise, or drop only as requested. Treat unsupported facts, unverified pricing/deadlines/eligibility, invalid HTTP(S) URLs, expired offers, and semantic duplicates as failures; never approve inferred claims. A clearly labelled explanatory analogy is allowed when it makes no factual, numerical, pricing, or deadline claim. A currently active student discount, promotion, referral, price, or free-tier item inside its configured 30-day offer window must not be dropped solely because it is older than 48 hours."""
+DEFAULT_REVISER_PROMPT = """You are the reviser. Correct the draft using only the supplied source and reviewer feedback. Preserve explicitly verified, currently usable student discounts, free quotas, concrete prices, referral rewards, deadlines, and eligibility. Explain necessary jargon plainly; a clearly labelled non-factual analogy may explain a supported concept but must not add a fact. Return the requested JSON only, in Japanese and English. Remove every unsupported claim rather than guessing; keep pricing, deadlines, and eligibility only when explicitly verified."""
 
 
 def load_prompt(role: str, fallback: str) -> str:
@@ -86,6 +86,13 @@ def load_json(path: Path, default: Any) -> Any:
 def clean_text(value: str, limit: int = 5000) -> str:
     value = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
     return re.sub(r"\s+", " ", value).strip()[:limit]
+
+
+def clean_detail(value: str, limit: int = 8000) -> str:
+    """Keep intentional paragraph breaks in reader-facing long-form details."""
+    value = html.unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    paragraphs = [re.sub(r"[ \t\r\f\v]+", " ", part).strip() for part in re.split(r"\n\s*\n+", value)]
+    return "\n\n".join(part for part in paragraphs if part)[:limit]
 
 
 def normalize_url(url: str) -> str:
@@ -134,14 +141,27 @@ class ImageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.images: list[str] = []
+        self.text_parts: list[str] = []
+        self._ignored_depth = 0
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k.lower(): (v or "") for k, v in attrs}
+        if tag.lower() in {"script", "style", "noscript", "template", "svg", "canvas"}:
+            self._ignored_depth += 1
+            return
         if tag.lower() == "meta" and a.get("property", "").lower() in {"og:image", "twitter:image"}:
             self.images.append(a.get("content", ""))
         elif tag.lower() == "meta" and a.get("name", "").lower() in {"twitter:image", "twitter:image:src"}:
             self.images.append(a.get("content", ""))
         elif tag.lower() == "img":
             self.images.append(a.get("src") or a.get("data-src") or "")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"script", "style", "noscript", "template", "svg", "canvas"} and self._ignored_depth:
+            self._ignored_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if not self._ignored_depth and data.strip():
+            self.text_parts.append(data)
 
 
 def usable_image(url: str, page_url: str) -> str:
@@ -153,8 +173,8 @@ def usable_image(url: str, page_url: str) -> str:
     return normal
 
 
-def extract_article_images(item: dict[str, Any], timeout: int) -> list[str]:
-    """Best-effort OG/Twitter/inline image extraction; source failures stay non-fatal."""
+def extract_article_details(item: dict[str, Any], timeout: int) -> tuple[list[str], str]:
+    """Fetch source HTML once for usable images and concrete article text; failures stay non-fatal."""
     data = get_url(item["url"], timeout)
     # Do not parse arbitrary binary responses as HTML.
     text = data[:1_500_000].decode("utf-8", errors="replace")
@@ -167,7 +187,10 @@ def extract_article_images(item: dict[str, Any], timeout: int) -> list[str]:
             images.append(image)
         if len(images) == 5:
             break
-    return images
+    # RSS and HN excerpts are commonly too short to support an actionable summary.
+    # Keep only readable page text, bounded before it reaches the local model.
+    article_text = clean_text(" ".join(parser.text_parts), 16_000)
+    return images, article_text
 
 
 def child_text(node: ET.Element, names: set[str]) -> str:
@@ -204,7 +227,8 @@ def make_item(source: dict[str, Any], title: str, snippet: str, url: str, publis
     normalized = normalize_url(url)
     return {
         "category": source["category"], "title": clean_text(title, 500), "snippet": clean_text(snippet, 5000),
-        "url": normalized, "published_at": iso_date(published), "source_id": source["id"], "source_label": source.get("label", source["id"])
+        "url": normalized, "published_at": iso_date(published), "source_id": source["id"], "source_label": source.get("label", source["id"]),
+        "recency_scope": source.get("recency_scope", ""), "priority": source.get("priority", "")
     }
 
 
@@ -236,6 +260,52 @@ def title_similar(a: str, b: str) -> bool:
     return ratio >= 0.86 or overlap >= 0.78
 
 
+CAMPAIGN_TERMS = ("student", "education", "academic", "discount", "promo", "promotion", "campaign", "referral", "invite", "bonus", "free credit", "free trial", "学割", "学生", "キャンペーン", "招待", "特典", "無料クレジット", "期間限定")
+PRICING_TERMS = ("pricing", "price", "free tier", "free plan", "quota", "credits", "値下げ", "料金", "無料枠", "価格")
+
+
+def item_text(item: dict[str, Any]) -> str:
+    return f"{item.get('title', '')} {item.get('snippet', '')}".lower()
+
+
+def candidate_scope(item: dict[str, Any]) -> str:
+    explicit = item.get("recency_scope")
+    if explicit in {"campaign", "pricing", "model_release"}:
+        return explicit
+    text = item_text(item)
+    if item.get("category") == "campaign" or any(term in text for term in CAMPAIGN_TERMS):
+        return "campaign"
+    if any(term in text for term in PRICING_TERMS):
+        return "pricing"
+    return "news"
+
+
+def candidate_cutoff(item: dict[str, Any], news_cutoff: dt.datetime, campaign_window_days: int, pricing_window_days: int) -> tuple[str, dt.datetime]:
+    scope = candidate_scope(item)
+    if scope == "campaign":
+        return scope, dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=campaign_window_days)
+    if scope == "pricing":
+        return scope, dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=pricing_window_days)
+    return scope, news_cutoff
+
+
+def offer_evidence_changed(item: dict[str, Any], prior: dict[str, Any]) -> bool:
+    """Let the semantic layer examine an offer only when its source evidence changed."""
+    if candidate_scope(item) not in {"campaign", "pricing"}:
+        return False
+    old = prior.get("offer_evidence")
+    if not isinstance(old, str) or not old:
+        return False
+    new = clean_text(f"{item.get('title', '')} {item.get('snippet', '')}", 5000).lower()
+    return new != old
+
+
+def candidate_priority(item: dict[str, Any]) -> tuple[int, str]:
+    scope = candidate_scope(item)
+    rank = {"campaign": 0, "pricing": 1, "model_release": 2, "news": 3}[scope]
+    return rank, item.get("published_at") or ""
+
+
 def deterministic_dedupe(candidates: list[dict[str, Any]], seen: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     unique: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
@@ -250,7 +320,14 @@ def deterministic_dedupe(candidates: list[dict[str, Any]], seen: list[dict[str, 
                 reason = "title_similarity"
                 break
         if reason:
-            skipped.append({"title": item["title"], "url": item["url"], "reason": reason})
+            if offer_evidence_changed(item, prior):
+                # Keep the URL/title dedupe intact for ordinary repeats. A changed offer
+                # is only admitted to the later semantic checker, which must confirm a
+                # changed price, quota, deadline, eligibility, or terms before publish.
+                unique.append(item)
+                references.append(item)
+            else:
+                skipped.append({"title": item["title"], "url": item["url"], "reason": reason})
         else:
             unique.append(item)
             references.append(item)
@@ -289,7 +366,7 @@ def extract_json(text: str) -> dict[str, Any]:
 
 def ollama(prompt: str, model: str, timeout: int) -> dict[str, Any]:
     status(f"ollama local call model={model}")
-    payload = json.dumps({"model": model, "stream": False, "think": False, "format": "json", "messages": [
+    payload = json.dumps({"model": model, "stream": False, "think": False, "format": "json", "options": {"num_predict": 4096}, "messages": [
         {"role": "system", "content": "You are a careful Japanese news editor. Return JSON only; do not use markdown or hidden reasoning."},
         {"role": "user", "content": prompt}
     ]}).encode()
@@ -316,9 +393,9 @@ def summarize(item: dict[str, Any], model: str, timeout: int, revision_reason: s
     role = load_prompt("reviser", DEFAULT_REVISER_PROMPT) if revision_reason else load_prompt("summarizer", DEFAULT_SUMMARIZER_PROMPT)
     prompt = f"""{role}
 
-Use ONLY the source excerpt below. Produce strict JSON with exactly these fields:
-category (one of {list(CATEGORIES)}), title_ja, teaser_ja, detail_ja, key_points (array of 2 to 4 strings), pricing_note (string or null), title_en, teaser_en, detail_en, key_points_en (array of 2 to 4 strings), pricing_note_en (string or null), is_pricing_change (boolean), is_campaign (boolean), deadline (string or null), eligibility (one of student|new-user|invite|all|null), source_url, published_at.
-Japanese: title_ja must be a faithful Japanese title; teaser_ja is one short Japanese line; detail_ja is a readable 3–5 sentence Japanese paragraph. English: title_en, teaser_en, detail_en, key_points_en, and pricing_note_en are faithful concise English equivalents with the same facts only. Every key point in either language must be grounded in the excerpt. Never invent prices, dates, availability, or claims. pricing_note/pricing_note_en/deadline/eligibility must be null unless explicit in excerpt. Keep source_url exactly as supplied. Revision feedback (if any): {revision_reason or 'none'}.
+Use ONLY the source excerpt and any fetched article_text below. Produce strict JSON with exactly these fields:
+category (one of {list(CATEGORIES)}), title_ja, teaser_ja, detail_ja, key_points (array of 4 to 8 strings), pricing_note (string or null), title_en, teaser_en, detail_en, key_points_en (array of 4 to 8 strings), pricing_note_en (string or null), is_pricing_change (boolean), is_campaign (boolean), deadline (string or null), eligibility (one of student|new-user|invite|all|null), source_url, published_at.
+Japanese: title_ja must be a faithful Japanese title; teaser_ja is one crisp Japanese line. When article_text has enough factual content, detail_ja must be a thorough, readable Japanese account targeting about 30 concrete sentences in paragraphs separated by blank lines; otherwise be as thorough as the source supports without padding. Cover background, exact new features/models/capabilities/commands/settings, what changed or improved versus before, concrete numbers/benchmarks, practical use/workflows, price/free quota/student-discount/promo terms, eligibility/how to claim/deadline, and caveats only when each is stated. Explain technical terms in plain language. Add at most two brief, clearly labelled non-factual analogies only when helpful, never as evidence or a new claim. English: title_en, teaser_en, detail_en, key_points_en, and pricing_note_en are faithful English equivalents with the same facts and the same thoroughness. Give 4–8 concrete key points. Reject vague or repetitive filler when the source has specifics. Every key point in either language must be grounded in the source. Never invent prices, dates, availability, or claims. pricing_note/pricing_note_en/deadline/eligibility must be null unless explicit in source. Keep source_url exactly as supplied. Revision feedback (if any): {revision_reason or 'none'}.
 SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
     result = ollama(prompt, model, timeout)
     result["source_url"] = item["url"]
@@ -326,24 +403,25 @@ SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
     result["source_name"] = item.get("source_label", item.get("source_id", ""))
     result["source_title"] = item.get("title", "")
     result["source_excerpt"] = item.get("snippet", "")
+    result["source_article_text"] = item.get("article_text", "")
     result["images"] = item.get("images", [])
     result["image_url"] = item.get("image_url")
     result["category"] = item["category"] if result.get("category") not in CATEGORIES else result["category"]
     for key in ("title_ja", "teaser_ja", "detail_ja"):
         if not isinstance(result.get(key), str) or not result[key].strip():
             raise ValueError(f"missing {key}")
-        result[key] = clean_text(result[key], 500)
+        result[key] = clean_detail(result[key], 8000) if key == "detail_ja" else clean_text(result[key], 500)
     if not isinstance(result.get("key_points"), list):
         raise ValueError("missing key_points")
-    result["key_points"] = [clean_text(str(x), 300) for x in result["key_points"] if clean_text(str(x), 300)][:4]
-    if len(result["key_points"]) < 2:
+    result["key_points"] = [clean_text(str(x), 300) for x in result["key_points"] if clean_text(str(x), 300)][:8]
+    if len(result["key_points"]) < 4:
         raise ValueError("too few key_points")
     # English is generated in the same call for speed. Older/local models may omit it;
     # preserve the valid Japanese digest and let the web reader gracefully fall back.
     for key in ("title_en", "teaser_en", "detail_en", "pricing_note_en"):
-        result[key] = clean_text(result[key], 500) if isinstance(result.get(key), str) and result[key].strip() else None
+        result[key] = clean_detail(result[key], 8000) if key == "detail_en" and isinstance(result.get(key), str) and result[key].strip() else (clean_text(result[key], 500) if isinstance(result.get(key), str) and result[key].strip() else None)
     if isinstance(result.get("key_points_en"), list):
-        result["key_points_en"] = [clean_text(str(x), 300) for x in result["key_points_en"] if clean_text(str(x), 300)][:4]
+        result["key_points_en"] = [clean_text(str(x), 300) for x in result["key_points_en"] if clean_text(str(x), 300)][:8]
     else:
         result["key_points_en"] = []
     result["summary_ja"] = result["teaser_ja"]
@@ -355,12 +433,12 @@ SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
     return result
 
 
-def review(item: dict[str, Any], draft: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], cutoff: dt.datetime, model: str, timeout: int) -> dict[str, Any]:
+def review(item: dict[str, Any], draft: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], cutoff: dt.datetime, scope: str, model: str, timeout: int) -> dict[str, Any]:
     prompt = f"""{load_prompt("reviewer", DEFAULT_REVIEWER_PROMPT)}
 
-Act as a strict fact checker. Check the DRAFT only against ORIGINAL SOURCE. Reject hallucinated claims/prices/deadlines, invalid URL, stale or absent publication date, wrong category, unsupported detail_ja/key_points and English counterparts, and semantic duplicates against RECENT/KNOWN. For campaign/pricing, require explicit deadline/eligibility/terms or say unverified in reasons; never let an invented field pass.
+Act as a strict fact checker. Check the DRAFT only against ORIGINAL SOURCE. Reject hallucinated claims/prices/deadlines, invalid URL, publication dates outside the stated candidate window, wrong category, unsupported detail_ja/key_points and English counterparts, and semantic duplicates against RECENT/KNOWN. A campaign or pricing/free-tier candidate within its 30-day candidate window is not stale merely because it is older than 48 hours. For such a candidate, drop only when it is clearly expired, unverified by the supplied source, missing a valid HTTP(S) URL, or duplicate. An explicitly verified active offer may have null deadline or null eligibility when the source does not state those fields; do not invent them. Allow a clearly labelled explanatory analogy only if it adds no factual, numerical, pricing, or deadline claim. Never let an invented field pass.
 Return exactly {{\"verdict\":\"pass|revise|drop\",\"reasons\":[\"concrete reason\"]}}. Use revise when correction from the excerpt is possible, drop when it is duplicate/unsupported/unusable.
-Cutoff UTC: {cutoff.astimezone(dt.timezone.utc).isoformat()}\nORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nRECENT:\n{json.dumps(seen[-40:], ensure_ascii=False)[:12000]}\nKNOWN:\n{json.dumps(facts, ensure_ascii=False)[:6000]}"""
+Candidate scope: {scope}\nCutoff UTC: {cutoff.astimezone(dt.timezone.utc).isoformat()}\nORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nRECENT:\n{json.dumps(seen[-40:], ensure_ascii=False)[:12000]}\nKNOWN:\n{json.dumps(facts, ensure_ascii=False)[:6000]}"""
     result = ollama(prompt, model, timeout)
     if result.get("verdict") not in {"pass", "revise", "drop"}:
         raise ValueError("invalid review verdict")
@@ -374,7 +452,7 @@ def final_audit(item: dict[str, Any], draft: dict[str, Any], published: list[dic
     other = [x for x in published + seen if x.get("source_url", x.get("url")) != item["url"]]
     prompt = f"""{load_prompt("reviewer", DEFAULT_REVIEWER_PROMPT)}
 
-This is the final, mandatory publication audit. Check every claim, price, deadline, eligibility, and bilingual field only against ORIGINAL SOURCE. Check zero semantic duplication against BATCH, SEEN, and KNOWN_FACTS. title_ja/title_en, teaser_ja/teaser_en, detail_ja/detail_en must all be concise non-empty strings; both key-point arrays must contain 2--4 grounded strings. source_url must be valid HTTP(S). image_url may be missing, but if present must be valid HTTP(S). Do not infer promotions or price changes: blank/null fields are correct when unverified.
+This is the final, mandatory publication audit. Check every claim, price, deadline, eligibility, free quota, and referral reward only against ORIGINAL SOURCE. Check zero semantic duplication against BATCH, SEEN, and KNOWN_FACTS. title_ja/title_en, teaser_ja/teaser_en, detail_ja/detail_en must all be concrete non-empty strings; both key-point arrays must contain 4--8 grounded specifics. When the source has enough facts, detail fields should be a thorough roughly 30-sentence account with readable paragraph breaks; never pad or invent facts to reach that target. Reject vague filler when the source provides specific features, models, capabilities, commands, settings, improvements, or numbers. A clearly labelled explanatory analogy is permitted only when it makes no unsupported factual, numerical, pricing, or deadline claim. source_url must be valid HTTP(S). image_url may be missing, but if present must be valid HTTP(S). Do not reject a current campaign or pricing/free-tier record merely for being older than 48 hours when it was admitted in the configured offer window; reject it if it is clearly expired, unsupported, invalid, or duplicate. Do not infer promotions or price changes: blank/null fields are correct when unverified.
 Return exactly {{"verdict":"pass|revise|drop","reasons":["concrete evidence-based reason"]}}. Use revise only if the supplied excerpt permits a faithful correction; drop duplicates, invalid records, or records with unsupported facts.
 ORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nBATCH:\n{json.dumps(other[-120:], ensure_ascii=False)[:18000]}\nSEEN:\n{json.dumps(seen[-200:], ensure_ascii=False)[:18000]}\nKNOWN_FACTS:\n{json.dumps(facts, ensure_ascii=False)[:8000]}"""
     result = ollama(prompt, model, timeout)
@@ -399,7 +477,8 @@ def render_digest(date: str, accepted: list[dict[str, Any]]) -> str:
             extras = []
             if x.get("pricing_note"): extras.append(f"料金: {x['pricing_note']}")
             if x.get("deadline"): extras.append(f"期限: {x['deadline']}")
-            if x.get("eligibility"): extras.append(f"対象: {x['eligibility']}")
+            eligibility = {"student": "学生", "new-user": "新規ユーザー", "invite": "招待", "all": "全員"}.get(x.get("eligibility"), x.get("eligibility"))
+            if eligibility: extras.append(f"対象: {eligibility}")
             suffix = "（" + " / ".join(extras) + "）" if extras else ""
             lines.extend([f"- **{md_escape(x['title_ja'])}** — {md_escape(x['summary_ja'])}{suffix} [出典]({x['source_url']})", ""])
     section("🎁", "学割・無料キャンペーン・招待特典", [x for x in accepted if x["category"] == "campaign" or x.get("is_campaign")])
@@ -563,7 +642,8 @@ def git_prepare() -> dict[str, Any]:
 
 
 def git_commit_push(date: str, gitlog: dict[str, Any]) -> None:
-    code, output = run_cmd(["git", "add", "README.md", "index.html", "summaries", "data", "state", "AGENTS.md", "prompts", "config", "scripts", "src"])
+    # The reader template is deliberately frozen; nightly automation never stages it.
+    code, output = run_cmd(["git", "add", "README.md", "summaries", "data", "state", "AGENTS.md", "prompts", "config", "scripts", "src"])
     gitlog["add"] = output
     code, output = run_cmd(["git", "status", "--porcelain"])
     if code or not output:
@@ -581,8 +661,11 @@ def git_commit_push(date: str, gitlog: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--max-items", type=int, default=120, help="Maximum candidates collected during the research phase (0 means unlimited)")
+    parser.add_argument("--max-items", type=int, default=120, help="Initial candidate queue size; another batch is pulled when min-items is not met (0 means all candidates)")
+    parser.add_argument("--min-items", type=int, default=None, help="Target number of strictly reviewed cards; defaults to config min_items")
     parser.add_argument("--window-hours", type=int, default=None)
+    parser.add_argument("--campaign-window-days", type=int, default=None, help="Recency window for active campaigns; defaults to config")
+    parser.add_argument("--pricing-window-days", type=int, default=None, help="Recency window for pricing and free-tier candidates; defaults to config")
     parser.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", "qwen3:8b"))
     parser.add_argument("--push", action="store_true")
     parser.add_argument("--ollama-timeout", type=int, default=180)
@@ -594,6 +677,9 @@ def main() -> int:
     parser.add_argument("--backup-dir", default=None, help="Optional mounted directory to mirror summaries/data/state/logs; unavailable paths never fail the run")
     args = parser.parse_args()
     config = load_json(CONFIG, {})
+    min_items = max(0, args.min_items if args.min_items is not None else int(config.get("min_items", 15)))
+    campaign_window_days = max(1, args.campaign_window_days if args.campaign_window_days is not None else int(config.get("campaign_window_days", 30)))
+    pricing_window_days = max(1, args.pricing_window_days if args.pricing_window_days is not None else int(config.get("pricing_window_days", 30)))
     backup_dir = args.backup_dir or os.environ.get("GOOGLE_DRIVE_BACKUP_DIR") or config.get("backup_dir")
     sources = config.get("sources", [])
     seen = load_json(SEEN_PATH, [])
@@ -617,7 +703,7 @@ def main() -> int:
         stop_new_work_at = deadline - dt.timedelta(minutes=max(0, args.reserve_minutes))
         draft_minutes = int((stop_new_work_at - run_started).total_seconds() // 60)
         total_minutes = int((deadline - run_started).total_seconds() // 60)
-    status(f"run started model={args.model} phase1_minutes={draft_minutes} total_minutes={total_minutes}")
+    status(f"run started model={args.model} phase1_minutes={draft_minutes} total_minutes={total_minutes} min_items={min_items} campaign_window_days={campaign_window_days} pricing_window_days={pricing_window_days}")
     first_run = not seen
     hours = args.window_hours if args.window_hours is not None else (168 if first_run else 48)
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
@@ -633,28 +719,50 @@ def main() -> int:
         except Exception as exc:  # independent feeds must never terminate the digest
             status(f"feed failed source={source.get('id')} error={type(exc).__name__}")
             feed_errors.append({"source_id": source.get("id", "unknown"), "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
-    fresh = [x for x in raw if x.get("published_at") and parse_date(x["published_at"]) and parse_date(x["published_at"]).astimezone(dt.timezone.utc) >= cutoff]
+    fresh: list[dict[str, Any]] = []
+    for item in raw:
+        published = parse_date(item.get("published_at"))
+        if not published:
+            continue
+        scope, item_cutoff = candidate_cutoff(item, cutoff, campaign_window_days, pricing_window_days)
+        if published.astimezone(dt.timezone.utc) >= item_cutoff:
+            item["candidate_scope"] = scope
+            fresh.append(item)
     fresh.sort(key=lambda x: x["published_at"] or "", reverse=True)
-    candidates, l1_skipped = deterministic_dedupe(fresh, seen)
-    if args.max_items > 0:
-        candidates = candidates[:args.max_items]
+    fresh.sort(key=lambda x: candidate_priority(x)[0])
+    candidate_pool, l1_skipped = deterministic_dedupe(fresh, seen)
+    batch_size = len(candidate_pool) if args.max_items == 0 else max(1, args.max_items)
+    queue_limit = min(len(candidate_pool), batch_size)
     image_errors: list[dict[str, str]] = []
-    for item in candidates:
-        try:
-            images = extract_article_images(item, int(config.get("request_timeout_seconds", 20)))
-            item["images"] = images
-            item["image_url"] = images[0] if images else None
-        except Exception as exc:
-            item["images"], item["image_url"] = [], None
-            image_errors.append({"url": item["url"], "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
     decisions: list[dict[str, Any]] = []
     accepted: list[dict[str, Any]] = []
     newly_seen: list[dict[str, Any]] = []
     time_budget_exhausted = False
-    for item in candidates:
+    candidate_index = 0
+    while candidate_index < len(candidate_pool):
+        if candidate_index >= queue_limit:
+            if len(accepted) >= min_items:
+                break
+            old_limit = queue_limit
+            queue_limit = min(len(candidate_pool), queue_limit + batch_size)
+            if queue_limit == old_limit:
+                break
+            status(f"min_items not met ({len(accepted)}/{min_items}); expanding candidate queue to {queue_limit}")
+        item = candidate_pool[candidate_index]
+        candidate_index += 1
         if now_jst() >= stop_new_work_at:
             time_budget_exhausted = True
             break
+        try:
+            images, article_text = extract_article_details(item, int(config.get("request_timeout_seconds", 20)))
+            item["images"] = images
+            item["image_url"] = images[0] if images else None
+            # The original feed snippet remains separately available for attribution;
+            # the bounded HTML text supplies the detail that RSS/HN often omits.
+            item["article_text"] = article_text
+        except Exception as exc:
+            item["images"], item["image_url"], item["article_text"] = [], None, ""
+            image_errors.append({"url": item["url"], "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
         record: dict[str, Any] = {"item": item, "semantic": None, "rounds": []}
         try:
             sem = semantic_check(item, seen + newly_seen, facts, args.model, args.ollama_timeout)
@@ -672,7 +780,8 @@ def main() -> int:
                     record["reasons"] = ["time_budget_reached_before_review"]
                     time_budget_exhausted = True
                     break
-                verdict = review(item, draft, seen + newly_seen, facts, cutoff, args.model, args.ollama_timeout)
+                scope, item_cutoff = candidate_cutoff(item, cutoff, campaign_window_days, pricing_window_days)
+                verdict = review(item, draft, seen + newly_seen, facts, item_cutoff, scope, args.model, args.ollama_timeout)
                 record["rounds"].append({"round": round_num + 1, "draft": draft, "review": verdict})
                 if verdict["verdict"] == "pass":
                     draft["semantic_decision"] = sem["decision"]
@@ -694,12 +803,13 @@ def main() -> int:
             record["final"] = "error"
             record["reasons"] = [f"{type(exc).__name__}: {str(exc)[:500]}"]
         decisions.append(record)
+    candidates = candidate_pool[:candidate_index]
     # Phase 2 is a distinct, strict final gate. A draft that did not pass this
     # pass is never written to reader-facing JSON/Markdown, even if time runs out.
     final_audits: list[dict[str, Any]] = []
     publishable: list[dict[str, Any]] = []
     for draft in accepted:
-        item = {"url": draft.get("source_url", ""), "title": draft.get("source_title", ""), "snippet": draft.get("source_excerpt", ""), "category": draft.get("category", "other_ai"), "published_at": draft.get("published_at"), "source_id": draft.get("source_name", ""), "source_label": draft.get("source_name", "")}
+        item = {"url": draft.get("source_url", ""), "title": draft.get("source_title", ""), "snippet": draft.get("source_excerpt", ""), "article_text": draft.get("source_article_text", ""), "category": draft.get("category", "other_ai"), "published_at": draft.get("published_at"), "source_id": draft.get("source_name", ""), "source_label": draft.get("source_name", "")}
         audit: dict[str, Any] = {"source_url": item["url"], "title": item["title"], "rounds": []}
         if now_jst() >= deadline:
             audit.update({"final": "drop", "reasons": ["final_audit_budget_reached"]})
@@ -760,9 +870,11 @@ def seen_record(item: dict[str, Any], disposition: str, draft: dict[str, Any] | 
     summary = (draft or {}).get("summary_ja") or item["snippet"][:1000]
     record = {"url": item["url"], "title": title, "summary": summary, "category": item["category"], "first_seen": now_jst().isoformat(), "published_at": item.get("published_at"), "fingerprint": hashlib.sha256((item["url"] + "\n" + item["title"]).encode()).hexdigest(), "disposition": disposition}
     if draft:
-        for key in ("title_ja", "title_en", "deadline", "is_campaign", "source_url"):
+        for key in ("title_ja", "title_en", "pricing_note", "deadline", "eligibility", "is_campaign", "source_url"):
             if key in draft:
                 record[key] = draft[key]
+    if candidate_scope(item) in {"campaign", "pricing"}:
+        record["offer_evidence"] = clean_text(f"{item.get('title', '')} {item.get('snippet', '')}", 5000).lower()
     return record
 
 

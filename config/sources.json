@@ -1,13 +1,16 @@
 {
   "request_timeout_seconds": 20,
   "backup_dir": "",
-  "editorial_note": "Only report price drops, student offers, or promotions that the original source explicitly verifies today. Leave those sections empty when no genuine offer exists; never force or invent one.",
+  "campaign_window_days": 30,
+  "pricing_window_days": 30,
+  "min_items": 15,
+  "editorial_note": "Prioritize offers users can use now: explicitly verified student or academic discounts, free campaigns, referral or invite bonuses, free credits, pricing, and free tiers. A source may be up to the configured 30-day offer window when it is still active. Never infer availability, price, quota, eligibility, deadline, or terms; leave sections empty when no genuine current offer exists.",
   "sources": [
-    {"id":"openai_news","category":"chatgpt","kind":"rss","url":"https://openai.com/news/rss.xml","label":"OpenAI News"},
+    {"id":"openai_news","category":"chatgpt","kind":"rss","url":"https://openai.com/news/rss.xml","label":"OpenAI News (official pricing and promotions)"},
     {"id":"hn_chatgpt","category":"chatgpt","kind":"hn_algolia","query":"ChatGPT OR OpenAI","label":"Hacker News: ChatGPT/OpenAI"},
-    {"id":"google_ai_blog","category":"gemini","kind":"rss","url":"https://blog.google/technology/ai/rss/","label":"Google AI Blog"},
+    {"id":"google_ai_blog","category":"gemini","kind":"rss","url":"https://blog.google/technology/ai/rss/","label":"Google AI Blog (official pricing and promotions)"},
     {"id":"hn_gemini","category":"gemini","kind":"hn_algolia","query":"Gemini Google AI","label":"Hacker News: Gemini"},
-    {"id":"anthropic_news","category":"claude","kind":"rss","url":"https://www.anthropic.com/news/rss.xml","label":"Anthropic News"},
+    {"id":"anthropic_news","category":"claude","kind":"rss","url":"https://www.anthropic.com/news/rss.xml","label":"Anthropic News (official pricing and promotions)"},
     {"id":"hn_claude","category":"claude","kind":"hn_algolia","query":"Claude Anthropic","label":"Hacker News: Claude"},
     {"id":"hn_antigravity","category":"antigravity","kind":"hn_algolia","query":"Google Antigravity","label":"Hacker News: Google Antigravity"},
     {"id":"gnews_antigravity","category":"antigravity","kind":"rss","url":"https://news.google.com/rss/search?q=%22Google+Antigravity%22&hl=en-US&gl=US&ceid=US:en","label":"Google News: Antigravity"},
@@ -27,8 +30,19 @@
     {"id":"arxiv_ai","category":"other_ai","kind":"rss","url":"https://export.arxiv.org/rss/cs.AI","label":"arXiv cs.AI"},
     {"id":"arxiv_cl","category":"other_ai","kind":"rss","url":"https://export.arxiv.org/rss/cs.CL","label":"arXiv cs.CL"},
     {"id":"hn_ai_general","category":"other_ai","kind":"hn_algolia","query":"artificial intelligence","label":"Hacker News: AI"},
-    {"id":"gnews_campaign_en","category":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28AI+student+free+OR+AI+free+credits+OR+AI+referral+tokens+OR+AI+free+trial%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: AI free promos EN"},
-    {"id":"gnews_campaign_ja","category":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28AI+%E5%AD%A6%E7%94%9F+%E7%84%A1%E6%96%99+OR+AI+%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%9A%E3%83%BC%E3%83%B3+%E7%84%A1%E6%96%99+OR+AI+%E7%84%A1%E6%96%99%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88%29&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: AI promos JA"},
-    {"id":"hn_campaign","category":"campaign","kind":"hn_algolia","query":"AI free credits OR student free OR referral bonus","label":"Hacker News: AI promotions"}
+    {"id":"gnews_student_en","category":"campaign","recency_scope":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22AI+student+free%22+OR+%22ChatGPT+student%22+OR+%22Gemini+student%22+OR+%22Claude+education%22+OR+%22GitHub+Student+AI%22%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: AI student and academic offers EN"},
+    {"id":"gnews_student_ja","category":"campaign","recency_scope":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22AI+%E5%AD%A6%E5%89%B2%22+OR+%22%E5%AD%A6%E7%94%9F+%E7%84%A1%E6%96%99+AI%22%29&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: AI student offers JA"},
+    {"id":"gnews_campaign_en","category":"campaign","recency_scope":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22AI+free+credits%22+OR+%22AI+referral+tokens%22+OR+%22AI+invite+bonus%22+OR+%22AI+free+trial%22+OR+%22AI+unlimited+promo%22%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: active AI free promos EN"},
+    {"id":"gnews_campaign_ja","category":"campaign","recency_scope":"campaign","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22%E7%84%A1%E6%96%99+%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%9A%E3%83%BC%E3%83%B3+AI%22+OR+%22%E6%8B%9B%E5%BE%85+%E7%89%B9%E5%85%B8+%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%22+OR+%22%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A+%E7%84%A1%E6%96%99+AI%22%29&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: active AI promos JA"},
+    {"id":"gnews_pricing_en","category":"other_ai","recency_scope":"pricing","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22OpenAI+API+pricing%22+OR+%22Gemini+API+free+tier%22+OR+%22Claude+pricing%22+OR+%22Antigravity+pricing%22+OR+%22Dia+browser+pricing%22+OR+%22Orca+AI+pricing%22+OR+%22Muse+AI+pricing%22%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: current AI pricing and free tiers EN"},
+    {"id":"gnews_pricing_ja","category":"other_ai","recency_scope":"pricing","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22AI+%E5%80%A4%E4%B8%8B%E3%81%92+%E7%84%A1%E6%96%99%E6%9E%A0%22+OR+%22ChatGPT+%E6%96%99%E9%87%91%22+OR+%22Gemini+%E7%84%A1%E6%96%99%E6%9E%A0%22+OR+%22Claude+%E6%96%99%E9%87%91%22%29&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: current AI pricing and free tiers JA"},
+    {"id":"hn_student_offers","category":"campaign","recency_scope":"campaign","kind":"hn_algolia","query":"AI student free OR ChatGPT student OR Gemini student OR Claude education OR GitHub Student AI","label":"Hacker News: AI student offers"},
+    {"id":"hn_campaign","category":"campaign","recency_scope":"campaign","kind":"hn_algolia","query":"AI free credits OR AI referral tokens OR AI invite bonus OR unlimited promo","label":"Hacker News: AI promotions and referral bonuses"},
+    {"id":"hn_pricing_free_tier","category":"other_ai","recency_scope":"pricing","kind":"hn_algolia","query":"OpenAI API pricing OR Gemini API free tier OR Claude pricing OR AI free tier","label":"Hacker News: AI pricing and free tiers"},
+    {"id":"github_blog_education","category":"campaign","recency_scope":"campaign","kind":"rss","url":"https://github.blog/tag/github-education/feed/","label":"GitHub Blog: official Education and Student offers"},
+    {"id":"gnews_models_en","category":"other_ai","recency_scope":"model_release","priority":"model_release","kind":"rss","url":"https://news.google.com/rss/search?q=%28%22OpenAI%22+OR+ChatGPT+OR+Gemini+OR+Claude+OR+DeepSeek+OR+Qwen+OR+Llama+OR+Mistral+OR+Grok+OR+%22Hugging+Face%22+OR+Ollama%29+%28model+OR+release+OR+launch%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: major and open-weight AI model releases EN"},
+    {"id":"gnews_models_ja","category":"other_ai","recency_scope":"model_release","priority":"model_release","kind":"rss","url":"https://news.google.com/rss/search?q=%28OpenAI+OR+ChatGPT+OR+Gemini+OR+Claude+OR+DeepSeek+OR+Qwen+OR+Llama+OR+Mistral+OR+Grok+OR+Ollama%29+%28%E6%96%B0%E3%83%A2%E3%83%87%E3%83%AB+OR+%E3%83%A2%E3%83%87%E3%83%AB%E7%99%BA%E8%A1%A8+OR+%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%29&hl=ja&gl=JP&ceid=JP:ja","label":"Google News: AI model releases JA"},
+    {"id":"gnews_open_weight_models","category":"free_ai","recency_scope":"model_release","priority":"model_release","kind":"rss","url":"https://news.google.com/rss/search?q=%28DeepSeek+OR+Qwen+OR+Llama+OR+Mistral+OR+%22open+weight%22+OR+%22open+source+model%22%29+%28release+OR+launch%29&hl=en-US&gl=US&ceid=US:en","label":"Google News: open-weight AI model releases"},
+    {"id":"hn_model_releases","category":"other_ai","recency_scope":"model_release","priority":"model_release","kind":"hn_algolia","query":"AI model release OR open weight model OR OpenAI OR Gemini OR Claude OR DeepSeek OR Qwen OR Llama OR Mistral OR Grok","label":"Hacker News: AI model releases"}
   ]
 }
