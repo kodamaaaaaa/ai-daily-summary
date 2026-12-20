@@ -118,5 +118,95 @@
     "published_at": "2026-12-18T23:01:27Z",
     "fingerprint": "cd697cf8ad4be6a731d17caadb94dcb93b3fef3a1073398fabf65dd77c8558ee",
     "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=50972713",
+    "title": "The Barriers Around Harness Development",
+    "summary": "There's a lot of discussion around the safeguards and guardrails being put in place in front of models like Claude. Reasoning summarization making it harder to see what models are thinking about before taking actions. Bio and Cyber senstivities get a lot of discussion too. But what about harness development? Two of the three frontier US labs take an extremely punitive stance when it comes to using their models with 3rd party harnesses. I wanted to get a Google AI subscription to test their latest models economically for personal use within a harness I've developed for the past year. The terms for 3rd party harnesses are different! They reserve the right to collect EVERY piece of information sent from a 3rd party harness on the personal subscription plans. There's no opt-out option. Anthropic cracked down on 3rd party harness over six months ago. OpenAI is, somewhat ironically, the best due to device codes, though for the layperson that's still a tall accessibility wall. There are wrapp",
+    "category": "claude",
+    "first_seen": "2026-12-20T13:59:13.377241+09:00",
+    "published_at": "2026-12-20T02:20:10Z",
+    "fingerprint": "ef9198ff771148eff078ae1bcbfc13aa44d0837f38ad2ef574b9c7c45fb55914",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-ai-mcp/issues/451",
+    "title": "187 days after a bug report, Claude still leaves MCP tokens valid on disconnect",
+    "summary": "187 days after a bug report, Claude still leaves MCP tokens valid on disconnect",
+    "category": "claude",
+    "first_seen": "2026-12-20T13:59:15.885375+09:00",
+    "published_at": "2026-12-20T01:27:57Z",
+    "fingerprint": "f73f0d1517c3ac760f3d3b5021837571b18c88828ea5a56a7e56057f5e36ccc2",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://www.allstateinvestors.com/static-files/adece2eb-83a9-46ea-a7ce-9584d8b49611",
+    "title": "The Allstate Corporation victim of artificial intelligence-driven cyberattack",
+    "summary": "The Allstate Corporation victim of artificial intelligence-driven cyberattack",
+    "category": "other_ai",
+    "first_seen": "2026-12-20T13:59:18.356053+09:00",
+    "published_at": "2026-12-19T23:27:03Z",
+    "fingerprint": "54a30054fb095480ea37dd15082e3f177775163bf871760e7007240bae5d7522",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPN1JTMnBVRWk3dzAzVDVCNTJIUVN2Um5ESDFzUGdVd2M5aHlfZGFyMlItYkg5SEJ4R2d2NkVDX3VScWRmN2diVFVtMXpBQU15a3JQYVZaLWk1NFltWWRLU0FCZjkxZWdZMmt3U3o4ekNpc0UtSnFzZ240dE50OTVITTYzcmlWMzJmS011T003VUpPVW5DZmpEa0tSTGxkdEJKRjhULXZkYUpkM24xbTlVUg?oc=5",
+    "title": "I used Google Antigravity to build a Minecraft mod with no Java experience, and it only took one prompt - XDA",
+    "summary": "I used Google Antigravity to build a Minecraft mod with no Java experience, and it only took one prompt XDA",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T13:59:21.402864+09:00",
+    "published_at": "2026-12-19T22:30:19Z",
+    "fingerprint": "fbbf6fc28b09c4bc146bcad01af52e9a749c96f70b48e3bbaee3cfab7980150e",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://community.openai.com/t/chatgpt-business-standard-seat-stuck-on-hold-with-no-pending-change-or-hold-end-time/1396251",
+    "title": "OpenAI business account *On Hold* – what causes it and how to prevent it?",
+    "summary": "OpenAI business account *On Hold* – what causes it and how to prevent it?",
+    "category": "chatgpt",
+    "first_seen": "2026-12-20T13:59:24.381408+09:00",
+    "published_at": "2026-12-19T21:17:52Z",
+    "fingerprint": "822ff43d1f6ceb75ca1c10dfbb032fcabe77b743129f361c3091b5ea4db95b94",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://www.businessinsider.com/levent-alpoge-anthropic-math-apology-2026-12",
+    "title": "Levent Alpöge apologizes for 'unusual' behavior, blames Claude and himself",
+    "summary": "Levent Alpöge apologizes for 'unusual' behavior, blames Claude and himself",
+    "category": "claude",
+    "first_seen": "2026-12-20T13:59:27.036860+09:00",
+    "published_at": "2026-12-19T20:46:30Z",
+    "fingerprint": "4b6f0b288841b19cf6c0266793ba941a9abc5a6e3327041379650f2152e80f61",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQS0RpVzd1bXpoY2NqZTA0ZVhQWFEyM2w2QWc2NEVqTExMRzVOV1Nzck90STB3eEJmU3p1NWo4RldFSHUzOW4ydXNhRzl3eW1zRnNQUmQtNERfbGpydzdzaEFWZ1FaSVBwZnNZYnl5aUd0SkE0UzFCelFmUEFkVXdJNkRFbktVblY0UlhiWWVQYTJjeUhhVVlxaGE1WQ?oc=5",
+    "title": "Google open-sources SpannerCG to cut AI coding agent token use by up to 50% - MLQ.ai",
+    "summary": "Google open-sources SpannerCG to cut AI coding agent token use by up to 50% MLQ.ai",
+    "category": "antigravity",
+    "first_seen": "2026-12-20T13:59:30.372922+09:00",
+    "published_at": "2026-12-19T18:53:46Z",
+    "fingerprint": "7a148ad53c88223950eaa704a6edfadbe67de5c3bb539fcfdaa39efc8fd9c8ea",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=WBFmvjLVSio",
+    "title": "Everyone Is Leaving Anthropic Claude cannot be trusted [video]",
+    "summary": "Everyone Is Leaving Anthropic Claude cannot be trusted [video]",
+    "category": "claude",
+    "first_seen": "2026-12-20T13:59:33.914544+09:00",
+    "published_at": "2026-12-19T18:52:36Z",
+    "fingerprint": "6194735affa927e32a2da5f6229175b9f2ec90fd3c1e9ee86a72d2b77f5a52fc",
+    "disposition": "semantic_drop"
+  },
+  {
+    "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
+    "title": "Major US retailers pull AI chatbot toys after troubling consumer tests",
+    "summary": "Major US retailers pull AI chatbot toys after troubling consumer tests",
+    "category": "other_ai",
+    "first_seen": "2026-12-20T14:09:55.487323+09:00",
+    "published_at": "2026-12-18T18:16:57Z",
+    "fingerprint": "32a6cbb319bba33817fda69ddeab951cce47a12e38c2c0e8b1fb866e1d477c29",
+    "disposition": "semantic_drop"
   }
 ]
