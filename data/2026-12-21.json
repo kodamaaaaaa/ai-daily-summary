@@ -1,0 +1,746 @@
+{
+  "date": "2026-12-21",
+  "count": 19,
+  "items": [
+    {
+      "category": "campaign",
+      "title_ja": "Google One AI Pro / AI Plus 学生向け1年無料オファー（申込期限: 2026年12月31日）",
+      "teaser_ja": "大学・高等教育機関の学生を対象に、12か月間無料でGoogle AIの上位プランを利用できる公式キャンペーンが2026年12月31日まで受付中です。",
+      "detail_ja": "Googleは、18歳以上の大学・高等教育機関の学生向けに、上位AIプランを12か月間無料で使える学生向けオファーを提供しています。米国などの対象地域では「Google AI Pro」、日本を含む140以上の国・地域では「Google AI Plus」が適用され、学習ノートブック機能、インタラクティブな可視化、Gemini Live、通常より高い利用上限、クラウドストレージ（AI Plusでは400 GB）などが含まれます。\n\n申込期限は2026年12月31日です。残りの期間が短く、在籍確認を行う外部サービス「SheerID」（学生証や在籍情報をもとに学生であることを確認する仕組み）の審査に数日かかる場合があるため、期限直前ではなく早めの申請が推奨されます。\n\n対象となるのは、対象機関に在籍する18歳以上の学生で、個人のGoogleアカウントを持っている人です。学校管理アカウント、企業アカウント、ファミリーリンク等の管理対象アカウントからは直接申し込めません。また、Google Oneのファミリーグループ共有プラン利用者、Pixel割引バンドル加入者、Google Fiなど第三者経由の契約者は対象外となります。\n\n登録時にはGoogle Paymentsへの有効な支払い方法の登録が必要です。12か月間の無料期間中は請求されませんが、期間終了後に自動更新で通常月額料金が課金される仕組みのため、継続しない場合は終了前に必ず解約手続きを行ってください。\n\nたとえば、大学の図書館で1年間だけ無料貸し出しカードをもらい、返却期限を過ぎると自動で有料レンタルに切り替わるようなイメージです（事実説明ではなく仕組みのたとえです）。申請は公式の学生向けページ（gemini.google/students または one.google.com/ai-student）から行えます。",
+      "key_points": [
+        "申込・引換期限は2026年12月31日（残り10日）",
+        "特典は引換日から12か月間無料（米国はGoogle AI Pro、日本を含む140以上の国・地域はGoogle AI Plus）",
+        "AI Plusでは400 GBストレージ、学習ノートブック、Gemini Live、利用上限拡大が含まれる",
+        "18歳以上の高等教育機関の学生が対象、SheerIDによる在籍確認が必要（審査に数日かかる場合あり）",
+        "個人Googleアカウント必須（学校管理アカウントやファミリー共有・第三者契約者は対象外）",
+        "支払い方法の登録が必須で、12か月後は自動更新となるため継続しない場合は事前解約が必要"
+      ],
+      "title_en": "Google One AI Pro / AI Plus 1-Year Free Student Offer (Deadline: Dec 31, 2026)",
+      "teaser_en": "Eligible higher-education students can claim 12 months free of Google AI Pro (U.S.) or Google AI Plus (140+ markets including Japan) through December 31, 2026.",
+      "detail_en": "Google is offering eligible higher-education students aged 18 or older 12 months of free access to its upgraded AI subscription plans. Depending on the region, eligible students receive either Google AI Pro (U.S.) or Google AI Plus (140+ international markets including Japan). Included benefits cover higher usage limits, expanded cloud storage (400 GB on AI Plus), study notebooks, interactive visualizations, and Gemini Live.\n\nThe official redemption deadline is December 31, 2026. Because student verification is handled by SheerID (a third-party service that confirms enrollment using school details or documentation) and can sometimes take several days, applying well before the final day is strongly recommended.\n\nTo qualify, you must be at least 18 years old, actively enrolled at an eligible college or university, and redeem using a personal Google Account. School-managed, enterprise, and supervised accounts are excluded, as are members of a Google One family sharing group, discounted Pixel bundle subscribers, and third-party Google One subscribers (such as via Google Fi).\n\nA valid payment method in Google Payments is required at sign-up even though the first 12 months cost $0. After the trial ends, the subscription automatically renews at the standard monthly rate unless you cancel before the end of the free period.\n\nAnalogy: Think of it like a 1-year free premium library pass that turns into a paid rental automatically if you don't cancel before the renewal date. Applications are submitted through the official student portal (gemini.google/students or one.google.com/ai-student).",
+      "key_points_en": [
+        "Redemption deadline is December 31, 2026 (10 days remaining)",
+        "12 months free starting at redemption (Google AI Pro in U.S.; Google AI Plus in 140+ markets including Japan)",
+        "Includes higher usage limits, 400 GB storage on AI Plus, study notebooks, and Gemini Live",
+        "Requires age 18+, active higher-ed enrollment, and SheerID verification (may take a few days)",
+        "Personal Google Account required; school-managed, family-sharing, and third-party subscribers excluded",
+        "Payment method required at sign-up; auto-renews at standard monthly price unless canceled beforehand"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "12か月無料（期限後自動更新）",
+      "pricing_note_en": "Free for 12 months (auto-renews after trial)",
+      "is_campaign": true,
+      "deadline": "2026-12-31",
+      "eligibility": "18歳以上の大学・高等教育機関の学生（SheerID確認・個人Googleアカウント）",
+      "source_url": "https://gemini.google/students/",
+      "source_name": "Google Gemini (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://lh3.googleusercontent.com/1E500rkSh8Gqkz2l12tkrKkMgsDmbQot0h3afeiRukXNficphb2zEE8o6J3dSKkiDGOOCcQ8WtRYzEYudgiYK9FkoQeYg_SP92-C=e365-pa-nu-w1200-rj",
+      "images": [
+        "https://lh3.googleusercontent.com/1E500rkSh8Gqkz2l12tkrKkMgsDmbQot0h3afeiRukXNficphb2zEE8o6J3dSKkiDGOOCcQ8WtRYzEYudgiYK9FkoQeYg_SP92-C=e365-pa-nu-w1200-rj"
+      ],
+      "source_title": "大学生向け Gemini - Google が提供する AI 学習パートナー",
+      "source_excerpt": "18歳以上の対象高等教育機関の学生向けに、2026年12月31日まで12か月無料のGoogle AI Pro / AI Plusオファーを提供。"
+    },
+    {
+      "category": "campaign",
+      "title_ja": "GitHub Student Developer Pack：Copilot Student が無料＆100種以上の開発特典",
+      "teaser_ja": "在学確認を通過した学生は、無制限のコード補完を備えた GitHub Copilot Student や GitHub Pro、クラウドクレジットを無料で利用できます。",
+      "detail_ja": "GitHub Education が提供する「GitHub Student Developer Pack」は、認証済みの学生に「GitHub Copilot Student」を無料で開放している継続特典です。Copilot Free とは異なり、コード補完（エディタで入力途中のコードを提案してくれる機能）が無制限に利用できるほか、AIチャットや関連機能も GitHub のAIクレジット／モデル枠内で使えます。\n\nモデルの選択方式は「Auto model selection」（タスクに応じて OpenAI・Anthropic・Google などの背後モデルを自動で選ぶ方式）が採用されており、有料の Pro プランのように一部の最上位モデルを手動固定することはできません。\n\nパック全体には100種以上の開発ツール・クレジットが含まれています。主な特典として、GitHub Pro（PRレビュー支援やActions実行時間の拡大）、GitHub Codespaces（クラウド開発環境の無料枠）、JetBrains All Products Pack（IntelliJ IDEA や PyCharm 等の非商用教育利用）、DigitalOcean（$200分クレジット）、Microsoft Azure（$100分クレジット）、1Password（1年無料）、ドメイン登録特典などが挙げられます。\n\n対象は13歳以上で、高校・大学・専門学校などの学位・資格授与課程に在籍している学生です。申請は github.com/settings/education/benefits から行い、学校メール、日付入り学生証、履修表、在籍証明などを提出します。承認後、Education Benefits ページから Copilot Student を有効化します。反映まで数時間〜数日かかることがあるため、直後に有料画面が表示されても少し待ってから再確認してください。\n\nたとえば、1枚の学生証を窓口で見せるだけで、大学の工具箱と実験室、クラウドの電源コンセントまでまとめて無料レンタルできるようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "Copilot Student は在学確認中ずっと無料",
+        "コード補完は無制限（Copilot Free の制限なし）",
+        "モデルは Auto model selection で自動選択（一部上位モデルの手動指定は不可）",
+        "GitHub Pro・Codespaces無料枠・JetBrains全IDE・DigitalOcean $200・Azure $100 など100種超を収録",
+        "13歳以上の学位・資格課程在籍者が対象（学生証や学校メール等で認証）",
+        "承認後の反映には数時間〜数日かかる場合がある"
+      ],
+      "title_en": "GitHub Student Developer Pack: Free Copilot Student & 100+ Dev Perks",
+      "teaser_en": "Verified students get GitHub Copilot Student with unlimited code completions plus GitHub Pro, Codespaces, JetBrains IDEs, and cloud credits at no cost.",
+      "detail_en": "The GitHub Student Developer Pack gives verified students free access to GitHub Copilot under the Copilot Student plan. Unlike the limited Copilot Free tier, Copilot Student includes unlimited code completions (real-time suggestions as you type in your editor), along with AI chat and features within GitHub's designated AI credits and model allowance framework.\n\nCopilot Student uses Auto model selection, meaning GitHub automatically routes requests across leading providers (OpenAI, Anthropic, Google), though manual selection of certain high-tier models remains reserved for paid Pro plans.\n\nBeyond Copilot, the pack bundles more than 100 developer tools and credits: GitHub Pro (expanded Actions minutes and PR review tools), monthly GitHub Codespaces allowances, JetBrains All Products Pack for non-commercial educational use, DigitalOcean ($200 credits), Microsoft Azure ($100 credits), 1Password (1 year free), and domain name registrations.\n\nEligibility covers students aged 13 or older enrolled in a degree- or diploma-granting program (high school, college, university, or homeschool). Apply at github.com/settings/education/benefits using a school-issued email, dated student ID, class schedule, or transcript. Once approved, return to the Education Benefits page to activate Copilot Student; syncing can take from a few hours up to a few days.\n\nAnalogy: Think of it as one student ID card that unlocks a whole workshop of pro tools, cloud power outlets, and an assistant coder for free while you study.",
+      "key_points_en": [
+        "Copilot Student is 100% free while student status remains verified",
+        "Includes unlimited inline code completions",
+        "Uses Auto model selection across OpenAI, Anthropic, and Google models (manual selection of some premium models restricted)",
+        "Bundles 100+ perks including GitHub Pro, Codespaces, JetBrains IDEs, DigitalOcean ($200), and Azure ($100)",
+        "Open to students aged 13+ enrolled in degree- or diploma-granting programs",
+        "Account activation after approval may take a few hours to several days to sync"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "学生無料（在学中）",
+      "pricing_note_en": "Free while enrolled",
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": "13歳以上の学位・資格授与課程の学生（GitHub Education認証）",
+      "source_url": "https://education.github.com/pack",
+      "source_name": "GitHub Education (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://education.github.com/assets/pack/opengraph-image-353bc5f30b356a74d47fbb47ee72ae498e80ed437c4c31ec0da09f42251147df.png",
+      "images": [
+        "https://education.github.com/assets/pack/opengraph-image-353bc5f30b356a74d47fbb47ee72ae498e80ed437c4c31ec0da09f42251147df.png"
+      ],
+      "source_title": "GitHub Student Developer Pack - GitHub Education",
+      "source_excerpt": "認証済み学生向けに GitHub Copilot Student（無制限補完）と100種以上の開発者向け特典を無料提供。"
+    },
+    {
+      "category": "campaign",
+      "title_ja": "OpenAI「Codex for Students」：米国・カナダの大学生に $100（2,500クレジット）付与",
+      "teaser_ja": "米国・カナダの大学に在籍・居住する学生を対象に、Codex の利用枠を拡張する $100 相当のクレジットが付与されます。",
+      "detail_ja": "OpenAI は大学・大学院生向けに「Codex for Students」プログラムを提供しています。対象となる学生は、通常プランの制限を超えて AI コーディングエージェント「Codex」を使える **$100 相当（画面上は 2,500 クレジット）** の ChatGPT クレジットを受け取れます。\n\n注意点として、これは汎用の OpenAI API クレジットではなく、ChatGPT プラットフォーム上の Codex 利用枠を拡張するクレジットです。Free / Go / Plus / Pro のいずれの個人 ChatGPT アカウントにも紐づけて受け取ることができます。また、以前実施されていた ChatGPT Plus 4か月無料の「Back to School」学生キャンペーンは2026年10月31日で新規申込が終了しているため、混同しないよう注意が必要です。\n\n対象条件は、米国またはカナダの学位授与大学・カレッジに現在在籍し、かつ同地域に居住している学生に限定されています（日本居住者は原則対象外）。在籍確認は大学メールアドレスを用いて SheerID で行われ、1人1回限りの付与です。\n\nクレジットの有効期限は付与日から原則12か月間です（なお規約上、2026年11月13日以降に日本ユーザーへ付与されるケースは180日間と記載があります）。たとえば、実験室のプリペイドカードに100ドル分チャージしてもらい、Codex という作業ロボだけを上限オーバー後に動かせるイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "$100 相当（2,500クレジット）の Codex 用 ChatGPT クレジットを付与（API クレジットではない）",
+        "Free / Go / Plus / Pro の個人 ChatGPT アカウントで利用可能",
+        "対象は米国・カナダの学位授与大学に在籍・居住する学生（1人1回限り・SheerID確認）",
+        "有効期限は付与日から原則12か月間",
+        "ChatGPT Plus 4か月無料の学生キャンペーンは2026年10月31日で新規申込終了済み"
+      ],
+      "title_en": "OpenAI Codex for Students: $100 (2,500 Credits) for U.S. & Canada Students",
+      "teaser_en": "Eligible university students in the U.S. and Canada can claim $100 (2,500 ChatGPT credits) to extend OpenAI Codex usage beyond standard plan limits.",
+      "detail_en": "OpenAI's Codex for Students program grants eligible college and university students $100 in ChatGPT credits—displayed as 2,500 credits on the usage page—specifically to extend OpenAI Codex usage beyond normal plan caps.\n\nImportantly, these are ChatGPT-platform Codex credits rather than raw OpenAI API credits. They can be claimed with a personal ChatGPT account on the Free, Go, Plus, or Pro tier. Note that OpenAI's earlier Back to School promotion (4 free months of ChatGPT Plus) closed to new claims on October 31, 2026, and no permanent individual Plus student discount is currently offered.\n\nEligibility is strictly limited to current students enrolled at degree-granting colleges or universities who also reside in the United States or Canada at the time of claiming. Verification runs through SheerID using a university-issued email address, limited to one grant per student.\n\nCredits expire 12 months after the grant date (with specific regional terms noting 180 days for Japan if applicable to grants after November 13, 2026). Analogy: Think of it like a $100 prepaid card loaded solely for the coding assistant machine in the campus lab once your normal monthly tokens run low.",
+      "key_points_en": [
+        "$100 worth (2,500 credits) of ChatGPT credits specifically for Codex (not raw API credits)",
+        "Compatible with personal Free, Go, Plus, or Pro ChatGPT accounts",
+        "Restricted to students enrolled and residing in the U.S. or Canada (one grant per student via SheerID)",
+        "Credits are valid for 12 months from the grant date",
+        "OpenAI's previous 4-month free ChatGPT Plus student promo ended October 31, 2026"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "$100分（2,500クレジット）無料付与",
+      "pricing_note_en": "$100 (2,500 Codex credits) free",
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": "米国・カナダの学位授与大学に在籍・居住する学生（SheerID確認）",
+      "source_url": "https://chatgpt.com/codex/",
+      "source_name": "OpenAI (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://images.ctfassets.net/8su2tbn87fck/1AFmJlFiOIpmqlLkWyw9oR/2a2e9319ad785a14078b6c6e5f650269/codex-og-image.png?w=1600&h=900&fit=fill",
+      "images": [
+        "https://images.ctfassets.net/8su2tbn87fck/1AFmJlFiOIpmqlLkWyw9oR/2a2e9319ad785a14078b6c6e5f650269/codex-og-image.png?w=1600&h=900&fit=fill"
+      ],
+      "source_title": "Codex in ChatGPT | AI Coding Agents for Software Engineering",
+      "source_excerpt": "米国・カナダの大学在籍・居住学生向けに、Codex利用枠を拡張する2,500クレジット（$100相当）を付与。"
+    },
+    {
+      "category": "campaign",
+      "title_ja": "Perplexity Education Pro：学生・教職員は通常の半額（月額$10 / 50%オフ）",
+      "teaser_ja": "完全無料の学生プランは終了していますが、SheerID認証で Perplexity Pro 同等の Education Pro を月額$10（通常$20の半額）で利用できます。",
+      "detail_ja": "検索AI「Perplexity」は、認証済みの学生と教職員を対象に公式学割プラン「Education Pro」を提供しています。料金は月額 $10（年払いではさらに割安な月額換算）で、通常の個人 Pro プラン（月額 $20）から **50%オフ** となります。\n\n機能面は通常 Pro と同等で、高度な AI モデルの切り替え（Claude や Gemini など）、無制限の Pro Search、ファイル・画像のアップロード、学習向けの「Learn Mode」や「Perplexity Computer」、教育向けのヒント表示が含まれます。なお、過去の友達紹介キャンペーン（「1か月分紹介特典」）や一部キャリア・決済アプリ経由の無料キャンペーンは廃止・終了しているため、公式サイト以外で無料コードをうたうサイトには注意してください。\n\n申込はデスクトップブラウザで perplexity.ai にログインし、アカウント設定の Upgrade から「Education」タブを選択して SheerID の学生確認を行います。App Store や Google Play 経由の課金には割引が適用されないため、必ず公式 Web サイトの決済画面から申し込む必要があります。たとえば、映画館の通常料金2,000円が学生証の提示で半額の1,000円になるような、シンプルな継続学割のイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "月額 $10（通常 Pro $20 の50%オフ）、年払いならさらに割安",
+        "高度なAIモデル切替、無制限Pro Search、ファイル・画像アップロード、Learn Mode等を収録",
+        "公式サイトの Upgrade > Education タブから SheerID で在籍確認",
+        "App Store / Google Play 課金は割引対象外のため Web 直販での契約が必須",
+        "旧来の友達紹介無料キャンペーン等は廃止・終了済み"
+      ],
+      "title_en": "Perplexity Education Pro: 50% Off ($10/mo) for Students & Educators",
+      "teaser_en": "While Perplexity Pro is not free for students, verified students and faculty get full Pro features plus Learn Mode for $10/month via SheerID.",
+      "detail_en": "Perplexity offers an official discounted tier called Education Pro for verified students and educators. It is priced at $10/month (or lower monthly equivalent billed annually), which is 50% off the standard $20/month individual Pro subscription.\n\nEducation Pro includes all standard Pro capabilities: switching among advanced AI models (such as Claude and Gemini), unlimited Pro Searches, file and image uploads, Learn Mode, Perplexity Computer, and education-specific tips. Note that older peer referral loops and third-party carrier/wallet freebie promos have been deprecated or expired, so avoid unofficial sites promising free Pro codes.\n\nTo claim, sign in at perplexity.ai on a desktop browser (using either a personal or school email), open account settings, choose Upgrade, toggle to the Education tab, and complete SheerID verification. The discount applies only to direct web checkouts and does not cover App Store or Google Play billing.\n\nAnalogy: Think of it like a standard student movie ticket—you don't get in for free, but showing your student ID cuts the monthly admission price in half.",
+      "key_points_en": [
+        "$10/month (50% off standard $20/month Pro), with lower equivalent on annual billing",
+        "Includes model switching, unlimited Pro Searches, file/image uploads, and Learn Mode",
+        "Verify via SheerID under Settings > Upgrade > Education on the desktop website",
+        "Direct web checkout required (App Store and Google Play billing excluded)",
+        "Legacy referral free-month programs and carrier promos have ended"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "学生50%オフ（月額$10 / 通常$20）",
+      "pricing_note_en": "50% off ($10/mo vs $20/mo)",
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": "認証済み学生・教職員（SheerID確認・Web直接決済）",
+      "source_url": "https://www.perplexity.ai/students",
+      "source_name": "Perplexity (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://frontend-cdn.perplexity.ai/_agi_assets/growth/students/student-landing-library-og.jpg",
+      "images": [
+        "https://frontend-cdn.perplexity.ai/_agi_assets/growth/students/student-landing-library-og.jpg"
+      ],
+      "source_title": "Perplexity Students",
+      "source_excerpt": "SheerID認証を行った学生・教職員向けに、Education Pro を通常の半額（月額$10）で提供。"
+    },
+    {
+      "category": "campaign",
+      "title_ja": "Figma for Education：Professional プランが完全無料＋月 3,000 AI クレジット",
+      "teaser_ja": "認証済みの大学生・高等教育機関の学生は、Figma の Professional プランを無料で利用でき、月3,000の Figma AI クレジットも付帯します。",
+      "detail_ja": "デザインツール「Figma」は、割引ではなく「完全無料（$0）」の教育向けプラン「Figma for Education」を提供しています。大学・カレッジや認定ブートキャンプの学生・教職員が認証を通過すると、通常の有料「Professional」プランの全機能に無料でアクセスできます。\n\n主な収録機能は、無制限のファイル・フォルダ作成、チームライブラリ、高度なプロトタイピング、開発者向けの Dev Mode、ホワイトボード機能 FigJam、スライド機能 Figma Slides などです。さらに高等教育機関および認定ブートキャンプの学生アカウントには、内蔵AI機能を使える **月 3,000 の Figma AI クレジット** が付与されます（高校・K-12アカウントではAI機能に制限があります）。\n\n有効期間は大学生が1年間（在学中は更新可能）、認定ブートキャンプ生は原則6か月間です。申込は figma.com/education/ から学校メールアドレスと SheerID 確認を通じて行えます。\n\nたとえば、デザイン事務所の有料メンバーシップカードと、毎月補充される自動生成スタンプ3,000回分が学生の間ずっと無料で届くようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "料金は $0（通常有料の Professional プランと同等機能）",
+        "高等教育機関・認定ブートキャンプの学生に月 3,000 Figma AI クレジットを付与",
+        "無制限ファイル、チームライブラリ、Dev Mode、FigJam、Figma Slides を含む",
+        "有効期間は大学生が1年間（在学中は更新可）、ブートキャンプ生は6か月間",
+        "学校メールアドレス＋SheerID確認が必要（K-12はAI機能に制限あり）"
+      ],
+      "title_en": "Figma for Education: Free Professional Plan + 3,000 Monthly AI Credits",
+      "teaser_en": "Verified higher-education students receive Figma's full Professional plan for $0 plus 3,000 monthly Figma AI credits.",
+      "detail_en": "Rather than a partial discount, Figma for Education is 100% free ($0) for verified students and educators, unlocking full Professional plan features.\n\nIncluded capabilities cover unlimited files and folders, team libraries, advanced prototyping, Dev Mode, FigJam, and Figma Slides. Higher-education and approved bootcamp students also receive a monthly allowance of 3,000 Figma AI credits for built-in AI tools (K-12/high-school accounts have tighter restrictions on AI features).\n\nAccess lasts 1 year for university/college students (renewable while enrolled) and typically 6 months for approved bootcamps. Verification uses a school email address and SheerID through figma.com/education/.\n\nAnalogy: Think of it like getting a studio's paid design pass plus 3,000 monthly automated-assistant stamps completely free for the school year.",
+      "key_points_en": [
+        "$0 cost with full Professional plan features",
+        "3,000 monthly Figma AI credits for higher-ed and approved bootcamp students",
+        "Includes unlimited files, team libraries, Dev Mode, FigJam, and Figma Slides",
+        "Valid 1 year for college/university students (renewable) and 6 months for bootcamps",
+        "Verified via school email and SheerID (K-12 AI access is restricted)"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "学生無料（月3,000 AIクレジット込み）",
+      "pricing_note_en": "Free (includes 3,000 AI credits/mo)",
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": "認証済みの高等教育機関・認定ブートキャンプの学生・教職員",
+      "source_url": "https://www.figma.com/education/",
+      "source_name": "Figma (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://cdn.sanity.io/images/599r6htc/regionalized/29c84d11bf166e6bfeb172750812ddb5933de5fe-1080x1080.png?w=1200&q=70&fit=max&auto=format",
+      "images": [
+        "https://cdn.sanity.io/images/599r6htc/regionalized/29c84d11bf166e6bfeb172750812ddb5933de5fe-1080x1080.png?w=1200&q=70&fit=max&auto=format"
+      ],
+      "source_title": "Figma for Education | Free tools",
+      "source_excerpt": "認定された学生向けに Professional プラン機能と月3,000の AI クレジットを無料で提供。"
+    },
+    {
+      "category": "campaign",
+      "title_ja": "JetBrains Student Pack：プロ向け全IDEが無料＋基本AI機能付き",
+      "teaser_ja": "認定課程の学生は、IntelliJ IDEA Ultimate や PyCharm Professional など JetBrains の全プロ向けIDEを非商用・学習目的で無料利用できます。",
+      "detail_ja": "JetBrains の「Student Pack」は、認定された教育機関に在籍する学生へ、同社の全プロフェッショナル向け統合開発環境（IDE）を1年間無料（在学中は毎年更新可能）で提供する定番プログラムです。\n\n対象製品には、IntelliJ IDEA Ultimate、PyCharm Professional、WebStorm、GoLand、CLion、Rider、PhpStorm、DataGrip、RubyMine、RustRover、DataSpell が含まれます。さらに標準の学生アクセスとして、ローカルAI支援機能や基本分のAI利用クレジットも組み込まれています。\n\n対象条件は、1年以上の認定教育プログラムに在籍するフルタイム学生で、利用用途は非商用・教育・学習目的に限定されます。卒業後も個人サブスクリプションを割引（一般的に40%オフ）で継続できる移行特典があります。申請には大学メールアドレス、ISIC/ITICカード、在籍証明書、または GitHub Student Developer Pack の連携が使えます。\n\nたとえば、研究室や授業で使うプログラミング用の高級工具セット一式を、学生証ひとつで1年ごとに無料更新して借りられるようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "IntelliJ IDEA Ultimate・PyCharm Pro・WebStorm・CLion・RustRover 等の全プロIDEが無料",
+        "ローカルAI支援機能と基本AI利用クレジットを含む",
+        "有効期間は1年間で、在学中は毎年手動更新が可能",
+        "非商用・教育・学習目的での利用限定（卒業後は個人プラン40%オフ等の移行割引あり）",
+        "大学メール・ISICカード・在籍証明・GitHub Student Pack連携で申請可能"
+      ],
+      "title_en": "JetBrains Student Pack: Free All-Products IDE Suite + Base AI Access",
+      "teaser_en": "Full-time students in accredited programs get free 1-year renewable access to all JetBrains pro IDEs plus local AI features for educational use.",
+      "detail_en": "JetBrains provides its entire suite of professional IDEs free for students enrolled in accredited educational programs of one year or longer. Included tools span IntelliJ IDEA Ultimate, PyCharm Professional, WebStorm, GoLand, CLion, Rider, PhpStorm, DataGrip, RubyMine, RustRover, and DataSpell.\n\nThe pack also includes standard student access to local AI assistance features and a base allocation of AI usage credits.\n\nLicenses are strictly for non-commercial, educational, and learning use and run for 1 year at a time (manually renewable annually while you remain a student). Graduating students typically receive a post-graduation discount (e.g., 40% off personal subscriptions). You can verify using a university email, ISIC/ITIC card, enrollment documents, or by linking an approved GitHub Student Developer Pack.\n\nAnalogy: Think of it like checking out a full professional mechanic's tool chest free for a year at a time as long as you're still taking classes.",
+      "key_points_en": [
+        "All pro IDEs free (IntelliJ Ultimate, PyCharm Pro, WebStorm, CLion, RustRover, etc.)",
+        "Includes local AI assistance and base AI usage credits",
+        "1-year license renewable manually each year while enrolled",
+        "Non-commercial educational use only; post-graduation discounts (e.g., 40% off) available",
+        "Apply via school email, ISIC/ITIC card, enrollment docs, or GitHub Student Developer Pack"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "学生無料（毎年更新・非商用）",
+      "pricing_note_en": "Free (annual renewal, non-commercial)",
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": "1年以上の認定課程に在籍するフルタイム学生",
+      "source_url": "https://www.jetbrains.com/academy/student-pack/",
+      "source_name": "JetBrains (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://resources.jetbrains.com/storage/products/academy/student-pack/img/meta/preview.png",
+      "images": [
+        "https://resources.jetbrains.com/storage/products/academy/student-pack/img/meta/preview.png"
+      ],
+      "source_title": "Free JetBrains Student Pack",
+      "source_excerpt": "認定課程の学生向けに全プロIDEを1年間無料（更新可）で提供する公式スチューデントパック。"
+    },
+    {
+      "category": "campaign",
+      "title_ja": "Notion Education Plan：Plus 相当が無料＆GitHub学生パック連携でAI枠拡張",
+      "teaser_ja": "学校メールの登録で Notion の Plus 相当プランを無料利用でき、GitHub Student Developer Pack 連携なら AI 応答枠付き特典も解放できます。",
+      "detail_ja": "Notion は、認定教育機関のメールアドレスを持つ個人学生・教員向けに「Education Plan」を無料で提供しています。個人ワークスペースで通常有料の「Plus」プラン相当の機能が解放され、無制限のブロック・ページ作成、最大100名のゲスト招待、30日間のページ履歴（無料プランは7日間）、最大5 GBのファイルアップロードに対応します。\n\nNotion AI については、通常の個別 Education Plan に含まれるのは基本のAIトライアル枠のみです。ただし **GitHub Student Developer Pack** 経由で Notion ワークスペースを認証・連携すると、AI応答枠／クレジットが拡張された「Education Plus Plan」を無料で解放できる点が学生にとって大きなメリットです。\n\n通常の申請手順は、Notion アカウントのメールアドレスを学校発行メールに登録・変更し、「Settings > Upgrade plan」から Education Plan を選択します。GitHub パックを持っている場合は、そちらのポータルからの連携を先に確認するのがお得です。\n\nたとえば、1人分の無料ノートが大学メールを出すだけで大容量・30日巻き戻し可能な高機能バインダーに交換され、さらに GitHub の学生証を見せるとAIメモ係も付いてくるイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "学校メールで個人 Plus 相当プラン（無制限ブロック・100ゲスト・30日履歴・5 GBアップロード）が無料",
+        "通常 Education Plan の AI は基本トライアルのみ",
+        "GitHub Student Developer Pack 連携で拡張 AI 応答枠・クレジット付きの Education Plus を解放可能",
+        "Settings > Upgrade plan から学校メール認証で切替"
+      ],
+      "title_en": "Notion Education Plan: Free Plus-Tier Workspace + Extended AI via GitHub Pack",
+      "teaser_en": "Students with an accredited school email get Notion's Plus-equivalent features free, and linking GitHub Student Developer Pack unlocks expanded AI allowances.",
+      "detail_en": "Notion offers its Education Plan free to individual students and teachers using an accredited school email address. It provides Plus-equivalent features for a single-member workspace: unlimited blocks and pages, up to 100 guest collaborators, 30-day page history (versus 7 days on Free), and larger file uploads up to 5 GB per file.\n\nThe standard individual Education Plan includes only a basic Notion AI trial rather than unlimited AI. However, verifying your Notion workspace through the GitHub Student Developer Pack unlocks Notion's Education Plus offer with extended AI response allowances/credits at no charge.\n\nTo apply directly, switch your Notion account email to your official school email and choose the Education Plan under Settings > Upgrade plan—or activate through the GitHub Student Developer Pack portal if eligible.\n\nAnalogy: Think of it like upgrading a standard notebook into a binder with 30-day undo pages and 5 GB pockets using your school email, with an optional AI assistant stamp if you also flash your GitHub student card.",
+      "key_points_en": [
+        "Free Plus-equivalent features: unlimited blocks, up to 100 guests, 30-day history, and 5 GB uploads",
+        "Standard Education Plan includes only a basic Notion AI trial",
+        "GitHub Student Developer Pack unlocks Education Plus with expanded AI response allowances",
+        "Apply via school email under Settings > Upgrade plan or via GitHub Education portal"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "学生無料（Plus相当・GitHub連携でAI枠）",
+      "pricing_note_en": "Free (Plus-tier; extra AI via GitHub Pack)",
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": "認定教育機関メールを持つ個人学生・教職員",
+      "source_url": "https://www.notion.com/product/notion-for-education",
+      "source_name": "Notion (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://www.notion.com/front-static/meta/global-evergreen-02.png",
+      "images": [
+        "https://www.notion.com/front-static/meta/global-evergreen-02.png"
+      ],
+      "source_title": "Notion for Education",
+      "source_excerpt": "認定学校のメールで Plus 相当機能が無料。GitHub Student Developer Pack 経由で拡張AI特典も利用可能。"
+    },
+    {
+      "category": "chatgpt",
+      "title_ja": "ChatGPT 料金体系（Free / Go $8 / Plus $20 / Pro $100–$500）と GPT-6系 API 単価",
+      "teaser_ja": "ChatGPT の個人プランは Go（$8）から Pro（$100/$200/$500）まで多層化し、API はサブスクとは完全別課金で GPT-6 系モデルごとに単価が分かれています。",
+      "detail_ja": "OpenAI の現行料金体系は、Web・アプリ向けの **ChatGPT サブスクリプション** と、開発者向けの **OpenAI API 従量課金** の2系統に分かれており、残高や請求は完全に別管理です。\n\n個人向け ChatGPT プランは、Free（$0/月：GPT-6 Luna など基本モデルを上限付きで利用）、Go（$8/月：米国参考価格。Free よりツール容量と上限を拡大した軽量有料枠）、Plus（$20/月：GPT-6.3 Astra や GPT-6.2 Sol、Deep Research、Codex などの主力枠）、Pro（$100 / $200 / $500/月：大規模ワークフローや多エージェント向け。$500 では優先 Ultrafast 処理付き）となっています。チーム向け Business は年払い $25/ユーザー/月（最低2名〜）です。\n\n一方、OpenAI API は100万トークン（文字や記号を細かく分けた処理単位）あたりの従量課金です。最上位の GPT-6.3 / 6.2 Astra は入力 $8.00・キャッシュ入力 $0.40・出力 $40.00、中間の GPT-6.2 Sol は入力 $2.00・出力 $10.00（GPT-6.1 Terra は入力 $1.00・出力 $5.00）、軽量の GPT-6 Luna は入力 $0.10・出力 $0.50 が目安です。非同期でまとめて送る Batch API は標準で **50%オフ**、繰り返し使う文脈を安く読む Prompt Caching も大幅な割引が効きます。\n\nたとえば、定額の「ジムの月会費（ChatGPT）」と、使った電気量だけ払う「自宅の電気代（API）」のように、目的によって財布が別になっているイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "個人プラン：Free $0 / Go $8 / Plus $20 / Pro $100・$200・$500（米国参考価格）",
+        "Business は年払い $25/ユーザー/月〜（最低2ユーザー）",
+        "ChatGPT サブスクと OpenAI API は完全に別課金",
+        "API 単価（/1Mトークン目安）：Astra 入力$8・出力$40 / Sol 入力$2・出力$10 / Terra 入力$1・出力$5 / Luna 入力$0.10・出力$0.50",
+        "Prompt Caching で繰返し入力を大幅割引（Astraで $0.40/1M）、Batch API は 50%オフ"
+      ],
+      "title_en": "ChatGPT Plans (Free / Go $8 / Plus $20 / Pro $100–$500) & GPT-6 API Pricing",
+      "teaser_en": "OpenAI separates consumer ChatGPT tiers—spanning Free through $500 Pro—from pay-as-you-go GPT-6 API token pricing with 50% Batch discounts.",
+      "detail_en": "OpenAI divides pricing into two separately billed tracks: consumer/business ChatGPT subscriptions and pay-as-you-go OpenAI API usage.\n\nConsumer tiers (U.S. reference pricing) include Free ($0/mo, basic models like GPT-6 Luna with caps), Go ($8/mo, lightweight paid tier with expanded limits), Plus ($20/mo, flagship access including GPT-6.3 Astra, GPT-6.2 Sol, Deep Research, and Codex), and Pro ($100, $200, and $500/mo for heavy workflows, with priority Ultrafast processing at $500). Business starts at $25/user/month billed annually (minimum 2 users).\n\nAPI pricing is billed per 1 million tokens (text chunks processed by the model). Flagship GPT-6.3 / 6.2 Astra runs ~$8.00 input, ~$0.40 cached input, and ~$40.00 output. Mid-range GPT-6.2 Sol is ~$2.00 input / ~$10.00 output (GPT-6.1 Terra ~$1.00 / ~$5.00), while lightweight GPT-6 Luna is ~$0.10 input / ~$0.50 output. Asynchronous Batch API requests receive a standard 50% discount, and prompt caching sharply reduces repeated input charges.\n\nAnalogy: Think of ChatGPT plans as a flat-rate gym membership and API billing as a metered electricity bill—completely separate accounts for different styles of use.",
+      "key_points_en": [
+        "Consumer tiers: Free $0 / Go $8 / Plus $20 / Pro $100, $200, $500/mo (U.S. reference)",
+        "Business: $25/user/month billed annually (minimum 2 seats)",
+        "Subscriptions and API balances are billed separately",
+        "API per 1M tokens: Astra $8 in / $40 out; Sol $2 / $10; Terra $1 / $5; Luna $0.10 / $0.50",
+        "Prompt caching lowers repeated inputs (Astra cached $0.40/1M); Batch API gives 50% off"
+      ],
+      "is_pricing_change": true,
+      "pricing_note": "Free / Go $8 / Plus $20 / Pro $100–$500・API $0.10〜",
+      "pricing_note_en": "Free / Go $8 / Plus $20 / Pro $100–$500; API from $0.10/1M",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": "全員（Web/アプリ・開発者API）",
+      "source_url": "https://chatgpt.com/pricing/",
+      "source_name": "OpenAI / ChatGPT (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://images.ctfassets.net/8su2tbn87fck/6doGpmgaovugLavnNGxvzV/99a1fcb7c2705a1e4127ce595f867f6d/chatgpt_pricing_cover_image.png?w=1600&h=900&fit=fill",
+      "images": [
+        "https://images.ctfassets.net/8su2tbn87fck/6doGpmgaovugLavnNGxvzV/99a1fcb7c2705a1e4127ce595f867f6d/chatgpt_pricing_cover_image.png?w=1600&h=900&fit=fill"
+      ],
+      "source_title": "Plans and Pricing | ChatGPT",
+      "source_excerpt": "ChatGPT個人・チーム向け料金体系と GPT-6 系 API トークン単価・Batch/Cache割引の概要。"
+    },
+    {
+      "category": "gemini",
+      "title_ja": "Google Gemini API 無料枠（AI Studio）：対象モデル・3種制限・データ学習規約に注意",
+      "teaser_ja": "クレジットカード不要で試せる無料枠は Flash / Flash-Lite 等に限定され、送信データが Google の製品改善に利用される点に注意が必要です。",
+      "detail_ja": "Google AI Studio 経由の Gemini API には、クレジットカード登録不要で試作できる **無料枠（Free Tier）** が用意されています。ただし、すべてのモデルが無料というわけではなく、利用できるのは軽量・効率重視のモデル（Gemini Flash 系、Flash-Lite、一部の Gemini Hydrogen、Gemma、一部埋め込み・音声ツール）に限られます。最上位推論モデル（Gemini Carbon / Neon / Argon / Pro 系）や画像・動画・音楽生成（Nano Banana / Lyria 等）は有料枠限定です。\n\n利用制限は API キー単位ではなく **プロジェクト単位** で合算されます。RPM（1分あたりリクエスト数）、TPM（1分あたりトークン数）、RPD（1日あたりリクエスト数。太平洋時間0時にリセット）の3軸が同時に監視され、どれか1つを超えると `429 Too Many Requests` エラーが返ります。モデル別の具体的な最新数値は固定公開ではなく、Google AI Studio の「Rate Limits」画面で確認する仕組みです。\n\n最も重要な注意点として、無料枠で送ったプロンプト・ファイル・応答は **Google の製品改善や学習に利用される可能性があり、人間のレビュアーが閲覧する場合があります**。個人情報や社外秘データは無料枠へ絶対に送らないでください。また EEA・スイス・英国のユーザー向け本番アプリでは無料枠を利用できません。請求先アカウント連携や前払い（$5〜）で有料枠へ切り替えると上限が大きく広がり、学習利用も止まります。\n\nたとえば、無料の試食コーナーでは人気メニューの試作品だけ味見でき、1日の回数制限がある代わりに店のアンケートに使われるようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "クレカ不要で利用可能。対象は Flash / Flash-Lite / 一部 Hydrogen / Gemma 等に限定",
+        "最上位推論モデル・画像/動画/音楽生成は有料枠限定",
+        "制限はプロジェクト単位で RPM・TPM・RPD の3軸評価（RPD は太平洋時間 0 時リセット）",
+        "正確な上限値は AI Studio の Rate Limits ダッシュボードで確認する方式",
+        "無料枠のデータは Google の学習・製品改善・人手レビューの対象になる場合がある",
+        "請求先連携または前払い（$5〜）で有料枠に移行でき、EEA・英国・スイス向け本番利用には必須"
+      ],
+      "title_en": "Google Gemini API Free Tier (AI Studio): Models, Quotas & Data Privacy Rules",
+      "teaser_en": "AI Studio's card-free tier covers Flash, Flash-Lite, and select models with project-level RPM/TPM/RPD caps—and allows prompts to be used to improve products.",
+      "detail_en": "The Google Gemini API through Google AI Studio offers a no-card Free Tier for prototyping. Model access is limited to lighter, efficient models (such as Gemini Flash variants, Flash-Lite, select Gemini Hydrogen releases, Gemma, and certain embedding/audio tools). Flagship reasoning models (Carbon/Neon/Argon/Pro lines) and specialized media models (Nano Banana image generation, video, Lyria music) are paid-only.\n\nQuotas are enforced per project (shared across all API keys in that project) along three axes: RPM (requests per minute), TPM (tokens per minute), and RPD (requests per day, resetting at midnight Pacific Time). Exceeding any single axis triggers a 429 Too Many Requests error. Because exact numbers vary dynamically, current caps are viewed inside Google AI Studio under Rate Limits.\n\nCrucially, content sent on the Free Tier may be used by Google to train and improve products and may be reviewed by human reviewers—so avoid sending sensitive or proprietary data. Free Tier usage is also not permitted for production apps serving users in the EEA, Switzerland, or the UK. Linking billing or prepaying (starting at $5) immediately moves a project to paid privacy terms and higher quotas.\n\nAnalogy: Think of it like a free tasting counter—great for trying prototypes without a card, but portions are capped daily and feedback notes may be read to refine the recipe.",
+      "key_points_en": [
+        "No credit card required; limited to Flash, Flash-Lite, select Hydrogen, Gemma, and basic tools",
+        "Flagship reasoning and image/video/music generation models are paid-only",
+        "Project-level limits tracked across RPM, TPM, and RPD (daily reset at midnight PT)",
+        "Check live exact limits directly in Google AI Studio > Rate Limits",
+        "Free Tier prompts/responses may be used for training and human review—no sensitive data",
+        "Upgrading (billing or $5+ prepaid) lifts caps and enables paid privacy terms (required for EEA/UK/CH production)"
+      ],
+      "is_pricing_change": true,
+      "pricing_note": "無料枠あり（学習利用注意・有料$5〜）",
+      "pricing_note_en": "Free tier available (paid from $5 prepaid)",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": "開発者（Google AI Studio）",
+      "source_url": "https://aistudio.google.com/docs/rate-limits?auto_signin=false",
+      "source_name": "Google AI Studio (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://ai.google.dev/static/site-assets/images/share-ais-513315318.png",
+      "images": [
+        "https://ai.google.dev/static/site-assets/images/share-ais-513315318.png"
+      ],
+      "source_title": "Rate limits - Gemini API | Google AI Studio",
+      "source_excerpt": "Gemini API 無料枠のモデル範囲、プロジェクト単位の RPM/TPM/RPD 制限、およびデータ利用・地域制限の仕様。"
+    },
+    {
+      "category": "claude",
+      "title_ja": "Anthropic Claude 料金プラン：Free / Pro $20 / Max $100 / Ultra $200 と API クレジット特典",
+      "teaser_ja": "Max（$100）に月$100分、Ultra（$200）に月$200分の API クレジットが付帯し、Pro 比5倍〜10倍の週間枠で運用できます。",
+      "detail_ja": "Anthropic の個人向け Claude プランは、5時間ごとのローリング枠と週間枠の倍率で設計されています。Free（$0/月）では Artifacts・ファイル作成・Web検索・コード実行などを制限付きで利用可能です。Pro（$20/月、年払いなら月額 $17・年 $200）では基準枠（1x Pro）に加え、Claude Code・Claude Data・Projects・スケジュール実行が使えます。\n\nヘビーユーザー向けの **Max（$100/月）** では、5時間枠・週間枠とも **Pro の5倍** に拡大され、Fable モデルの利用枠（週間上限の半分まで）、混雑時の優先アクセス、さらに開発者向けの **月 $100 分の API クレジット** が含まれます。最上位の **Ultra（旧 Max 20x、$200/月）** では週間枠が **Pro の10倍** となり、認証済みアカウントでは5時間制限が撤廃され、**月 $200 分の API クレジット** が付帯します。\n\nチーム向け Team プランは $25/席/月〜（年払い $20〜、開発向け Premium 席は $125/席/月）です。開発者向け API は別建ての従量課金で、100万トークンあたりの目安は Haiku 5.5 が入力 $0.10〜$1.00 / 出力 $0.50、Sonnet 5.5 が入力 $2〜$3 / 出力 $10〜$15、Opus 5.5 が入力 $4 / 出力 $20、Fable 5.2 が入力 $8+ / 出力 $40+ です。\n\nたとえば、定額の通勤パス（Max / Ultra）を買ったら、タクシー代（API クレジット）まで同額分セットで付いてくるようなお得な構成のイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "Free $0 / Pro $20（年払い $17）/ Max $100 / Ultra $200（旧 Max 20x）",
+        "Max は Pro 5倍枠＋Fable 利用枠＋月 $100 分の API クレジット付帯",
+        "Ultra は週間 Pro 10倍枠・認証済みは5時間制限なし＋月 $200 分の API クレジット付帯",
+        "Team は $25/席/月〜（年払い $20〜、Premium 席 $125/席/月）",
+        "API 単価（/1M目安）：Haiku 5.5 入力$0.10〜$1・出力$0.50 / Sonnet 5.5 入力$2〜$3・出力$10〜$15 / Opus 5.5 入力$4・出力$20"
+      ],
+      "title_en": "Anthropic Claude Plans: Free / Pro $20 / Max $100 / Ultra $200 + API Credits",
+      "teaser_en": "Claude Max ($100) and Ultra ($200) multiply Pro capacity by 5x–10x and now bundle matching $100–$200 monthly API credits.",
+      "detail_en": "Anthropic organizes consumer Claude subscriptions around rolling 5-hour and weekly usage multipliers. Free ($0/mo) includes capped access to Artifacts, file creation, web search, code execution, and basic memory. Pro ($20/mo, or $17/mo billed annually at $200) establishes the 1x Pro baseline and unlocks Claude Code, Claude Data, Projects, and scheduled tasks.\n\nMax ($100/mo) delivers 5x Pro usage across both 5-hour and weekly windows, Fable model access (up to half your weekly limit), priority traffic access, and $100/month in Claude Platform API credits. Ultra (formerly Max 20x, $200/mo) offers 10x Pro weekly capacity, removes the 5-hour limit for verified accounts, and bundles $200/month in API credits.\n\nTeam plans start around $25/seat/month ($20 billed annually) up to $125/seat/month for Premium seats. Standalone API billing runs per million tokens: Haiku 5.5 (~$0.10–$1.00 in / $0.50 out), Sonnet 5.5 (~$2–$3 in / $10–$15 out), Opus 5.5 (~$4 in / $20 out), and Fable 5.2 (~$8+ in / $40+ out).\n\nAnalogy: Think of Max and Ultra like buying a monthly transit pass that also hands back the full dollar value in ride-hail vouchers for your developer experiments.",
+      "key_points_en": [
+        "Consumer tiers: Free $0 / Pro $20 ($17 annual) / Max $100 / Ultra $200 (formerly Max 20x)",
+        "Max gives 5x Pro usage, Fable access, and $100/mo in API credits",
+        "Ultra gives 10x Pro weekly usage, no 5-hour cap (verified), and $200/mo in API credits",
+        "Team starts at $25/seat/mo ($20 annual), Premium seats at $125/seat/mo",
+        "API per 1M tokens: Haiku 5.5 ~$0.10–$1/$0.50; Sonnet 5.5 ~$2–$3/$10–$15; Opus 5.5 ~$4/$20; Fable 5.2 ~$8+/$40+"
+      ],
+      "is_pricing_change": true,
+      "pricing_note": "Free / Pro $20 / Max $100 / Ultra $200（API枠付）",
+      "pricing_note_en": "Free / Pro $20 / Max $100 / Ultra $200 (+API credits)",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": "全員（Web/デスクトップ/モバイル・開発者API）",
+      "source_url": "https://claude.com/pricing",
+      "source_name": "Anthropic / Claude (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop",
+      "images": [
+        "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop"
+      ],
+      "source_title": "Plans & pricing | Claude by Anthropic",
+      "source_excerpt": "Claude Free / Pro / Max / Ultra の月額料金、5時間・週間枠倍率、APIクレジット特典およびモデル別API単価。"
+    },
+    {
+      "category": "other_ai",
+      "title_ja": "Windsurf 料金体系（Devin 料金ページ統合）：無料枠は無制限 Tab 補完＋軽量 Cascade 枠",
+      "teaser_ja": "windsurf.com/pricing は devin.ai/pricing へリダイレクトされており、個人向けの無料枠では無制限の補完・編集機能を引き続き利用できます。",
+      "detail_ja": "AI コーディングエディタ「Windsurf」の料金ページ（`windsurf.com/pricing`）は現在、恒久リダイレクト（HTTP 308）で `devin.ai/pricing` へ誘導されています。個人開発者や学生向けの無料枠（$0/月）は期限なしで継続しており、無制限のインライン Tab 補完、無制限のインライン編集（Command）、標準モデルへのアクセス、さらに AI エージェント「Cascade」の軽量クォータが含まれます。\n\n有料の Pro プランは月額 $20 が目安で、Claude や GPT 系などの最先端モデル利用、より大きな日次・週次エージェントクォータ、高度なクラウドエージェント機能に対応します。従来の月次クレジット制から、日次・週次の使用クォータ制へ移行した構成となっています。\n\nなお、以前 Windsurf が提供していた高等教育学生向けの50%オフ学割プログラムは終了しています。そのため学生が費用を抑えて使う場合は、永続無料枠を活用するか、GitHub Copilot Student など他の学生無料特典と併用する運用が現実的です。",
+      "key_points": [
+        "windsurf.com/pricing は現在 devin.ai/pricing へ恒久リダイレクト（308）",
+        "無料枠（$0/月）：無制限 Tab 補完、無制限インライン編集（Command）、軽量 Cascade クォータ",
+        "Pro プラン（月額 $20 目安）：上位モデルと拡大された日次・週次クォータ、クラウドエージェント",
+        "月次クレジット制ではなく日次・週次の使用クォータ方式",
+        "旧・学生50%オフ学割プログラムは終了済み"
+      ],
+      "title_en": "Windsurf Pricing (Redirects to Devin): Permanent Free Tier with Unlimited Tab",
+      "teaser_en": "windsurf.com/pricing now redirects to devin.ai/pricing, while the $0 Free tier continues to offer unlimited inline completions and a light Cascade quota.",
+      "detail_en": "Windsurf's official pricing URL (windsurf.com/pricing) currently issues a permanent 308 redirect to devin.ai/pricing. The permanent Free tier ($0/month) remains available for individual developers and students, offering unlimited inline Tab completions, unlimited inline edits (Command), standard/base models, and a light quota for the Cascade coding agent.\n\nThe Pro tier is typically $20/month, unlocking frontier models (such as Claude and GPT variants), larger daily and weekly agent quotas, and cloud agent features. Rather than legacy monthly credit pools, usage is governed by daily and weekly quotas.\n\nNote that Windsurf previously offered a 50% higher-education student discount, but that dedicated student promotion has been discontinued. Students looking to stay at $0 can rely on the permanent Free tier or pair it with GitHub Copilot Student.",
+      "key_points_en": [
+        "windsurf.com/pricing permanently redirects (HTTP 308) to devin.ai/pricing",
+        "Free tier ($0/mo): unlimited Tab completions, unlimited inline edits, light Cascade quota",
+        "Pro tier (~$20/mo): frontier models, higher daily/weekly quotas, cloud agent features",
+        "Uses daily and weekly quotas instead of legacy monthly credits",
+        "Previous 50% student discount program has been discontinued"
+      ],
+      "is_pricing_change": true,
+      "pricing_note": "無料枠あり（Pro目安 $20/月・学割終了）",
+      "pricing_note_en": "Free tier available (Pro ~$20/mo; student discount ended)",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": "全員（学生専用割引は終了）",
+      "source_url": "https://devin.ai/pricing",
+      "source_name": "Devin / Windsurf (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://devin.ai/assets/images/devin-og-new-logo.jpg",
+      "images": [
+        "https://devin.ai/assets/images/devin-og-new-logo.jpg"
+      ],
+      "source_title": "Devin Pricing",
+      "source_excerpt": "Windsurf 料金ページの統合先。永続無料枠と Pro 日次・週次クォータ構成を案内。"
+    },
+    {
+      "category": "claude",
+      "title_ja": "Claude 現行4モデル体系（Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5）— 全1Mトークン対応",
+      "teaser_ja": "Anthropic 公式ドキュメントの現行主力4モデルは、全モデルで 100万トークン入力・最大 128K 出力とアダプティブ思考制御に対応しています。",
+      "detail_ja": "2026年後半時点の Anthropic 公式プラットフォームでは、用途とコストに応じて4つのモデルを使い分ける体系が標準となっています。\n\n最上位の **Claude Fable 5.2**（`claude-fable-5-2`）は、最難関の推論や長期間にわたるエージェント作業に特化しています。主力の **Claude Opus 5.5**（`claude-opus-5-5`）は大規模なコード移行や高度な知識作業を担い、Pro や Team など多くの有料プランで標準採用されています。中間の **Claude Sonnet 5.5**（`claude-sonnet-5-5`）は速度と知性のバランスに優れ、日常業務や明確な指示のコーディングに最適です。軽量・高速の **Claude Haiku 5.5**（`claude-haiku-5-5`）は、分類・要約・ルーティングやサブエージェントとして大量処理を低コストでこなします。\n\n共通仕様として、全モデルが **100万トークン（1M tokens）** のコンテキストウィンドウ（一度に読み込める文脈の広さ）と最大 **128K トークン** の出力に対応しています。また「アダプティブ思考（Effort Controls）」により、問題の難しさに応じて思考の深さを動的・手動で調整し、無駄なコストを抑えられます。\n\nたとえば、100万文字級の本棚をどの担当者にも丸ごと渡せるうえで、難題は熟練の院長（Fable / Opus）、普段の診察は担当医（Sonnet）、受付と仕分けは高速スタッフ（Haiku）に振り分けるようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "現行4モデル：Fable 5.2（最上位推論）/ Opus 5.5（主力）/ Sonnet 5.5（バランス）/ Haiku 5.5（高速・低コスト）",
+        "全モデル共通で 1M（100万）トークンのコンテキストウィンドウに対応",
+        "最大出力長は共通で 128K トークン",
+        "アダプティブ思考（Effort Controls）で推論の深さとコストを調整可能",
+        "Haiku 5.5 は分類・要約やサブエージェント用途に最適"
+      ],
+      "title_en": "Claude's Current 4-Model Lineup: Fable 5.2, Opus 5.5, Sonnet 5.5 & Haiku 5.5",
+      "teaser_en": "All four current Claude models support a 1M-token context window, 128K max output, and adaptive thinking/effort controls.",
+      "detail_en": "Anthropic's official model lineup in late 2026 centers on four tiers designed for clear cost-versus-intelligence routing.\n\nClaude Fable 5.2 (claude-fable-5-2) targets the hardest reasoning and long-horizon agentic work. Claude Opus 5.5 (claude-opus-5-5) serves as the flagship workhorse for large code migrations and deep knowledge tasks, acting as the default on many paid plans. Claude Sonnet 5.5 (claude-sonnet-5-5) balances speed and intelligence for everyday coding and well-specified workflows. Claude Haiku 5.5 (claude-haiku-5-5) delivers the lowest latency and cost for classification, routing, summarization, and parallel subagents.\n\nAll four share a unified 1-million-token context window and up to 128K tokens of output. Adaptive thinking (Effort Controls) lets developers dynamically or manually dial reasoning depth to match task difficulty.\n\nAnalogy: Think of it like a clinic where every staff member can read the full patient archive, sending ultra-rare cases to the chief specialist (Fable/Opus), routine checkups to the attending doctor (Sonnet), and rapid triage to the front desk (Haiku).",
+      "key_points_en": [
+        "Four tiers: Fable 5.2 (frontier reasoning), Opus 5.5 (flagship), Sonnet 5.5 (balanced), Haiku 5.5 (fast/cheap)",
+        "Unified 1M-token context window across all four models",
+        "Maximum output of 128K tokens across all tiers",
+        "Adaptive thinking / Effort Controls tune reasoning depth per task",
+        "Haiku 5.5 is ideal for high-volume routing, summaries, and subagents"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": null,
+      "pricing_note_en": null,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://platform.claude.com/docs/en/models/overview",
+      "source_name": "Claude Platform Docs (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://platform.claude.com/web-api/og/docs/en/models/overview?design-rev=5",
+      "images": [
+        "https://platform.claude.com/web-api/og/docs/en/models/overview?design-rev=5"
+      ],
+      "source_title": "Models overview - Claude Platform Docs",
+      "source_excerpt": "Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 の役割分担と 1M コンテキスト・128K 出力仕様。"
+    },
+    {
+      "category": "antigravity",
+      "title_ja": "Google Antigravity に「Gemini Helium」登場：出力トークン40%超削減＆最大2倍高速化",
+      "teaser_ja": "高頻度ワークフローや並列サブエージェント向けに最適化された Gemini Helium が Antigravity や AI Studio で展開され、CLI も大幅強化されています。",
+      "detail_ja": "Google は2026年12月18日、高効率モデル **Gemini Helium**（`gemini-helium`）を発表し、Google Antigravity のアプリ・CLI・IDE拡張、Google AI Studio、Gemini API へ展開しました。従来の Gemini Hydrogen と比較し、High 思考レベルで同等のトップ知能スコアを維持しつつ、**出力トークンを40%以上削減** しています。社内テストでは Extra High 設定時に最大 **2倍高速** にコーディングターンを完了しました。\n\nコンテキストウィンドウは **1,048,576 トークン（1M）** で、テキスト・画像・動画・音声・ドキュメントのマルチモーダル入力、コード実行、コンピュータ操作、コンテキストキャッシュに対応します。思考レベルは **Low / Medium / High（既定）/ Extra High（xhigh）** に加え、最速応答用の minimal も用意されています。API 単価の目安は入力 $1.50 / 出力 $7.50（100万トークンあたり）です。\n\nAntigravity の Orchestrator では、上位の計画モデル（Gemini Neon や Carbon）が設計を担い、Gemini Helium が高速な実行役を担当する構成が可能です。あわせて Antigravity v2.42 ではリモートエージェントや `/swarm` が無料・AI Plus・Proトライアルにも開放されたほか、CLI では並列エージェント管理の `agy agentview` や端末を閉じても裏で処理を維持できる `agy server` が追加されています。\n\nたとえば、同じ満点の答案を半分の紙幅と2倍のスピードで書き上げる優等生アシスタントを、何人も同時に現場へ走らせるようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "2026年12月18日発表。Gemini Hydrogen 比で出力トークン40%超削減・最大2倍高速化",
+        "1M トークン入力（テキスト・画像・動画・音声・文書）、API 目安 $1.50 入力 / $7.50 出力（/1M）",
+        "思考レベルは minimal / Low / Medium / High（既定）/ Extra High を切替可能",
+        "Orchestrator で上位モデル（Neon / Carbon）と組み合わせた高速実行役として活躍",
+        "Antigravity CLI に `agy agentview` と状態共有の `agy server` を追加"
+      ],
+      "title_en": "Gemini Helium Arrives in Google Antigravity: 40%+ Fewer Output Tokens & 2x Speed",
+      "teaser_en": "Launched Dec 18, 2026, Gemini Helium matches Hydrogen's top intelligence with over 40% fewer output tokens and rolls out across Antigravity, AI Studio, and API.",
+      "detail_en": "On December 18, 2026, Google launched Gemini Helium (gemini-helium) across the Google Antigravity app, CLI, IDE extensions, Google AI Studio, and the Gemini API. Engineered for high-frequency workflows and parallel subagents, it matches Gemini Hydrogen's top intelligence score at the High thinking level while emitting over 40% fewer output tokens. In internal coding tests at Extra High, it completed turns up to 2x faster.\n\nSpecifications include a unified 1,048,576-token context window supporting text, image, video, audio, and documents, along with code execution, computer use, context caching, and function calling. Thinking levels span minimal, Low, Medium, High (default), and Extra High (xhigh). API reference pricing is $1.50 per 1M input tokens and $7.50 per 1M output tokens.\n\nInside Antigravity Orchestrator, larger reasoning models (Gemini Neon or Carbon) handle planning while Gemini Helium acts as the fast executor. Paired updates include broader `/swarm` and remote agent access in v2.42, plus CLI upgrades such as `agy agentview` (keyboard-driven split view for parallel agents) and `agy server` (shared local state surviving terminal disconnects).\n\nAnalogy: Think of it like an assistant who writes the exact same A+ solution using nearly half the ink in half the time, making it affordable to run a whole team of them in parallel.",
+      "key_points_en": [
+        "Launched Dec 18, 2026; 40%+ fewer output tokens vs Hydrogen and up to 2x faster turns",
+        "1M-token multimodal context; API pricing ~$1.50 input / $7.50 output per 1M tokens",
+        "Configurable thinking levels: minimal, Low, Medium, High (default), Extra High",
+        "Pairs with Neon/Carbon in Antigravity Orchestrator as the fast execution model",
+        "Antigravity CLI adds `agy agentview` and persistent `agy server`"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "API目安 $1.50入力 / $7.50出力（/1M）",
+      "pricing_note_en": "API ~$1.50 in / $7.50 out per 1M",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://antigravity.google/blog/",
+      "source_name": "Google Antigravity Blog (Official)",
+      "published_at": "2026-12-18T00:00:00Z",
+      "image_url": "https://antigravity.google/og/blog.jpg?v=6bc69f5cdb",
+      "images": [
+        "https://antigravity.google/og/blog.jpg?v=6bc69f5cdb"
+      ],
+      "source_title": "Google Antigravity Blog",
+      "source_excerpt": "Gemini Helium の投入、思考レベル制御、および Antigravity CLI の並列エージェント管理機能強化。"
+    },
+    {
+      "category": "antigravity",
+      "title_ja": "Google Cloud「SpannerCG」公開：MCP コードグラフで AI のトークン消費を最大50%削減",
+      "teaser_ja": "リポジトリの関数・呼び出し関係をグラフ化して MCP 経由で提供するオープンソースツールが登場し、総当たりファイル検索を減らします。",
+      "detail_ja": "Google Cloud は、AI コーディングエージェントの探索コストを大幅に削減するオープンソースツール **SpannerCG（Spanner Code Graph）** を GitHub で公開しました。エージェントは通常、コード修正の前に全会話ターンとトークン予算の 40〜60% を `grep` やファイル総当たり読み込みに費やしてしまい、読み込んだ巨大ファイルが以降のターンでも毎回再送信・再課金される問題がありました。\n\nSpannerCG は、CI/CD などでリポジトリのシンボル定義・呼び出し経路・インポート・複数リポジトリ間の依存関係を一度だけ解析し、**Google Cloud Spanner**（ローカル試用では Spanner Omni コンテナ）上に共有コードグラフとして保存します。それを **MCP（Model Context Protocol）** 経由でエージェントへ公開することで、必要な呼び出し元・影響範囲だけを一瞬でピンポイント取得できます。\n\nGoogle の社内 A/B テストでは、**トークン使用量を最大 50% 削減**、**ツール呼び出し回数を最大 65% 削減** したと報告されています。ネイティブ拡張として **Google Antigravity / Claude Code / OpenAI Codex** に対応し、その他の MCP 対応エージェントからも CLI 経由で利用可能です。ソースコード本体はローカルや CI に残り、Spanner 側には構造メタデータだけを置く設計です。\n\nたとえば、分厚い電話帳を毎回1ページ目からめくる代わりに、最初から「この部署から繋がる相手の一覧マップ」を索引として渡しておくようなイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "Google Cloud 公開のオープンソース・コードグラフインデクサー（MCP 対応）",
+        "社内 A/B テストでトークン消費を最大 50%、ツール呼び出し回数を最大 65% 削減",
+        "Google Antigravity / Claude Code / OpenAI Codex 向けネイティブ拡張を用意",
+        "TypeScript/JS・Python・Java・Kotlin・C#・Go・Rust・Ruby・C/C++ 等の深い SCIP 解析に対応",
+        "本番は Cloud Spanner Enterprise、個人試用は Spanner Omni で動作。コード本体は Spanner に保存しない設計"
+      ],
+      "title_en": "Google Cloud Open-Sources SpannerCG: Up to 50% Fewer Tokens via MCP Code Graphs",
+      "teaser_en": "SpannerCG indexes repository call paths and dependencies into a shared Spanner graph exposed over MCP, cutting agent tool calls by up to 65%.",
+      "detail_en": "Google Cloud has open-sourced SpannerCG (Spanner Code Graph) on GitHub to tackle one of the biggest hidden costs in AI coding agents. Google noted that agents frequently burn 40% to 60% of turns and token budgets simply hunting for code via brute-force reads and grep—and because sessions are stateful, those raw files get re-billed on every later turn.\n\nSpannerCG indexes symbol definitions, syntax, call paths, imports, and cross-repo dependencies into Google Cloud Spanner (or locally via Spanner Omni containers) and keeps the graph updated via CI/CD. Exposed via the Model Context Protocol (MCP), agents query the graph directly for exact code slices, callers, and change blast radii while keeping source code outside Spanner (storing structural metadata only).\n\nIn internal A/B tests on open-source repos, Google reported up to 50% fewer tokens and up to 65% fewer tool calls. Native plugins cover Google Antigravity, Claude Code, and OpenAI Codex, with deep compiler-verified SCIP indexing for TypeScript/JS, Python, Java, Kotlin, C#, Go, Rust, Ruby, and C/C++.\n\nAnalogy: Instead of flipping through a 1,000-page manual from page 1 on every question, SpannerCG hands the agent a live wiring diagram showing exactly which rooms connect to which switch.",
+      "key_points_en": [
+        "Open-source code graph indexer exposed via MCP (github.com/cloudspannerecosystem/spannercg)",
+        "Internal A/B tests show up to 50% fewer tokens and up to 65% fewer tool calls",
+        "Native extensions for Google Antigravity, Claude Code, and OpenAI Codex",
+        "Deep SCIP indexing for TS/JS, Python, Java, Kotlin, C#, Go, Rust, Ruby, and C/C++",
+        "Runs on Cloud Spanner Enterprise or locally via Spanner Omni; stores structural metadata only"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": null,
+      "pricing_note_en": null,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://github.com/cloudspannerecosystem/spannercg",
+      "source_name": "GitHub / Google Cloud (Official)",
+      "published_at": "2026-12-19T00:00:00Z",
+      "image_url": "https://repository-images.githubusercontent.com/1478274710/204b8d23-16ec-4d72-890f-ce00f0c6e7e3",
+      "images": [
+        "https://repository-images.githubusercontent.com/1478274710/204b8d23-16ec-4d72-890f-ce00f0c6e7e3"
+      ],
+      "source_title": "GitHub - cloudspannerecosystem/spannercg",
+      "source_excerpt": "Cloud Spanner 上のコードグラフを MCP 経由で公開し、AIコーディングエージェントのトークン消費を最大50%削減。"
+    },
+    {
+      "category": "orca",
+      "title_ja": "「Skills over MCP」（SEP-2640）ベータ展開：MCP サーバーから SKILL.md を配信する新規格",
+      "teaser_ja": "MCP がツール接続だけでなく「手順書パッケージ（Agent Skills / SKILL.md）」そのものをオンデマンド配信できる拡張仕様が進行中です。",
+      "detail_ja": "AI エージェントと外部ツールを繋ぐ標準規格 **MCP（Model Context Protocol）** の2周年（2026年11月下旬）に合わせて、拡張仕様 **SEP-2640「Skills over MCP」**（識別子 `io.modelcontextprotocol/skills`）のベータ展開が進んでいます。\n\nこれまでの MCP サーバーは「どの関数（ツール）が呼べるか」を伝えられても、「複数のツールをどの順番で組み合わせて業務を進めるか」というワークフロー手順を同時に配る仕組みがありませんでした。SEP-2640 では既存の Resources 仕組みを再利用し、`skill://` URI を通じて `SKILL.md` や補助スクリプト・参照資料をサーバーから直接配信できるようにします。\n\n追加される主な JSON-RPC メソッドは、`skills/list`（メタデータとファイルサイズ・SHA-256 ダイジェストの一覧取得）、`skills/get`（単一スキル取得）、任意の `resources/directory/read` です。最初は名前と説明だけをコンテキストに載せ、必要になったときだけ本文を読み込む **段階的開示（Progressive Disclosure）** により、トークン圧迫を防ぎます。\n\nセキュリティ面では、SHA-256 ダイジェスト検証や読み込み前のユーザー承認モデルが重視されており、VS Code や Claude Code、Orca 系のスキル運用との親和性も高まっています。たとえば、工具セット（MCPツール）を渡すだけでなく、箱の内側に「手順マニュアル（SKILL.md）」まで同梱して必要なページだけ開けるようにするイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "SEP-2640（`io.modelcontextprotocol/skills`）により MCP サーバーが Agent Skills を直接配信可能に",
+        "既存の Resources 基盤を再利用し、`skill://` URI で `SKILL.md` 等をオンデマンド読込",
+        "新メソッド：`skills/list`・`skills/get`・任意の `resources/directory/read`",
+        "段階的開示（Progressive Disclosure）でコンテキスト消費を最小化",
+        "SHA-256 ダイジェスト検証とユーザー承認モデルでリモート読込のリスクを低減"
+      ],
+      "title_en": "Skills over MCP (SEP-2640): Distributing SKILL.md Packages Directly via MCP",
+      "teaser_en": "The new MCP Skills extension lets servers publish Agent Skills (SKILL.md + scripts) alongside tools using progressive disclosure and SHA-256 manifests.",
+      "detail_en": "Marking MCP's second anniversary in late 2026, the Skills over MCP extension (SEP-2640, identifier `io.modelcontextprotocol/skills`) is rolling out in beta across the Model Context Protocol ecosystem. Previously, MCP servers could expose callable tools, but had no standard way to distribute multi-step workflow instructions showing how to combine those tools.\n\nSEP-2640 reuses MCP's existing Resources primitive with `skill://` URIs so servers can publish `SKILL.md` instructions, scripts, and reference assets right alongside tools. It adds `skills/list` (returning metadata and a manifest with byte sizes and SHA-256 digests), `skills/get`, and optional `resources/directory/read`.\n\nUsing progressive disclosure, agents only keep lightweight names and descriptions in context until a task genuinely requires fetching the full `SKILL.md` body. For security, hosts verify SHA-256 digests and typically request user approval before activating remote skills.\n\nAnalogy: Think of it like mailing not just a box of specialized wrenches (MCP tools), but taping a tabbed how-to booklet (`SKILL.md`) inside the lid so the worker opens only the page they need.",
+      "key_points_en": [
+        "SEP-2640 (`io.modelcontextprotocol/skills`) enables MCP servers to serve Agent Skills",
+        "Reuses MCP Resources with `skill://` URIs to load `SKILL.md` and assets on demand",
+        "Introduces `skills/list`, `skills/get`, and optional `resources/directory/read`",
+        "Progressive disclosure keeps context lean by fetching skill bodies only when needed",
+        "Security focuses on SHA-256 digest checks and user approval before activation"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": null,
+      "pricing_note_en": null,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "source_name": "Model Context Protocol / GitHub (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://opengraph.githubassets.com/cf65536efee83bcabc8d46e937cca8a85351d0aeb2e2924a855f3d3f2853d9ab/modelcontextprotocol/modelcontextprotocol",
+      "images": [
+        "https://opengraph.githubassets.com/cf65536efee83bcabc8d46e937cca8a85351d0aeb2e2924a855f3d3f2853d9ab/modelcontextprotocol/modelcontextprotocol"
+      ],
+      "source_title": "GitHub - modelcontextprotocol/modelcontextprotocol",
+      "source_excerpt": "MCP 仕様リポジトリ。SEP-2640（Skills over MCP）による SKILL.md 配信の標準化が進行。"
+    },
+    {
+      "category": "other_ai",
+      "title_ja": "AIブラウザ「Dia」大型更新（Windows版・Splits改善）＆ Arc は明日2026年12月22日で終了",
+      "teaser_ja": "The Browser Company の Arc ブラウザが2026年12月22日に公式終了し、後継の AI ブラウザ「Dia」への移行・データ書き出しが急務となっています。",
+      "detail_ja": "The Browser Company が開発していた「Arc」ブラウザは、公式発表どおり **2026年12月22日（明日）** をもって正式にサービス終了となります。終了日以降は macOS / Windows 版ともにログインや利用ができなくなり、バックエンド停止後にアカウント関連データは30日以内に完全削除されます。Arc 利用者は、パスワード・ブックマーク・履歴・拡張機能・Spaces・フォルダを後継ブラウザ **Dia** へ移行するか、ローカルへエクスポートしておく必要があります。\n\n後継の **Dia** は、2026年10月に Windows 11 版が正式リリースされ、12月の最新更新（Mac v1.62.0 / Windows v1.11.0）では Web ページ・AIチャット・メモを1画面にまとめられる「Splits」機能や「Morning Brief」、GitHub PR・Slack 連携が強化されています。\n\nまた Dia の大きな特徴として、開いている複数タブを `@` メンションでまとめてAIに横断分析させたり、繰り返し手順をカスタム「Skills」として登録したりできます。基本のブラウザ機能（Chromium ベース・タブグループ・分割表示・拡張機能）は無料で、高度なAI機能は有料プラン（月額 $10 付近〜）で提供されます。\n\nたとえば、使い慣れた旧店舗（Arc）が明日閉店するため、同じ店主が開いた隣の新しい作業カフェ（Dia）へ荷物を移すタイミングです（仕組みのたとえです）。",
+      "key_points": [
+        "Arc ブラウザは2026年12月22日（明日）に公式終了、データは停止後30日以内に削除",
+        "パスワード・Spaces・ブックマーク等を後継「Dia」へ移行する専用インポーターを提供",
+        "Dia は2026年10月に Windows 11 版が登場、12月更新（Mac v1.62.0 / Win v1.11.0）で Splits 強化",
+        "`@` メンションによる複数タブ横断AI分析、カスタム Skills、Figma/Slack 連携を搭載",
+        "基本ブラウザ機能は無料、高度AI機能は有料プラン（Pro 月額 $10 付近〜）"
+      ],
+      "title_en": "Dia AI Browser Updates (Windows, Splits) as Arc Officially Sunsets Dec 22, 2026",
+      "teaser_en": "The Browser Company shuts down Arc on December 22, 2026; users must export data or migrate to its AI-first successor Dia, now on both Mac and Windows.",
+      "detail_en": "The Browser Company's Arc browser officially sunsets tomorrow, December 22, 2026. After shutdown, both macOS and Windows versions stop functioning, sign-in ends, and account data is permanently deleted within 30 days. Arc users should immediately export their data or use the built-in importer to migrate passwords, bookmarks, history, extensions, spaces, and folders to Dia.\n\nDia—now available on both Apple Silicon macOS and Windows 11 (launched October 2026)—received December updates (Mac v1.62.0 / Windows v1.11.0) refining Splits (combining web pages, AI chats, and notes in one view), Morning Brief, and GitHub PR / Slack workflows.\n\nCore features include `@` mentions to cross-analyze multiple open tabs simultaneously and custom AI shortcuts called Skills. The core Chromium browser, tab groups, splits, and extensions remain free, while advanced AI tiers start around $10/month after trial.\n\nAnalogy: Think of it like your favorite neighborhood shop (Arc) closing tomorrow evening—move your toolbox to the owner's upgraded workshop next door (Dia) before the doors lock.",
+      "key_points_en": [
+        "Arc sunsets December 22, 2026; account data permanently deleted within 30 days",
+        "Dedicated importer transfers passwords, bookmarks, history, extensions, and spaces to Dia",
+        "Dia Windows 11 launched Oct 2026; Dec updates refine Splits and Morning Brief",
+        "Supports `@` tab cross-analysis, custom Skills, and Slack/Figma/GitHub workflows",
+        "Core Chromium browser is free; advanced AI tiers start around $10/month"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "基本無料（高度AIは$10/月〜）・Arc終了12/22",
+      "pricing_note_en": "Core free (AI from ~$10/mo); Arc ends Dec 22",
+      "is_campaign": false,
+      "deadline": "2026-12-22",
+      "eligibility": "Arc / Dia ユーザー（macOS / Windows 11）",
+      "source_url": "https://www.diabrowser.com/",
+      "source_name": "Dia / The Browser Company (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://cdn.sanity.io/images/e5fj2khm/production/2d41d699e7809faa14b264580c1a371606e4070a-1296x678.png?rect=3,0,1291,678&w=1200&h=630&fm=jpg&q=80&fit=crop",
+      "images": [
+        "https://cdn.sanity.io/images/e5fj2khm/production/2d41d699e7809faa14b264580c1a371606e4070a-1296x678.png?rect=3,0,1291,678&w=1200&h=630&fm=jpg&q=80&fit=crop"
+      ],
+      "source_title": "Dia | The browser for better days at work.",
+      "source_excerpt": "Arc は2026年12月22日に終了。後継の AI ブラウザ Dia への移行機能と Windows / Splits 更新を提供。"
+    },
+    {
+      "category": "free_ai",
+      "title_ja": "DeepSeek-V4.1-Flash-1214 公開：並列ツール呼び出し強化のオープンウェイト MoE モデル",
+      "teaser_ja": "DeepSeek が2026年12月中旬に公開したオープンウェイトのマルチモーダル MoE モデルが、エージェント・コーディング用途で注目を集めています。",
+      "detail_ja": "DeepSeek は2026年12月中旬、新しいオープンウェイトモデル **DeepSeek-V4.1-Flash-1214**（`deepseek-ai/DeepSeek-V4.1-Flash-1214`）を Hugging Face 上で公開しました。MIT ライセンスで提供されており、商用利用を含めてオープンに検証・活用しやすいのが特徴です。\n\n構造面ではマルチモーダル対応の **MoE（Mixture of Experts：必要な専門回路だけを選んで動かす省エネ設計）** を採用しています。最大の見どころは **並列ツール呼び出し（Parallel Tool Calling）** の強化で、複数ツールの実行を1ターンにまとめて遅延を減らすため、Terminal-Bench などのエージェント系ベンチマークで高い性能向上が報告されています。\n\nOllama などローカル実行エコシステム側でもバックエンド（llama.cpp 等）の対応が急速に進んでいます。たとえば、大きな工場の全機械を同時稼働させるのではなく、依頼内容に合わせて担当ラインだけを素早く動かす省エネ設計のイメージです（仕組みのたとえです）。",
+      "key_points": [
+        "2026年12月中旬公開のオープンウェイトモデル（MIT ライセンス）",
+        "マルチモーダル対応の MoE（Mixture of Experts）アーキテクチャを採用",
+        "並列ツール呼び出しを強化し、エージェント・コーディング時の待ち時間を短縮",
+        "Terminal-Bench などエージェント系ベンチマークで性能向上を報告",
+        "Hugging Face で公開済み、Ollama / llama.cpp エコシステムでの対応も進展"
+      ],
+      "title_en": "DeepSeek-V4.1-Flash-1214 Released: Open-Weight MoE with Stronger Parallel Tool Calling",
+      "teaser_en": "Released mid-December 2026 on Hugging Face under an MIT license, DeepSeek-V4.1-Flash-1214 targets fast agentic and coding workflows.",
+      "detail_en": "In mid-December 2026, DeepSeek published DeepSeek-V4.1-Flash-1214 (`deepseek-ai/DeepSeek-V4.1-Flash-1214`) on Hugging Face as an open-weight model under the MIT license.\n\nIt uses a multimodal Mixture-of-Experts (MoE) architecture—activating only relevant specialist subnetworks per token to keep latency low. Its headline upgrade is stronger parallel tool calling, enabling coding and autonomous agents to batch multiple tool invocations and reduce round-trip delays, driving notable gains on benchmarks like Terminal-Bench.\n\nLocal runner ecosystems including Ollama and llama.cpp are actively updating runtimes to support December 2026 model architectures like DeepSeek-V4 variants.\n\nAnalogy: Think of it like a smart workshop that powers up only the exact benches needed for each job rather than turning on every machine in the building.",
+      "key_points_en": [
+        "Mid-December 2026 open-weight release under the MIT license",
+        "Multimodal Mixture-of-Experts (MoE) design for speed and efficiency",
+        "Enhanced parallel tool calling reduces agentic and coding latency",
+        "Reported gains on agentic benchmarks such as Terminal-Bench",
+        "Available on Hugging Face; runtime support expanding across Ollama and llama.cpp"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "オープンウェイト（MITライセンス）",
+      "pricing_note_en": "Open weights (MIT license)",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_name": "Hugging Face / DeepSeek (Official)",
+      "published_at": "2026-12-14T00:00:00Z",
+      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/deepseek-ai/DeepSeek-V4.1-Flash-1214.png",
+      "images": [
+        "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/deepseek-ai/DeepSeek-V4.1-Flash-1214.png"
+      ],
+      "source_title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 · Hugging Face",
+      "source_excerpt": "並列ツール呼び出しを強化した DeepSeek のオープンウェイト・マルチモーダル MoE モデル。"
+    },
+    {
+      "category": "free_ai",
+      "title_ja": "Alibaba「Qwen4-35B-A3B」公開：総35B・アクティブ3Bで100万トークン対応のローカル向け MoE",
+      "teaser_ja": "単一GPUでの実用を意識した軽量 MoE 構造ながら、100万トークンの長文脈と画像・動画・ツール利用に対応するオープンソースモデルが登場しました。",
+      "detail_ja": "Alibaba の Qwen チームは2026年12月初旬、オープンソースのスパース MoE モデル **Qwen4-35B-A3B**（`Qwen/Qwen4-35B-A3B`）を Hugging Face で公開しました。\n\n全体のパラメータ規模は約 35B（350億）ですが、1トークンごとに実際に計算する「アクティブパラメータ」は約 **3B（30億）** に抑えられています。そのため、ローカル環境や単一カード構成でも高速に動かせる実用性を保ちながら、ツール利用・画像・動画理解を統合しています。\n\nさらにハイブリッドアーキテクチャによって、ネイティブで **100万トークン（1M）** の長文コンテキストに対応しています。長大なコードベースや論文PDFをローカルで扱いたい開発者・学生にとって有力な選択肢です。",
+      "key_points": [
+        "総パラメータ約 35B / アクティブ約 3B のスパース MoE 構造",
+        "ネイティブで 100万トークン（1M）の長文コンテキストに対応",
+        "画像・動画理解とツール利用に対応",
+        "単一GPU・ローカル環境での高効率な実行を重視した設計",
+        "Hugging Face（Qwen/Qwen4-35B-A3B）で公開済み"
+      ],
+      "title_en": "Alibaba Releases Qwen4-35B-A3B: 3B-Active MoE with Native 1M Context",
+      "teaser_en": "Designed for efficient single-GPU execution, Qwen4-35B-A3B combines 35B total / 3B active parameters with native 1M-token context and vision-video support.",
+      "detail_en": "Alibaba's Qwen team released Qwen4-35B-A3B (`Qwen/Qwen4-35B-A3B`) on Hugging Face in early December 2026 as an open-source sparse Mixture-of-Experts model.\n\nWhile total model size sits around 35B parameters, only roughly 3B parameters activate per token. That sparse design keeps compute requirements practical for single-card local hardware while still delivering strong tool calling as well as image and video comprehension.\n\nIts hybrid architecture supports a native 1-million-token context window, making it an appealing local option for students and developers analyzing lengthy codebases or research documents.",
+      "key_points_en": [
+        "Sparse MoE architecture: ~35B total parameters, ~3B active per token",
+        "Native 1M-token context window for long documents and repos",
+        "Multimodal support for images, video, and tool calling",
+        "Optimized for efficient local and single-GPU execution",
+        "Published on Hugging Face under Qwen/Qwen4-35B-A3B"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "オープンウェイト（無料ダウンロード）",
+      "pricing_note_en": "Open weights (free download)",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source_name": "Hugging Face / Qwen (Official)",
+      "published_at": "2026-12-05T00:00:00Z",
+      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png",
+      "images": [
+        "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png"
+      ],
+      "source_title": "Qwen/Qwen4-35B-A3B · Hugging Face",
+      "source_excerpt": "総35B/アクティブ3B・ネイティブ100万トークン対応の軽量マルチモーダル MoE モデル。"
+    },
+    {
+      "category": "free_ai",
+      "title_ja": "Mistral 5 Nano Preview 公開：NVIDIA 協業の 95.2B/6.7B MoE・100万トークン対応",
+      "teaser_ja": "Mistral AI が次期世代のプレビュー重み（NemoChonk-Nano-95B-A7B-Preview）を公開。単一H100規模での動作とツール呼び出しを重視しています。",
+      "detail_ja": "Mistral AI は2026年12月、NVIDIA との協業による次期 **Mistral 5** 世代の早期プレビュー重みとして **Mistral 5 Nano（`mistralai/NemoChonk-Nano-95B-A7B-Preview`）** を Hugging Face に公開しました。\n\n総パラメータ約 **95.2B** のうちアクティブなのは約 **6.7B** という高効率 MoE 構成で、**100万トークン（1M）** のコンテキストウィンドウと強力なツール呼び出し性能を備えています。ハイエンド単一GPU（H100 クラス）での実行や、遅延に敏感なコードベース探索・自律エージェント用途を意識した設計です。また上位モデルとして約 422.1B 総 / 24.1B アクティブの Mistral 5 Flash の早期重みも同世代で展開されており、Ollama などローカルツール側の対応も進んでいます。",
+      "key_points": [
+        "NVIDIA との協業で構築された Mistral 5 世代のプレビューモデル",
+        "総パラメータ約 95.2B / アクティブ約 6.7B の MoE 構造",
+        "100万トークン（1M）コンテキストと堅牢なツール呼び出しに対応",
+        "ハイエンド単一GPU（H100 等）での低遅延実行を想定",
+        "Ollama 等ローカルランタイムでの対応が進展中"
+      ],
+      "title_en": "Mistral 5 Nano Preview: 95.2B/6.7B MoE with 1M Context Built with NVIDIA",
+      "teaser_en": "Mistral AI released early open preview weights for NemoChonk-Nano-95B-A7B-Preview, targeting fast 1M-context coding and autonomous agent tasks.",
+      "detail_en": "In December 2026, Mistral AI released early preview open weights for its upcoming Mistral 5 generation: Mistral 5 Nano (`mistralai/NemoChonk-Nano-95B-A7B-Preview`), built in collaboration with NVIDIA.\n\nThe multimodal MoE model packs approximately 95.2B total parameters with only 6.7B active per token, pairing a 1-million-token context window with strong tool-calling capabilities. It is designed to fit on high-end single-GPU hardware (such as an H100) for latency-sensitive codebases and autonomous agents, alongside the larger Mistral 5 Flash preview (~422.1B total / 24.1B active).",
+      "key_points_en": [
+        "Early Mistral 5 generation preview built in collaboration with NVIDIA",
+        "MoE architecture with ~95.2B total and ~6.7B active parameters",
+        "1M-token context window and robust tool-calling support",
+        "Targeted at high-end single-GPU (H100-class) low-latency deployments",
+        "Runtime support progressing in local runners such as Ollama"
+      ],
+      "is_pricing_change": false,
+      "pricing_note": "オープンウェイト（プレビュー）",
+      "pricing_note_en": "Open weights (preview)",
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source_name": "Hugging Face / Mistral AI (Official)",
+      "published_at": "2026-12-21T00:00:00Z",
+      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mistralai/NemoChonk-Nano-95B-A7B-Preview.png",
+      "images": [
+        "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mistralai/NemoChonk-Nano-95B-A7B-Preview.png"
+      ],
+      "source_title": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
+      "source_excerpt": "NVIDIA 協業の Mistral 5 Nano プレビュー。95.2B総/6.7Bアクティブ MoE・1M コンテキスト対応。"
+    }
+  ],
+  "upcoming_deadlines": [
+    {
+      "title_ja": "Arc ブラウザ公式終了（Dia への移行・データ書出期限）",
+      "title_en": "Arc browser official sunset (migrate to Dia / export data)",
+      "days_left": 1,
+      "source_url": "https://www.diabrowser.com/"
+    },
+    {
+      "title_ja": "Google One AI Pro / AI Plus 学生向け1年無料オファー",
+      "title_en": "Google One AI Pro / AI Plus 1-year free student offer",
+      "days_left": 10,
+      "source_url": "https://gemini.google/students/"
+    }
+  ]
+}
