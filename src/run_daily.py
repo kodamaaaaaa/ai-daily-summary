@@ -39,6 +39,9 @@ CATEGORY_LABELS = {
     "other_ai": "その他のAI", "campaign": "キャンペーン"
 }
 UA = "ai-daily-summary/1.0 (local personal digest; RSS reader)"
+PAGES_SITE_URL = os.environ.get("AI_DAILY_PAGES_URL", "https://kodamaaaaaa.github.io/ai-daily-summary/")
+PAGES_VERIFY_ATTEMPTS = 12
+PAGES_VERIFY_INTERVAL_SECONDS = 10
 
 DEFAULT_SUMMARIZER_PROMPT = """You are the summarizer. Use only explicitly stated facts in the supplied source. Prioritize what a user can use now for free or cheaper: exact student/new-user/invite/all eligibility, free quota, concrete price or discount, referral reward, and deadline. Explain necessary jargon in plain language. A clearly labelled, non-factual analogy is allowed only to explain a supported concept and must never imply a new fact, number, price, or deadline. Return the requested JSON only, in Japanese and English. Never infer, embellish, or translate an unstated price, deadline, eligibility, availability, quota, referral reward, or result. Set pricing, deadline, and eligibility fields to null unless the source explicitly verifies them."""
 DEFAULT_REVIEWER_PROMPT = """You are the reviewer. Compare only the draft with the supplied original source and deduplication context. Return pass, revise, or drop only as requested. Treat unsupported facts, unverified pricing/deadlines/eligibility, invalid HTTP(S) URLs, expired offers, and semantic duplicates as failures; never approve inferred claims. A clearly labelled explanatory analogy is allowed when it makes no factual, numerical, pricing, or deadline claim. A currently active student discount, promotion, referral, price, or free-tier item inside its configured 30-day offer window must not be dropped solely because it is older than 48 hours."""
@@ -730,40 +733,122 @@ def run_cmd(args: list[str]) -> tuple[int, str]:
     return completed.returncode, completed.stdout.strip()
 
 
+def git_action(result: dict[str, Any], name: str, code: int, output: str) -> bool:
+    result["actions"].append({name: output[-2000:], "ok": code == 0})
+    return code == 0
+
+
+def safe_rebase_origin(result: dict[str, Any], phase: str) -> bool:
+    """Bring local commits onto the newest remote tip without ever discarding them."""
+    code, output = run_cmd(["git", "fetch", "origin", "main"])
+    if not git_action(result, f"{phase}_fetch", code, output):
+        return False
+    code, output = run_cmd(["git", "rebase", "origin/main"])
+    if git_action(result, f"{phase}_rebase", code, output):
+        return True
+    abort_code, abort_output = run_cmd(["git", "rebase", "--abort"])
+    result["actions"].append({f"{phase}_rebase_abort": abort_output[-2000:], "ok": abort_code == 0})
+    return False
+
+
 def git_prepare() -> dict[str, Any]:
-    result: dict[str, Any] = {"requested": True, "actions": [], "push": "not_attempted"}
+    result: dict[str, Any] = {"requested": True, "actions": [], "push": "not_attempted", "ready": False}
     if not (ROOT / ".git").exists():
         code, output = run_cmd(["git", "init", "-b", "main"])
-        result["actions"].append({"init": output, "ok": code == 0})
+        if not git_action(result, "init", code, output):
+            return result
     code, remote = run_cmd(["git", "remote", "get-url", "origin"])
     if code != 0:
         code, output = run_cmd(["git", "remote", "add", "origin", "https://github.com/kodamaaaaaa/ai-daily-summary.git"])
-        result["actions"].append({"remote_add": output, "ok": code == 0})
+        if not git_action(result, "remote_add", code, output):
+            return result
     code, status = run_cmd(["git", "status", "--porcelain"])
-    if code == 0 and not status:
-        code, output = run_cmd(["git", "pull", "--rebase", "origin", "main"])
-        result["actions"].append({"pull_rebase": output, "ok": code == 0})
-    else:
-        result["actions"].append({"pull_rebase": "skipped: local worktree is not clean", "ok": False})
+    if code != 0 or status:
+        result["actions"].append({"preflight": "worktree is not clean; preserving it without a rebase", "ok": False})
+        return result
+    if not safe_rebase_origin(result, "preflight"):
+        return result
+    result["ready"] = True
     return result
 
 
-def git_commit_push(date: str, gitlog: dict[str, Any]) -> None:
+def pages_url(path: str) -> str:
+    return urllib.parse.urljoin(PAGES_SITE_URL.rstrip("/") + "/", path.lstrip("/"))
+
+
+def fetch_public_text(url: str) -> tuple[int, str]:
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return response.getcode(), response.read().decode("utf-8", errors="replace")
+
+
+def verify_pages_publication(date: str) -> dict[str, Any]:
+    """Confirm the deployed HTML and JSON by requesting the public Pages URLs."""
+    result: dict[str, Any] = {"site_url": PAGES_SITE_URL, "date": date, "attempts": [], "status": "pending"}
+    for attempt in range(1, PAGES_VERIFY_ATTEMPTS + 1):
+        suffix = f"?v={int(time.time())}"
+        record: dict[str, Any] = {"attempt": attempt}
+        try:
+            html_status, document_html = fetch_public_text(pages_url("index.html") + suffix)
+            record["html_status"] = html_status
+            if html_status != 200 or "<html" not in document_html.lower() or "data/index.json" not in document_html:
+                raise ValueError("public Pages HTML is incomplete")
+            data_status, date_text = fetch_public_text(pages_url(f"data/{date}.json") + suffix)
+            record["date_data_status"] = data_status
+            date_data = json.loads(date_text)
+            if date_data.get("date") != date or not isinstance(date_data.get("items"), list):
+                raise ValueError("public target-date JSON does not match the generated date")
+            index_status, index_text = fetch_public_text(pages_url("data/index.json") + suffix)
+            record["index_status"] = index_status
+            index_data = json.loads(index_text)
+            dates = index_data.get("dates", []) if isinstance(index_data, dict) else []
+            if date not in {entry.get("date") for entry in dates if isinstance(entry, dict)}:
+                raise ValueError("public date index does not contain the generated date")
+            record["item_count"] = len(date_data["items"])
+            result["attempts"].append(record)
+            result["status"] = "verified"
+            return result
+        except (OSError, ValueError, json.JSONDecodeError, urllib.error.URLError) as exc:
+            record["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+            result["attempts"].append(record)
+            if attempt < PAGES_VERIFY_ATTEMPTS:
+                time.sleep(PAGES_VERIFY_INTERVAL_SECONDS)
+    result["status"] = "failed"
+    return result
+
+
+def git_commit_push(date: str, gitlog: dict[str, Any]) -> bool:
     # The reader template is deliberately frozen; nightly automation never stages it.
     code, output = run_cmd(["git", "add", "README.md", "summaries", "data", "state", "AGENTS.md", "prompts", "config", "scripts", "src"])
     gitlog["add"] = output
-    code, output = run_cmd(["git", "status", "--porcelain"])
-    if code or not output:
-        gitlog["push"] = "nothing_to_commit"
-        return
-    code, output = run_cmd(["git", "commit", "-m", f"chore: daily AI summary {date}"])
-    gitlog["commit"] = output
     if code:
-        gitlog["push"] = "commit_failed"
-        return
+        gitlog["push"] = "add_failed"
+        return False
+    code, output = run_cmd(["git", "status", "--porcelain"])
+    if code:
+        gitlog["push"] = "status_failed"
+        return False
+    if output:
+        code, output = run_cmd(["git", "commit", "-m", f"chore: daily AI summary {date}"])
+        gitlog["commit"] = output
+        if code:
+            gitlog["push"] = "commit_failed"
+            return False
+    else:
+        gitlog["commit"] = "nothing_to_commit"
+    if not safe_rebase_origin(gitlog, "pre_push"):
+        gitlog["push"] = "rebase_failed"
+        return False
     code, output = run_cmd(["git", "push", "origin", "main"])
-    gitlog["push"] = "succeeded" if code == 0 else "authentication_or_network_failed"
+    gitlog["push"] = "succeeded" if code == 0 else "push_failed"
     gitlog["push_output"] = output[-2000:]
+    if code:
+        return False
+    gitlog["pages"] = verify_pages_publication(date)
+    if gitlog["pages"].get("status") != "verified":
+        gitlog["push"] = "pages_verification_failed"
+        return False
+    return True
 
 
 def main() -> int:
@@ -815,6 +900,9 @@ def main() -> int:
     hours = args.window_hours if args.window_hours is not None else (168 if first_run else 48)
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
     gitlog = git_prepare() if args.push else {"requested": False}
+    if args.push and not gitlog.get("ready"):
+        print("ERROR: git preflight/rebase failed; preserving the worktree without processing or pushing.", file=sys.stderr)
+        return 3
     feed_errors: list[dict[str, str]] = []
     raw: list[dict[str, Any]] = []
     for source in sources:
@@ -963,8 +1051,9 @@ def main() -> int:
     backup_status = backup_artifacts(backup_dir)
     log["backup"] = backup_status
     atomic_json(log_path, log)
+    push_succeeded = True
     if args.push:
-        git_commit_push(date, gitlog)
+        push_succeeded = git_commit_push(date, gitlog)
         log["git"] = gitlog
         atomic_json(log_path, log)
     counts = log["counts"]
@@ -975,6 +1064,9 @@ def main() -> int:
     if all_candidates_failed or no_output_with_errors:
         print(f"ERROR: model processing failed (candidates={len(candidates)}, accepted={len(accepted)}, errors={processing_errors}); refusing a silent success.", file=sys.stderr)
         return 2
+    if args.push and not push_succeeded:
+        print(f"ERROR: publication failed at {gitlog.get('push', 'unknown')}; refusing a silent success.", file=sys.stderr)
+        return 3
     return 0
 
 
