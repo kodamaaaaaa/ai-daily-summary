@@ -334,6 +334,77 @@ def deterministic_dedupe(candidates: list[dict[str, Any]], seen: list[dict[str, 
     return unique, skipped
 
 
+SEMANTIC_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "decision": {"type": "string", "enum": ["unique", "duplicate", "follow_up"]},
+        "reason": {"type": "string"},
+    },
+    "required": ["decision", "reason"],
+    "additionalProperties": False,
+}
+
+REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["pass", "revise", "drop"]},
+        "reasons": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 8},
+    },
+    "required": ["verdict", "reasons"],
+    "additionalProperties": False,
+}
+
+SUMMARY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "category": {"type": "string", "enum": list(CATEGORIES)},
+        "title_ja": {"type": "string"}, "teaser_ja": {"type": "string"}, "detail_ja": {"type": "string"},
+        "key_points": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 8},
+        "pricing_note": {"type": ["string", "null"]},
+        "title_en": {"type": ["string", "null"]}, "teaser_en": {"type": ["string", "null"]},
+        "detail_en": {"type": ["string", "null"]},
+        "key_points_en": {"type": "array", "items": {"type": "string"}, "maxItems": 8},
+        "pricing_note_en": {"type": ["string", "null"]},
+        "is_pricing_change": {"type": "boolean"}, "is_campaign": {"type": "boolean"},
+        "deadline": {"type": ["string", "null"]},
+        "eligibility": {"type": ["string", "null"], "enum": ["student", "new-user", "invite", "all", None]},
+        "source_url": {"type": "string"}, "published_at": {"type": ["string", "null"]},
+    },
+    "required": ["category", "title_ja", "teaser_ja", "detail_ja", "key_points", "pricing_note",
+                 "title_en", "teaser_en", "detail_en", "key_points_en", "pricing_note_en",
+                 "is_pricing_change", "is_campaign", "deadline", "eligibility", "source_url", "published_at"],
+    "additionalProperties": False,
+}
+
+
+class ModelOutputError(ValueError):
+    """A local-model response that could not be parsed as the requested JSON."""
+
+    def __init__(self, message: str, raw: str = "") -> None:
+        super().__init__(message)
+        self.raw = raw
+
+
+def strip_think(text: str) -> str:
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.I | re.S).strip()
+
+
+def log_model_output(stage: str, error: Exception | str, raw: str) -> None:
+    """Keep a bounded local-only model failure sample without polluting git history."""
+    try:
+        log_dir = ROOT / "logs"
+        log_dir.mkdir(exist_ok=True)
+        entry = {
+            "timestamp": now_jst().isoformat(), "stage": stage,
+            "error": str(error)[:500], "raw_output": strip_think(raw)[:4000],
+        }
+        with (log_dir / f"{now_jst().date().isoformat()}-model-errors.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except OSError:
+        # Model diagnostics must never be the reason a digest process crashes.
+        pass
+
+
 def extract_json(text: str) -> dict[str, Any]:
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.I | re.S).strip()
     try:
@@ -364,16 +435,34 @@ def extract_json(text: str) -> dict[str, Any]:
     raise ValueError("model returned no JSON object")
 
 
-def ollama(prompt: str, model: str, timeout: int) -> dict[str, Any]:
-    status(f"ollama local call model={model}")
-    payload = json.dumps({"model": model, "stream": False, "think": False, "format": "json", "options": {"num_predict": 4096}, "messages": [
-        {"role": "system", "content": "You are a careful Japanese news editor. Return JSON only; do not use markdown or hidden reasoning."},
-        {"role": "user", "content": prompt}
-    ]}).encode()
-    request = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=payload, method="POST", headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        data = json.loads(response.read())
-    return extract_json(data["message"]["content"])
+def ollama(prompt: str, model: str, timeout: int, schema: dict[str, Any], stage: str) -> dict[str, Any]:
+    """Call Ollama with native JSON Schema output and retry a malformed body once."""
+    last_error: Exception | None = None
+    raw = ""
+    for attempt in range(2):
+        status(f"ollama local call model={model} stage={stage} attempt={attempt + 1}")
+        payload = json.dumps({"model": model, "stream": False, "think": False, "format": schema,
+                              "options": {"num_predict": 4096}, "messages": [
+            {"role": "system", "content": "You are a careful Japanese news editor. Return only the requested JSON object; do not use markdown or hidden reasoning."},
+            {"role": "user", "content": prompt}
+        ]}).encode()
+        try:
+            request = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=payload, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                data = json.loads(response.read())
+            raw = str(data.get("message", {}).get("content", ""))
+            result = extract_json(raw)
+            # Retain the response only until each caller has validated it. It is never published.
+            result["_raw_model_output"] = raw
+            return result
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            last_error = exc
+            if attempt == 0:
+                status(f"ollama malformed JSON; retrying stage={stage}")
+                continue
+    error = ModelOutputError(f"model returned no valid JSON after retry: {last_error}", raw)
+    log_model_output(stage, error, raw)
+    raise error
 
 
 def semantic_check(item: dict[str, Any], seen: list[dict[str, Any]], facts: list[dict[str, Any]], model: str, timeout: int) -> dict[str, Any]:
@@ -383,9 +472,16 @@ def semantic_check(item: dict[str, Any], seen: list[dict[str, Any]], facts: list
 Decide whether a candidate is genuinely new coverage. Compare it to recent reported items and evergreen known facts. A follow_up is allowed only if the candidate snippet explicitly states a changed price, quota, deadline, eligibility, or terms. Do not infer changes.
 Return exactly {{\"decision\":\"unique|duplicate|follow_up\",\"reason\":\"short evidence-based reason\"}}.
 CANDIDATE:\n{json.dumps(item, ensure_ascii=False)}\nRECENT:\n{json.dumps(context, ensure_ascii=False)}\nKNOWN_FACTS:\n{json.dumps(facts, ensure_ascii=False)}"""
-    result = ollama(prompt, model, timeout)
+    result = ollama(prompt, model, timeout, SEMANTIC_SCHEMA, "semantic_check")
+    raw = result.pop("_raw_model_output", "")
+    decision = result.get("decision")
+    if isinstance(decision, str):
+        result["decision"] = re.sub(r"\s+", "_", decision.strip().lower())
     if result.get("decision") not in {"unique", "duplicate", "follow_up"}:
-        raise ValueError("invalid semantic decision")
+        error = ModelOutputError("invalid semantic decision", raw)
+        log_model_output("semantic_check", error, raw)
+        raise error
+    result["reason"] = clean_text(str(result.get("reason", "")), 500)
     return result
 
 
@@ -397,7 +493,8 @@ Use ONLY the source excerpt and any fetched article_text below. Produce strict J
 category (one of {list(CATEGORIES)}), title_ja, teaser_ja, detail_ja, key_points (array of 4 to 8 strings), pricing_note (string or null), title_en, teaser_en, detail_en, key_points_en (array of 4 to 8 strings), pricing_note_en (string or null), is_pricing_change (boolean), is_campaign (boolean), deadline (string or null), eligibility (one of student|new-user|invite|all|null), source_url, published_at.
 Japanese: title_ja must be a faithful Japanese title; teaser_ja is one crisp Japanese line. When article_text has enough factual content, detail_ja must be a thorough, readable Japanese account targeting about 30 concrete sentences in paragraphs separated by blank lines; otherwise be as thorough as the source supports without padding. Cover background, exact new features/models/capabilities/commands/settings, what changed or improved versus before, concrete numbers/benchmarks, practical use/workflows, price/free quota/student-discount/promo terms, eligibility/how to claim/deadline, and caveats only when each is stated. Explain technical terms in plain language. Add at most two brief, clearly labelled non-factual analogies only when helpful, never as evidence or a new claim. English: title_en, teaser_en, detail_en, key_points_en, and pricing_note_en are faithful English equivalents with the same facts and the same thoroughness. Give 4–8 concrete key points. Reject vague or repetitive filler when the source has specifics. Every key point in either language must be grounded in the source. Never invent prices, dates, availability, or claims. pricing_note/pricing_note_en/deadline/eligibility must be null unless explicit in source. Keep source_url exactly as supplied. Revision feedback (if any): {revision_reason or 'none'}.
 SOURCE:\n{json.dumps(item, ensure_ascii=False)}"""
-    result = ollama(prompt, model, timeout)
+    result = ollama(prompt, model, timeout, SUMMARY_SCHEMA, "reviser" if revision_reason else "summarizer")
+    result.pop("_raw_model_output", None)
     result["source_url"] = item["url"]
     result["published_at"] = item["published_at"]
     result["source_name"] = item.get("source_label", item.get("source_id", ""))
@@ -439,9 +536,14 @@ def review(item: dict[str, Any], draft: dict[str, Any], seen: list[dict[str, Any
 Act as a strict fact checker. Check the DRAFT only against ORIGINAL SOURCE. Reject hallucinated claims/prices/deadlines, invalid URL, publication dates outside the stated candidate window, wrong category, unsupported detail_ja/key_points and English counterparts, and semantic duplicates against RECENT/KNOWN. A campaign or pricing/free-tier candidate within its 30-day candidate window is not stale merely because it is older than 48 hours. For such a candidate, drop only when it is clearly expired, unverified by the supplied source, missing a valid HTTP(S) URL, or duplicate. An explicitly verified active offer may have null deadline or null eligibility when the source does not state those fields; do not invent them. Allow a clearly labelled explanatory analogy only if it adds no factual, numerical, pricing, or deadline claim. Never let an invented field pass.
 Return exactly {{\"verdict\":\"pass|revise|drop\",\"reasons\":[\"concrete reason\"]}}. Use revise when correction from the excerpt is possible, drop when it is duplicate/unsupported/unusable.
 Candidate scope: {scope}\nCutoff UTC: {cutoff.astimezone(dt.timezone.utc).isoformat()}\nORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nRECENT:\n{json.dumps(seen[-40:], ensure_ascii=False)[:12000]}\nKNOWN:\n{json.dumps(facts, ensure_ascii=False)[:6000]}"""
-    result = ollama(prompt, model, timeout)
+    result = ollama(prompt, model, timeout, REVIEW_SCHEMA, "reviewer")
+    raw = result.pop("_raw_model_output", "")
+    if isinstance(result.get("verdict"), str):
+        result["verdict"] = result["verdict"].strip().lower()
     if result.get("verdict") not in {"pass", "revise", "drop"}:
-        raise ValueError("invalid review verdict")
+        error = ModelOutputError("invalid review verdict", raw)
+        log_model_output("reviewer", error, raw)
+        raise error
     reasons = result.get("reasons", [])
     result["reasons"] = [clean_text(str(x), 400) for x in reasons] if isinstance(reasons, list) else ["reviewer returned no reasons"]
     return result
@@ -455,9 +557,14 @@ def final_audit(item: dict[str, Any], draft: dict[str, Any], published: list[dic
 This is the final, mandatory publication audit. Check every claim, price, deadline, eligibility, free quota, and referral reward only against ORIGINAL SOURCE. Check zero semantic duplication against BATCH, SEEN, and KNOWN_FACTS. title_ja/title_en, teaser_ja/teaser_en, detail_ja/detail_en must all be concrete non-empty strings; both key-point arrays must contain 4--8 grounded specifics. When the source has enough facts, detail fields should be a thorough roughly 30-sentence account with readable paragraph breaks; never pad or invent facts to reach that target. Reject vague filler when the source provides specific features, models, capabilities, commands, settings, improvements, or numbers. A clearly labelled explanatory analogy is permitted only when it makes no unsupported factual, numerical, pricing, or deadline claim. source_url must be valid HTTP(S). image_url may be missing, but if present must be valid HTTP(S). Do not reject a current campaign or pricing/free-tier record merely for being older than 48 hours when it was admitted in the configured offer window; reject it if it is clearly expired, unsupported, invalid, or duplicate. Do not infer promotions or price changes: blank/null fields are correct when unverified.
 Return exactly {{"verdict":"pass|revise|drop","reasons":["concrete evidence-based reason"]}}. Use revise only if the supplied excerpt permits a faithful correction; drop duplicates, invalid records, or records with unsupported facts.
 ORIGINAL SOURCE:\n{json.dumps(item, ensure_ascii=False)}\nDRAFT:\n{json.dumps(draft, ensure_ascii=False)}\nBATCH:\n{json.dumps(other[-120:], ensure_ascii=False)[:18000]}\nSEEN:\n{json.dumps(seen[-200:], ensure_ascii=False)[:18000]}\nKNOWN_FACTS:\n{json.dumps(facts, ensure_ascii=False)[:8000]}"""
-    result = ollama(prompt, model, timeout)
+    result = ollama(prompt, model, timeout, REVIEW_SCHEMA, "final_audit")
+    raw = result.pop("_raw_model_output", "")
+    if isinstance(result.get("verdict"), str):
+        result["verdict"] = result["verdict"].strip().lower()
     if result.get("verdict") not in {"pass", "revise", "drop"}:
-        raise ValueError("invalid final audit verdict")
+        error = ModelOutputError("invalid final audit verdict", raw)
+        log_model_output("final_audit", error, raw)
+        raise error
     reasons = result.get("reasons", [])
     result["reasons"] = [clean_text(str(x), 400) for x in reasons] if isinstance(reasons, list) else ["final auditor returned no reasons"]
     return result
@@ -862,6 +969,12 @@ def main() -> int:
         atomic_json(log_path, log)
     counts = log["counts"]
     print(json.dumps({"date": date, "summary_written": bool(accepted), "summary_path": str(digest_path), "log_path": str(log_path), "counts": counts, "feed_errors": len(feed_errors), "backup": backup_status, "git": gitlog}, ensure_ascii=False, indent=2))
+    processing_errors = counts["errors"]
+    all_candidates_failed = bool(candidates) and processing_errors == len(candidates)
+    no_output_with_errors = bool(candidates) and not accepted and processing_errors > 0
+    if all_candidates_failed or no_output_with_errors:
+        print(f"ERROR: model processing failed (candidates={len(candidates)}, accepted={len(accepted)}, errors={processing_errors}); refusing a silent success.", file=sys.stderr)
+        return 2
     return 0
 
 

@@ -9,6 +9,6 @@ $root = Split-Path -Parent $PSScriptRoot
 $script = Join-Path $PSScriptRoot 'run_and_push.ps1'
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$script`""
 $trigger = New-ScheduledTaskTrigger -Daily -At $Time
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 5)
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 6)
 Register-ScheduledTask -TaskName 'AIDailySummary' -Action $action -Trigger $trigger -Settings $settings -Description 'Local Ollama AI daily summary and GitHub push' -Force | Out-Null
 Get-ScheduledTask -TaskName 'AIDailySummary'
