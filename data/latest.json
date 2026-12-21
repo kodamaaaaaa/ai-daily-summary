@@ -84,44 +84,6 @@
     },
     {
       "category": "campaign",
-      "title_ja": "OpenAI「Codex for Students」：米国・カナダの大学生に $100（2,500クレジット）付与",
-      "teaser_ja": "米国・カナダの大学に在籍・居住する学生を対象に、Codex の利用枠を拡張する $100 相当のクレジットが付与されます。",
-      "detail_ja": "OpenAI は大学・大学院生向けに「Codex for Students」プログラムを提供しています。対象となる学生は、通常プランの制限を超えて AI コーディングエージェント「Codex」を使える **$100 相当（画面上は 2,500 クレジット）** の ChatGPT クレジットを受け取れます。\n\n注意点として、これは汎用の OpenAI API クレジットではなく、ChatGPT プラットフォーム上の Codex 利用枠を拡張するクレジットです。Free / Go / Plus / Pro のいずれの個人 ChatGPT アカウントにも紐づけて受け取ることができます。また、以前実施されていた ChatGPT Plus 4か月無料の「Back to School」学生キャンペーンは2026年10月31日で新規申込が終了しているため、混同しないよう注意が必要です。\n\n対象条件は、米国またはカナダの学位授与大学・カレッジに現在在籍し、かつ同地域に居住している学生に限定されています（日本居住者は原則対象外）。在籍確認は大学メールアドレスを用いて SheerID で行われ、1人1回限りの付与です。\n\nクレジットの有効期限は付与日から原則12か月間です（なお規約上、2026年11月13日以降に日本ユーザーへ付与されるケースは180日間と記載があります）。たとえば、実験室のプリペイドカードに100ドル分チャージしてもらい、Codex という作業ロボだけを上限オーバー後に動かせるイメージです（仕組みのたとえです）。",
-      "key_points": [
-        "$100 相当（2,500クレジット）の Codex 用 ChatGPT クレジットを付与（API クレジットではない）",
-        "Free / Go / Plus / Pro の個人 ChatGPT アカウントで利用可能",
-        "対象は米国・カナダの学位授与大学に在籍・居住する学生（1人1回限り・SheerID確認）",
-        "有効期限は付与日から原則12か月間",
-        "ChatGPT Plus 4か月無料の学生キャンペーンは2026年10月31日で新規申込終了済み"
-      ],
-      "title_en": "OpenAI Codex for Students: $100 (2,500 Credits) for U.S. & Canada Students",
-      "teaser_en": "Eligible university students in the U.S. and Canada can claim $100 (2,500 ChatGPT credits) to extend OpenAI Codex usage beyond standard plan limits.",
-      "detail_en": "OpenAI's Codex for Students program grants eligible college and university students $100 in ChatGPT credits—displayed as 2,500 credits on the usage page—specifically to extend OpenAI Codex usage beyond normal plan caps.\n\nImportantly, these are ChatGPT-platform Codex credits rather than raw OpenAI API credits. They can be claimed with a personal ChatGPT account on the Free, Go, Plus, or Pro tier. Note that OpenAI's earlier Back to School promotion (4 free months of ChatGPT Plus) closed to new claims on October 31, 2026, and no permanent individual Plus student discount is currently offered.\n\nEligibility is strictly limited to current students enrolled at degree-granting colleges or universities who also reside in the United States or Canada at the time of claiming. Verification runs through SheerID using a university-issued email address, limited to one grant per student.\n\nCredits expire 12 months after the grant date (with specific regional terms noting 180 days for Japan if applicable to grants after November 13, 2026). Analogy: Think of it like a $100 prepaid card loaded solely for the coding assistant machine in the campus lab once your normal monthly tokens run low.",
-      "key_points_en": [
-        "$100 worth (2,500 credits) of ChatGPT credits specifically for Codex (not raw API credits)",
-        "Compatible with personal Free, Go, Plus, or Pro ChatGPT accounts",
-        "Restricted to students enrolled and residing in the U.S. or Canada (one grant per student via SheerID)",
-        "Credits are valid for 12 months from the grant date",
-        "OpenAI's previous 4-month free ChatGPT Plus student promo ended October 31, 2026"
-      ],
-      "is_pricing_change": false,
-      "pricing_note": "$100分（2,500クレジット）無料付与",
-      "pricing_note_en": "$100 (2,500 Codex credits) free",
-      "is_campaign": true,
-      "deadline": null,
-      "eligibility": "米国・カナダの学位授与大学に在籍・居住する学生（SheerID確認）",
-      "source_url": "https://chatgpt.com/codex/",
-      "source_name": "OpenAI (Official)",
-      "published_at": "2026-12-21T00:00:00Z",
-      "image_url": "https://images.ctfassets.net/8su2tbn87fck/1AFmJlFiOIpmqlLkWyw9oR/2a2e9319ad785a14078b6c6e5f650269/codex-og-image.png?w=1600&h=900&fit=fill",
-      "images": [
-        "https://images.ctfassets.net/8su2tbn87fck/1AFmJlFiOIpmqlLkWyw9oR/2a2e9319ad785a14078b6c6e5f650269/codex-og-image.png?w=1600&h=900&fit=fill"
-      ],
-      "source_title": "Codex in ChatGPT | AI Coding Agents for Software Engineering",
-      "source_excerpt": "米国・カナダの大学在籍・居住学生向けに、Codex利用枠を拡張する2,500クレジット（$100相当）を付与。"
-    },
-    {
-      "category": "campaign",
       "title_ja": "Perplexity Education Pro：学生・教職員は通常の半額（月額$10 / 50%オフ）",
       "teaser_ja": "完全無料の学生プランは終了していますが、SheerID認証で Perplexity Pro 同等の Education Pro を月額$10（通常$20の半額）で利用できます。",
       "detail_ja": "検索AI「Perplexity」は、認証済みの学生と教職員を対象に公式学割プラン「Education Pro」を提供しています。料金は月額 $10（年払いではさらに割安な月額換算）で、通常の個人 Pro プラン（月額 $20）から **50%オフ** となります。\n\n機能面は通常 Pro と同等で、高度な AI モデルの切り替え（Claude や Gemini など）、無制限の Pro Search、ファイル・画像のアップロード、学習向けの「Learn Mode」や「Perplexity Computer」、教育向けのヒント表示が含まれます。なお、過去の友達紹介キャンペーン（「1か月分紹介特典」）や一部キャリア・決済アプリ経由の無料キャンペーンは廃止・終了しているため、公式サイト以外で無料コードをうたうサイトには注意してください。\n\n申込はデスクトップブラウザで perplexity.ai にログインし、アカウント設定の Upgrade から「Education」タブを選択して SheerID の学生確認を行います。App Store や Google Play 経由の課金には割引が適用されないため、必ず公式 Web サイトの決済画面から申し込む必要があります。たとえば、映画館の通常料金2,000円が学生証の提示で半額の1,000円になるような、シンプルな継続学割のイメージです（仕組みのたとえです）。",
