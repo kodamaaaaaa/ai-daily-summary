@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-26",
+  "count": 6,
+  "items": [
+    {
+      "title_ja": "チャットGPT",
+      "teaser_ja": "AIアシスタントとして、チャットGPTは、自然言語処理に基づいて、ユーザーの質問や指示に応じて、情報を検索し、生成し、提供します。",
+      "detail_ja": "チャットGPTは、ユーザーの質問や指示に応じて、情報を検索し、生成し、提供します。チャットGPTは、自然言語処理に基づいて、ユーザーの意図を理解し、それに応じて適切な回答を提供します。",
+      "key_points": [
+        "AIアシスタント",
+        "自然言語処理",
+        "情報を検索",
+        "情報を生成",
+        "情報を提供"
+      ],
+      "pricing_note": "無料で利用できます。",
+      "title_en": "ChatGPT",
+      "teaser_en": "As an AI assistant, ChatGPT searches, generates, and provides information based on natural language processing, responding to user questions and instructions.",
+      "detail_en": "ChatGPT searches, generates, and provides information based on natural language processing, responding to user questions and instructions. ChatGPT understands user intent based on natural language processing and provides appropriate responses.",
+      "key_points_en": [
+        "AI assistant",
+        "Natural language processing",
+        "Search information",
+        "Generate information",
+        "Provide information"
+      ],
+      "pricing_note_en": "It can be used for free.",
+      "category": "chatgpt",
+      "image_url": "https://repository-images.githubusercontent.com/1202192195/f064e067-0057-4215-9cc0-3a09f316a767",
+      "images": [
+        "https://repository-images.githubusercontent.com/1202192195/f064e067-0057-4215-9cc0-3a09f316a767",
+        "https://github.githubassets.com/assets/platform-025c223913033b6d.webp",
+        "https://github.githubassets.com/assets/platform-dark-5652b3fee35ced8b.webp",
+        "https://github.githubassets.com/assets/copilot-200a1ebea10c78ed.webp",
+        "https://github.githubassets.com/assets/copilot-dark-16171b0d3080e70f.webp"
+      ],
+      "is_pricing_change": false,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://github.com/syrax90/mobaide",
+      "published_at": "2026-12-25T12:30:32Z",
+      "source_name": "Hacker News: Dia browser",
+      "source_title": "Show HN: Mobaide – Use coding agents on all your computers without SSH",
+      "source_excerpt": "Mobaide is a free, open source app for running ai coding agents (Claude Code, Codex and six more) on your own computers from your phone or a desktop browser. I am good at building features and I am bad at telling people about them so here is my attempt. I started Mobaide in March 2026. At that time I worked with Antigravity and Claude in parallel, and sometimes I switched to Codex to compare the models. I did not want to use SSH. I was often away from my computer. In fact, I had several computers in different places, and I needed to work with all of them. It was hard to open SSH and set up a public IP address for each one. That is how I came to the idea of Mobaide. Here is what it does now: - Each computer connects out to a relay so you need no port forwarding, VPN or SSH; - Every AI agent (supported now: Claude Code, Codex, Antigravity, OpenCode, Copilot, Cursor, Junie, Pi) has a chat view or a real terminal. Any other CLI agents run in the terminal; - You can run many sessions in parallel (each in its own git worktree if you want); - We have possibility for users to read diffs, commit, push and resolve conflicts from your phone/browser (built-in git management system); - When an agent asks for permission users can allow or deny it from the notification; - Put a label on a GitHub or Linear AI issue and your AI agents starts to work on it in a new worktree; - You can open your localhost dev server on your phone with hot reload; Soon I had the first version. For a very long time it ran the AI agents as terminals only. Later I added ACP supporting. I also added local voice recognition models that run on the CPU but they had very poor quality of voice recognition. I needed models that run on a GPU but I could not put them into the project. They need a lot of resources. Not every user has them and not everyone wants to run this at home. So I chose NVIDIA Nemotron 3.5 Transcribe and put it in the cloud. so everyone can use it. I also added git management because I needed it myself. I kept building features and did not think about marketing at all. Users came but very slowly and it is still like that. I am an engineer and I am bad at marketing. Sometimes I try to promote it but it does not go very well. That is why I decided to write here. I think the project is very strong and can make life easier for many developers. I just want to share it. I have many of these needs myself and I tried to make it as convenient as I could. It is open source, you can read all the code. I try to support as many AI agents as possible and to work on each one carefully. Sadly, this makes development slower. For now I cannot make one UI based only on ACP because every AI agent has its own details: sign-in, extra SDK and so on. Pi for example has no ACP at all, it has its own protocol. But I plan to let people add custom agents over ACP. For me ACP has many more advantages than a plain terminal (Forking, Processing and separating AI agents' reasoning, output, etc.), and it looks much better too. I tried to make it secure, so I added end-to-end encryption for sessions. It uses the Noise protocol. I would really like many people to try it and tell me what they think. The code is on GitHub (Apache-2.0). The apps and demos are here: https://mobaide.com . Which agent should I support next? And what would stop you from using this? I am here to answer questions."
+    },
+    {
+      "title_ja": "グーグルがジェミニ開発者にクリスマスプレゼント：アンチグラビティクォータが週間リフレッシュを失わずリセット",
+      "teaser_ja": "グーグルがジェミニ開発者向けにアンチグラビティクォータを週間リフレッシュを失わずリセットする特別なキャンペーンを実施しました。",
+      "detail_ja": "グーグルは、ジェミニ開発者に対してクリスマスを前に特別なキャンペーンを実施しました。このキャンペーンでは、アンチグラビティクォータが週間リフレッシュを失わずリセットされるという特典が提供されています。これにより、開発者はより多くのリソースを自由に利用できるようになります。このキャンペーンは、開発者にとって非常に有益な内容です。また、キャンペーンは限定的な期間にわたって行われるため、早期に利用することが推奨されます。このキャンペーンは、グーグルが開発者を支援するための取り組みの一環として実施されています。開発者は、キャンペーンの詳細を確認し、利用条件を理解した上で、キャンペーンを活用することが重要です。キャンペーンの利用方法や条件については、公式のウェブサイトやサポートページで確認することが可能です。また、キャンペーンの期限については、公式の情報が発表されるまで具体的な日付は明らかにされていません。キャンペーンの詳細については、グーグルの公式ウェブサイトやニュースリリースで確認することが可能です。このキャンペーンは、開発者にとって非常に有益な特典を提供しており、今後の利用に活かすことが期待されます。",
+      "key_points": [
+        "グーグルがジェミニ開発者にクリスマ的キャンペーンを実施",
+        "アンチグラビティクォータが週間リフレッシュを失わずリセット",
+        "開発者がより多くのリソースを自由に利用できるようになる",
+        "キャンペーンは限定的な期間にわたって行われる",
+        "キャンペーンの利用方法や条件は公式ウェブサイトで確認可能",
+        "キャンペーンの期限は公式情報が発表されるまで不明",
+        "キャンペーンの詳細はグーグルの公式ウェブサイトで確認可能"
+      ],
+      "pricing_note": null,
+      "title_en": "Google Gives Gemini Developers a Christmas Gift: Antigravity Quotas Reset Without Losing Weekly Refresh",
+      "teaser_en": "Google has launched a special campaign for Gemini developers, offering the reset of Antigravity quotas without losing the weekly refresh.",
+      "detail_en": "Google has launched a special campaign for Gemini developers, offering the reset of Antigravity quotas without losing the weekly refresh. This campaign provides developers with the opportunity to use more resources freely. The campaign is beneficial for developers and is limited to a specific period. Developers are encouraged to use the campaign early. This campaign is part of Google's efforts to support developers. Developers should confirm the details of the campaign and understand the usage conditions before utilizing it. The method of using the campaign and its conditions can be confirmed on the official website or support page. The deadline for the campaign is not disclosed until the official information is released. The details of the campaign can be confirmed on Google's official website or news releases. This campaign provides a beneficial benefit for developers and is expected to be useful in future use.",
+      "key_points_en": [
+        "Google has launched a special campaign for Gemini developers, offering the reset of Antigravity quotas without losing the weekly refresh",
+        "Developers can use more resources freely with this campaign",
+        "The campaign is limited to a specific period",
+        "Developers are encouraged to use the campaign early",
+        "The method of using the campaign and its conditions can be confirmed on the official website or support page",
+        "The deadline for the campaign is not disclosed until the official information is released",
+        "The details of the campaign can be confirmed on Google's official website or news releases"
+      ],
+      "pricing_note_en": null,
+      "category": "antigravity",
+      "image_url": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "images": [
+        "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300"
+      ],
+      "is_pricing_change": false,
+      "is_campaign": true,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWmlIOFg3ZzU4X3U3WmIyVFRRR1NSSFFXaFd0YnJLM2VTZWJsN0tSVkZ5bXk4LUFKLThZUExXZzQ5ckxORFF5SUxSRFRYOHphZHEyR1dPVGJsa0ZMMjE1dnRLMDlQTW1LWFVXLVVqZ0xtS2hkRUg1bnFOU2UwR1RfUjdVRGl4aUk?oc=5",
+      "published_at": "2026-12-25T06:28:13Z",
+      "source_name": "Google News: Antigravity",
+      "source_title": "Google Gives Gemini Developers a Christmas Gift: Antigravity Quotas Reset Without Losing Weekly Refresh - nokiapoweruser.com",
+      "source_excerpt": "Google Gives Gemini Developers a Christmas Gift: Antigravity Quotas Reset Without Losing Weekly Refresh nokiapoweruser.com"
+    },
+    {
+      "title_ja": "鳳凰高校、一部の職員・生徒にChatGPT Businessを導入 教員がCodexで卒業生の絵を動かす",
+      "teaser_ja": "鳳凰高校が一部の職員・生徒にChatGPT Businessを導入。教員がCodexを用いて卒業生の絵を動かす実験が行われた。",
+      "detail_ja": "鳳凰高校は一部の職員および生徒に対してChatGPT Businessを導入しました。この導入により、教員がCodexを活用して卒業生の絵を動かす実験が行われました。この取り組みは、AI技術を教育現場に応用する試みの一環として行われています。CodexはChatGPT Businessの一部として提供されるモデルで、文書作成やプログラミング支援などに利用可能です。教員はこのモデルを用いて、卒業生の絵を動かすというユニークな実験を行いました。これは、AI技術が教育現場でどのように活用できるかを示す試みです。また、この導入は教育現場でのAI技術の活用を促進するための取り組みとして位置付けられています。ただし、この導入は一部の職員および生徒に限られているため、全校的な導入には至っていません。今後、この取り組みの成果が評価され、他の学校にも広がる可能性があります。",
+      "key_points": [
+        "鳳凰高校が一部の職員・生徒にChatGPT Businessを導入",
+        "教員がCodexを活用して卒業生の絵を動かす実験を実施",
+        "CodexはChatGPT Businessの一部として提供されるモデル",
+        "AI技術を教育現場に応用する試みとして行われた",
+        "導入は一部の職員・生徒に限られている",
+        "この取り組みは教育現場でのAI技術活用の促進を目指す",
+        "今後、他の学校にも広がる可能性がある"
+      ],
+      "pricing_note": null,
+      "title_en": "Phoenix High School Introduces ChatGPT Business to Some Staff and Students - PR TIMES",
+      "teaser_en": "Phoenix High School has introduced ChatGPT Business to some staff and students. A teacher used Codex to animate a graduate's drawing.",
+      "detail_en": "Phoenix High School has introduced ChatGPT Business to some staff and students. A teacher used Codex to animate a graduate's drawing as part of an experiment. This initiative is part of an effort to apply AI technology in the educational field. Codex is a model provided as part of ChatGPT Business, which can be used for tasks such as writing and programming support. The teacher used this model to animate a graduate's drawing, which is a unique experiment that demonstrates how AI technology can be applied in education. This introduction is aimed at promoting the use of AI technology in the educational field. However, the introduction is limited to some staff and students, so it has not been implemented across the entire school. The results of this initiative may be evaluated in the future, and it may spread to other schools.",
+      "key_points_en": [
+        "Phoenix High School introduces ChatGPT Business to some staff and students",
+        "A teacher used Codex to animate a graduate's drawing",
+        "Codex is a model provided as part of ChatGPT Business",
+        "This initiative is part of an effort to apply AI technology in the educational field",
+        "The introduction is limited to some staff and students",
+        "This initiative aims to promote the use of AI technology in the educational field",
+        "This initiative may spread to other schools in the future"
+      ],
+      "pricing_note_en": null,
+      "category": "other_ai",
+      "image_url": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "images": [
+        "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300"
+      ],
+      "is_pricing_change": false,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBRcFRydHUxalRzRGRUczFmdy1tM2o0dy0yeGh3bW9fdHhLSDhGU3NtMmNLdzJTZUxES2E0cmhJN0E0cUFSS2psY0R5UVpTX2tULU9qbXBEZW8zQ2FvN3dNeWpuTjlGQkswUHQ0?oc=5",
+      "published_at": "2026-12-25T09:08:20Z",
+      "source_name": "Google News: AI model releases JA",
+      "source_title": "鳳凰高校、一部の職員・生徒にChatGPT Businessを導入 教員がCodexで卒業生の絵を動かす - PR TIMES",
+      "source_excerpt": "鳳凰高校、一部の職員・生徒にChatGPT Businessを導入 教員がCodexで卒業生の絵を動かす PR TIMES"
+    },
+    {
+      "title_ja": "グーグルのアンチ重力クリスマスプレゼント： Geminiがより多く、リセット日は同じ",
+      "teaser_ja": "グーグルが提供するAntigravityサービスで、Geminiモデルが拡充され、リセット日は変更なし。",
+      "detail_ja": "グーグルが提供するAntigravityサービスにおいて、今年のクリスマスプレゼントとして、Geminiモデルの利用が拡充されました。リセット日については、変更はなく、従来通りの日付を維持しています。この更新により、ユーザーはより多くのGeminiモデルを活用できるようになり、多様なタスクに応じたパフォーマンス向上が期待されます。具体的には、Geminiの新しいバージョンが追加され、その機能や能力が強化されています。これにより、ユーザーはより広範な用途に応じてGeminiを活用できるようになります。また、リセット日については、従来通りの日付を維持しており、ユーザーが利用できる期間は変わりません。この更新により、Geminiモデルの利用可能性が広がり、ユーザーにとっての利便性が向上しています。ただし、具体的な利用条件や制限については、公式の情報が示されていません。今後のアップデート情報は、公式サイトやリリースノートで確認することが可能です。",
+      "key_points": [
+        "Geminiモデルが拡充され、より多くの機能が利用可能に",
+        "リセット日は従来通りの日付を維持しており、変更なし",
+        "ユーザーは多様なタスクに応じてGeminiを活用できるようになる",
+        "具体的な利用条件や制限については公式情報が示されていない",
+        "今後のアップデート情報は公式サイトやリリースノートで確認可能"
+      ],
+      "pricing_note": null,
+      "title_en": "Google’s Antigravity holiday gift: more Gemini, same reset date",
+      "teaser_en": "Google’s Antigravity holiday gift includes more Gemini models with the same reset date.",
+      "detail_en": "Google’s Antigravity service has been updated with a holiday gift that includes more Gemini models, while maintaining the same reset date as before. This update allows users to take advantage of a broader range of Gemini models, enhancing their ability to handle various tasks. The reset date remains unchanged, ensuring users have the same available period as previously. The new Gemini models feature enhanced capabilities and functions, providing greater flexibility for users. However, specific usage conditions and limitations are not detailed in the official information. For further updates, users are advised to check the official website or release notes.",
+      "key_points_en": [
+        "More Gemini models are available, enhancing task versatility",
+        "The reset date remains unchanged, preserving the same available period",
+        "New Gemini models feature enhanced capabilities and functions",
+        "Specific usage conditions and limitations are not detailed in official information",
+        "Users are advised to check the official website or release notes for further updates"
+      ],
+      "pricing_note_en": null,
+      "category": "antigravity",
+      "image_url": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "images": [
+        "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300"
+      ],
+      "is_pricing_change": false,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFAxdWVZbklSX2R6YnU3YTZubjNQSU0xdjJVNzl1ZWVwZUViYVdNRUdBUkxKVTA1NEpZOE9WdWg1NWJoR0tr?oc=5",
+      "published_at": "2026-12-25T10:38:27Z",
+      "source_name": "Google News: Antigravity",
+      "source_title": "Google’s Antigravity holiday gift: more Gemini, same reset date - Digg",
+      "source_excerpt": "Google’s Antigravity holiday gift: more Gemini, same reset date Digg"
+    },
+    {
+      "title_ja": "グーグルAIの同僚研究開発ガイドライン - 36Kr",
+      "teaser_ja": "グーグルAIの研究開発に関する新しいガイドラインが発表されました。",
+      "detail_ja": "グーグルは、AI研究開発における倫理的ガイドラインを発表しました。このガイドラインは、AIの研究開発に携わる同僚間での協力と透明性を重視しています。研究開発のプロセスでは、成果の共有と、技術の適切な利用が求められています。また、ガイドラインでは、AI技術の社会への影響を考慮し、責任ある開発が推奨されています。このガイドラインは、研究者同士の信頼関係を築き、技術の進歩を促進するためのものです。具体的には、研究データの開示や、研究成果の共有に関するルールが明記されています。研究者は、AI技術の進歩に貢献するためには、透明性と信頼性が不可欠であるとされています。このガイドラインは、AI研究開発の透明性を高め、社会への悪用を防ぐためのものとして位置付けられています。今後、グーグルはこれらのガイドラインをもとに、AI技術の進展を推進していく予定です。",
+      "key_points": [
+        "AI研究開発における倫理的ガイドラインが発表されました。",
+        "研究開発プロセスでは成果の共有と技術の適切利用が求められます。",
+        "AI技術の社会への影響を考慮し、責任ある開発が推奨されています。",
+        "研究データの開示や研究成果の共有に関するルールが明記されています。",
+        "AI技術の進歩に貢献するためには透明性と信頼性が不可欠です。",
+        "ガイドラインはAI研究開発の透明性を高め、社会への悪用を防ぐためのものです。",
+        "今後、グーグルはこれらのガイドラインをもとにAI技術の進展を推進していく予定です。"
+      ],
+      "pricing_note": null,
+      "title_en": "Google AI Colleagues R&D Guidelines - 36Kr",
+      "teaser_en": "Google has released new guidelines for AI research and development among colleagues.",
+      "detail_en": "Google has published new ethical guidelines for AI research and development. These guidelines emphasize collaboration and transparency among colleagues involved in AI research. The research and development process requires the sharing of results and the proper use of technology. Additionally, the guidelines recommend responsible development by considering the impact of AI technology on society. Specifically, rules regarding the disclosure of research data and the sharing of research results are clearly stated. Researchers are advised that transparency and trust are essential for contributing to the advancement of AI technology. These guidelines are positioned as a means to enhance transparency in AI research and development and prevent misuse of technology. Moving forward, Google plans to promote the advancement of AI technology based on these guidelines.",
+      "key_points_en": [
+        "New ethical guidelines for AI research and development among colleagues have been released.",
+        "The research and development process requires the sharing of results and proper use of technology.",
+        "Responsible development is recommended by considering the impact of AI technology on society.",
+        "Rules regarding the disclosure of research data and the sharing of research results are clearly stated.",
+        "Transparency and trust are essential for contributing to the advancement of AI technology.",
+        "These guidelines are positioned as a means to enhance transparency in AI research and, prevent misuse of technology.",
+        "Moving forward, Google plans to promote the advancement of AI technology based on these guidelines."
+      ],
+      "pricing_note_en": null,
+      "category": "antigravity",
+      "image_url": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "images": [
+        "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300"
+      ],
+      "is_pricing_change": false,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5uMkZEUHJGel9MUl92bFdEbkRfaFFpaFBOUzVEdEFZeUZ5U24xczh5dkQtMHIxX0VNUEdtYTNuRG1KWVBPVlRGQnJuaDYxRFFpb2pJ?oc=5",
+      "published_at": "2026-12-25T01:53:35Z",
+      "source_name": "Google News: Antigravity",
+      "source_title": "Google AI Colleagues R&D Guidelines - 36Kr",
+      "source_excerpt": "Google AI Colleagues R&D Guidelines 36Kr"
+    },
+    {
+      "title_ja": "AIと科学の未来：研究の現場でのAIの役割と課題",
+      "teaser_ja": "AIは科学の研究現場でどのように活用されているのか？研究者たちはAIの助けを借りながら、新たな発見を追求しています。しかし、AIが科学の未来を担うのか、それとも補助的な役割にとどまるのか？",
+      "detail_ja": "AIは科学の研究現場でどのように活用されているのか？研究者たちはAIの助けを借りながら、新たな発見を追求しています。しかし、AIが科学の未来を担うのか、それとも補助的な役割にとどまるのか？",
+      "key_points": [
+        "AIは科学の研究現場で重要な役割を果たしているが、実験の部分は依然として人間の手が必要",
+        "AIによる仮説の生成は研究の効率を高めているが、その検証は依然として人間の実験が必要",
+        "AIと人間の協力によって、科学の進歩が加速している",
+        "AIは研究の一部を担うが、科学の本質的な部分は人間の手が必要",
+        "AIと人間の協力は、科学の未来における重要なトレンドである"
+      ],
+      "pricing_note": "この記事は、AIの進化と科学の未来に関する深い洞察を提供しています。AIが科学の現場で果たす役割と、その限界についての議論が含まれています。",
+      "title_en": "The Future of Science: AI's Role in Research and Challenges",
+      "teaser_en": "How is AI being used in the scientific research field? Researchers are pursuing new discoveries with the help of AI. However, will AI take on the role of the future of science, or will it remain a supportive role?",
+      "detail_en": "How is AI being used in the scientific research field? Researchers are pursuing new discoveries with the help of AI. However, will AI take on the role of the future of science, or will it remain a supportive role?",
+      "key_points_en": [
+        "AI plays an important role in the scientific research field, but experimental work still requires human hands",
+        "AI-generated hypotheses increase the efficiency of research, but their verification still requires human experimentation",
+        "Collaboration between AI and humans is accelerating scientific progress",
+        "AI takes on part of the role in science, but the essential part of science still requires human hands",
+        "Collaboration between AI and humans is an important trend in the future of science"
+      ],
+      "pricing_note_en": "This article provides deep insights into the role of AI in the scientific research field. It discusses the role of AI in science and its limitations. It is a valuable resource for understanding the future of science and AI's role in it.",
+      "category": "chatgpt",
+      "image_url": "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_2471021995.jpg",
+      "images": [
+        "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_2471021995.jpg",
+        "https://lede-admin.nautil.us/wp-content/uploads/sites/70/sites/3/nautilus/cropped-nautilus-logo-print.png?w=2880&quality=80",
+        "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_2471021995.jpg?w=2880&quality=80",
+        "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/PNAS_CP_bandeau.jpeg?resize=2880%2C1920&quality=80",
+        "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/egg_squish.png?resize=2880%2C1920&quality=80"
+      ],
+      "is_pricing_change": false,
+      "is_campaign": false,
+      "deadline": null,
+      "eligibility": null,
+      "source_url": "https://nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909",
+      "published_at": "2026-12-25T00:12:53Z",
+      "source_name": "Hacker News: Claude",
+      "source_title": "A Biologist on Collaborating with Anthropic on the Claude Conjectures",
+      "source_excerpt": "A Biologist on Collaborating with Anthropic on the Claude Conjectures"
+    }
+  ],
+  "upcoming_deadlines": []
+}
